@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.23 — Neuer Aufbau-Modus
+
+- Neuer Spielmodus „Aufbau“: richtige Antworten legen Teile eines zehnteiligen Mosaiks, falsche Antworten entfernen das zuletzt gelegte Teil.
+- Drei wählbare Mosaik-Motive sind verfügbar: Sternen-Rakete, Ritter-Burg und Mega-Roboter.
+- Ein fertiggestelltes Mosaik bringt 50 Bau-Sterne; gebaute Mosaike werden gezählt und mit den Abzeichen „Mosaik-Baumeister“ und „Meister-Architekt“ belohnt.
+- Bestehende Lernstände aus v1.22 werden beim Update übernommen.
+
 ## v1.22 — Verbesserte Abriss-Animationen
 
 - Im Abriss-Modus werden richtige und falsche Antworten durch verstärkte Block-Animationen, Effekt-Symbole und eine bewegte Bühnenansicht deutlicher hervorgehoben.
