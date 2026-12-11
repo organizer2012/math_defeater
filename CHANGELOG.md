@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.06 — Schnellzugriff auf Welt & Erfolge
+
+- Die Ansicht „Welt, Avatar & Erfolge“ lässt sich über die neue 🏆-Schaltfläche in der Kopfzeile öffnen und schließen.
+- In der Welt-Ansicht führt „Zurück zum Spielen“ direkt zur Übungsansicht zurück; „Welt & Erfolge“ ist nicht mehr in der unteren Navigation aufgeführt.
+
 ## v1.05 — Spielmodi und persönliche Fortschritte
 
 - Neue Spielmodi: 60-Sekunden-Sprint, Üben mit drei Herzen und ein Boss-Kampf mit zehn Wellen.
