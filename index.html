@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.06)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.07)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -70,12 +70,12 @@
     background-color: var(--bg);
     color: var(--text);
     line-height: 1.45;
-    padding-bottom: 84px;
+    padding-bottom: 24px;
     transition: background-color 0.25s;
   }
 
   body.keypad-open {
-    padding-bottom: 295px;
+    padding-bottom: 240px;
   }
 
   /* Sticky Header */
@@ -100,12 +100,13 @@
   }
 
   .app-title {
-    font-size: 1.05rem;
+    font-size: 1.02rem;
     font-weight: 800;
     letter-spacing: -0.01em;
     display: flex;
     align-items: center;
     gap: 6px;
+    white-space: nowrap;
   }
 
   .avatar-chip {
@@ -153,7 +154,7 @@
     background: rgba(253, 224, 71, 0.45);
   }
 
-  .hdr-trophy-btn {
+  .hdr-nav-btn {
     background: rgba(255, 255, 255, 0.2);
     border: 1.5px solid rgba(255, 255, 255, 0.35);
     color: #fff;
@@ -168,11 +169,11 @@
     transition: transform 0.15s, background-color 0.15s;
   }
 
-  .hdr-trophy-btn:active {
+  .hdr-nav-btn:active {
     transform: scale(0.95);
   }
 
-  .hdr-trophy-btn.active-view {
+  .hdr-nav-btn.active-view {
     background: #fde047;
     color: #1e293b;
     border-color: #fde047;
@@ -854,11 +855,11 @@
     position: fixed;
     left: 0;
     right: 0;
-    bottom: 58px;
+    bottom: 0;
     z-index: 95;
     background: #e2e8f0;
     border-top: 1px solid #cbd5e1;
-    padding: 6px 8px 8px;
+    padding: 6px 8px calc(8px + env(safe-area-inset-bottom));
     box-shadow: 0 -4px 14px rgba(15, 23, 42, 0.08);
     display: none;
   }
@@ -1269,12 +1270,13 @@
         <span id="hdr-avatar">🦊</span>
       </button>
       <span>Mathe-Profi 4</span>
-      <span class="version-badge">v1.06</span>
+      <span class="version-badge">v1.07</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
       <div class="stat-pill" id="pill-streak" title="Serie">🔥 <span id="hdr-streak">0</span></div>
-      <button type="button" class="hdr-trophy-btn" id="hdr-trophy-btn" onclick="toggleStatsView()" title="Welt, Avatar & Erfolge öffnen">🏆</button>
+      <button type="button" class="hdr-nav-btn" id="hdr-learn-btn" onclick="toggleLearnView()" title="Lern-Regeln & Umrechner öffnen">📘</button>
+      <button type="button" class="hdr-nav-btn" id="hdr-trophy-btn" onclick="toggleStatsView()" title="Welt, Avatar & Erfolge öffnen">🏆</button>
     </div>
   </div>
   <div class="xp-progress-wrap">
@@ -1356,6 +1358,10 @@
 
   <!-- ==================== LERNEN VIEW ==================== -->
   <section id="view-learn" class="view-section">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-size:0.98rem;">📘 Lern-Hilfe & Rechentricks</strong>
+      <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="switchView('practice')">🎮 Zurück zum Spielen</button>
+    </div>
     <div class="learn-tabs">
       <button class="learn-tab active" id="tab-learn-numbers" onclick="switchLearnTab('numbers', this)">🔢 Zahlen bis 10.000</button>
       <button class="learn-tab" id="tab-learn-weights" onclick="switchLearnTab('weights', this)">⚖️ Gewichte</button>
@@ -1504,7 +1510,7 @@
   <section id="view-stats" class="view-section">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
       <strong style="font-size:0.98rem;">🌍 Welt, Avatar & Erfolge</strong>
-      <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="switchView('practice', document.getElementById('nav-btn-practice'))">🎮 Zurück zum Spielen</button>
+      <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="switchView('practice')">🎮 Zurück zum Spielen</button>
     </div>
     <!-- Tagesziel -->
     <div class="daily-mission-card">
@@ -1589,20 +1595,11 @@
   </div>
 </div>
 
-<nav class="bottom-nav">
-  <button class="nav-btn active" id="nav-btn-practice" onclick="switchView('practice', this)">
-    <span class="nav-icon">✏️</span>
-    <span>Spielen</span>
-  </button>
-  <button class="nav-btn" id="nav-btn-learn" onclick="switchView('learn', this)">
-    <span class="nav-icon">📘</span>
-    <span>Lernen</span>
-  </button>
-</nav>
+
 
 <script>
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = 'mathe_profi_4_v106';
+const STORAGE_KEY = 'mathe_profi_4_v107';
 
 function getTodayStr() {
   const d = new Date();
@@ -1662,6 +1659,7 @@ if (state.useCustomPad === null) {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem('mathe_profi_4_v106')
       || localStorage.getItem('mathe_profi_4_v105')
       || localStorage.getItem('mathe_profi_4_v104')
       || localStorage.getItem('mathe_profi_4_v103')
@@ -1731,7 +1729,7 @@ function openWorldTab() {
 
 function toggleStatsView() {
   if (currentView === 'stats') {
-    switchView('practice', document.getElementById('nav-btn-practice'));
+    switchView('practice');
   } else {
     openWorldTab();
   }
@@ -2865,16 +2863,14 @@ const generators = {
 };
 
 // ==================== UI, DRAWER & NAVIGATION ====================
-function switchView(viewName, btn) {
+function switchView(viewName) {
   currentView = viewName;
   document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
   document.getElementById('view-' + viewName).classList.add('active');
-  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
-  if (btn) btn.classList.add('active');
+  const learnBtn = document.getElementById('hdr-learn-btn');
   const trophyBtn = document.getElementById('hdr-trophy-btn');
-  if (trophyBtn) {
-    trophyBtn.classList.toggle('active-view', viewName === 'stats');
-  }
+  if (learnBtn) learnBtn.classList.toggle('active-view', viewName === 'learn');
+  if (trophyBtn) trophyBtn.classList.toggle('active-view', viewName === 'stats');
   if (viewName === 'stats') renderStats();
   syncNumpadVisibility();
 }
@@ -2891,10 +2887,18 @@ function switchLearnTab(tabName, btn) {
 }
 
 function openLearnDomain(domain) {
-  const learnNav = document.querySelectorAll('.nav-btn')[1];
-  switchView('learn', learnNav);
+  switchView('learn');
   switchLearnTab(domain === 'weights' ? 'weights' : 'numbers', null);
   window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleLearnView() {
+  if (currentView === 'learn') {
+    switchView('practice');
+  } else {
+    switchView('learn');
+    window.scrollTo({ top: 0, behavior: 'smooth' });
+  }
 }
 
 function toggleTopicDrawer(forceState) {
@@ -2922,8 +2926,7 @@ function startSpecificPractice(topic, subtopic) {
   renderSubtopicFilters();
   toggleTopicDrawer(false);
 
-  const practiceNav = document.querySelectorAll('.nav-btn')[0];
-  switchView('practice', practiceNav);
+  switchView('practice');
   if (roundEnded) {
     selectGameMode(gameMode);
   } else {
