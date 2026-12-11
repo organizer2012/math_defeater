@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.22 — Verbesserte Abriss-Animationen
+
+- Im Abriss-Modus werden richtige und falsche Antworten durch verstärkte Block-Animationen, Effekt-Symbole und eine bewegte Bühnenansicht deutlicher hervorgehoben.
+- Bestehende Lernstände aus v1.21 werden beim Update übernommen.
+
 ## v1.21 — Neuer Abriss-Modus
 
 - Neuer Spielmodus „Abriss“ mit einer Mauer oder Eiswand aus zehn Blöcken: richtige Antworten zerstören einen Block, falsche Antworten bauen einen Block wieder auf.
