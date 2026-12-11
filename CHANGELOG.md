@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.05 — Spielmodi und persönliche Fortschritte
+
+- Neue Spielmodi: 60-Sekunden-Sprint, Üben mit drei Herzen und ein Boss-Kampf mit zehn Wellen.
+- Neue tägliche Mission für zehn richtig gelöste Aufgaben.
+- Themenwelten und freischaltbare Begleiter können in „Welt & Erfolge“ ausgewählt werden.
+- Sprint-Rekorde, besiegte Bosse, zusätzliche Abzeichen und gesammelte Sterne werden lokal gespeichert.
+
 ## v1.04 — Mobile-Eingabe und Themen-Auswahl
 
 - Die Themen- und Aufgabenauswahl ist in einer kompakten, einklappbaren Leiste untergebracht.

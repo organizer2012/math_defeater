@@ -18,8 +18,11 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - Aktivierbare Rechentricks zur jeweiligen Aufgabe; bei falschen Antworten wird die Lampe automatisch eingeschaltet. Lernübersichten enthalten zusätzliche Rechenhilfen für Zahlen und Gewichte.
 - Der Rechentrick erscheint unter Eingabe und Auswertung; über „Regel“ gelangt man direkt zur passenden Lernübersicht.
 - Sofortige Auswertung und richtige Lösungen nach falschen Antworten.
-- Punkte, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
-- Lokale Speicherung des Lernstands im Browser sowie eine Funktion zum Zurücksetzen des Spielstands.
+- Vier Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen und zehn Boss-Kämpfe.
+- Tägliche Mission mit dem Ziel von zehn gelösten Aufgaben sowie persönliche Rekorde für Sprint und Boss-Siege.
+- Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden.
+- Sterne, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
+- Lokale Speicherung des Lernstands im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden und Abzeichen.
 
 ## Wiederverwendbare GitHub Actions
 
