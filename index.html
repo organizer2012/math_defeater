@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.00)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.01)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -224,7 +224,15 @@
     box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
   }
 
-  /* Exercise Box */
+  /* Exercise Box & Lamp Button */
+  .task-header-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+  }
+
   .task-badge {
     display: inline-block;
     font-size: 0.75rem;
@@ -235,7 +243,40 @@
     border-radius: 8px;
     background: var(--primary-light);
     color: var(--primary-dark);
-    margin-bottom: 10px;
+  }
+
+  .lamp-btn {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    padding: 7px 13px;
+    border-radius: 99px;
+    border: 2px solid #cbd5e1;
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    transition: all 0.2s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  .lamp-btn .bulb-icon {
+    font-size: 1.1rem;
+    transition: transform 0.2s, filter 0.2s;
+    filter: grayscale(0.7);
+  }
+
+  .lamp-btn.lit {
+    background: #fef3c7;
+    border-color: #f59e0b;
+    color: #92400e;
+    box-shadow: 0 0 14px rgba(245, 158, 11, 0.45);
+    transform: scale(1.03);
+  }
+
+  .lamp-btn.lit .bulb-icon {
+    filter: none;
+    transform: scale(1.18) rotate(-8deg);
   }
 
   .task-prompt {
@@ -254,7 +295,7 @@
     border-radius: 14px;
     padding: 18px 14px;
     text-align: center;
-    margin: 12px 0 18px;
+    margin: 12px 0 16px;
     letter-spacing: 0.02em;
     word-break: break-word;
   }
@@ -268,6 +309,53 @@
     border-radius: 10px;
     padding: 14px;
     margin: 10px 0 16px;
+  }
+
+  /* Rechentrick / Hint Box (Lamp Activated) */
+  .trick-box {
+    display: none;
+    margin: 0 0 16px 0;
+    padding: 14px 15px;
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 2px solid #fbbf24;
+    border-radius: 14px;
+    color: #78350f;
+    font-size: 0.94rem;
+    box-shadow: 0 4px 14px rgba(245, 158, 11, 0.14);
+  }
+
+  .trick-box.show {
+    display: block;
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  .trick-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    font-weight: 800;
+    font-size: 0.98rem;
+    color: #92400e;
+    margin-bottom: 6px;
+  }
+
+  .trick-steps {
+    margin: 6px 0 0 0;
+    padding-left: 18px;
+  }
+
+  .trick-steps li {
+    margin-bottom: 4px;
+  }
+
+  .trick-highlight {
+    display: inline-block;
+    background: rgba(255, 255, 255, 0.75);
+    border: 1px solid #fcd34d;
+    border-radius: 6px;
+    padding: 1px 6px;
+    font-weight: 800;
+    color: #92400e;
   }
 
   /* Input Area */
@@ -326,7 +414,7 @@
     min-width: 28px;
   }
 
-  /* Choice Buttons (for < > = or MC) */
+  /* Choice Buttons (for < > =) */
   .choice-row {
     display: flex;
     gap: 12px;
@@ -451,19 +539,6 @@
     gap: 6px;
   }
 
-  .hint-box {
-    margin-top: 12px;
-    padding: 12px 14px;
-    background: var(--accent-light);
-    border: 1.5px solid #fcd34d;
-    border-radius: 12px;
-    color: #78350f;
-    font-size: 0.92rem;
-    display: none;
-  }
-
-  .hint-box.show { display: block; }
-
   /* Learn Section Styles */
   .learn-tabs {
     display: flex;
@@ -519,6 +594,16 @@
     border-radius: 10px;
     margin: 10px 0;
     font-size: 0.95rem;
+  }
+
+  .trick-learn-card {
+    background: #fffbeb;
+    border-left: 4px solid #f59e0b;
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 0.94rem;
+    color: #78350f;
   }
 
   .conversion-ladder {
@@ -702,7 +787,7 @@
   <div class="header-top">
     <div class="app-title">
       <span>🧮 Mathe-Profi 4</span>
-      <span class="version-badge">v1.00</span>
+      <span class="version-badge">v1.01</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" title="Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -730,15 +815,19 @@
     <div class="subtopic-grid" id="subtopic-filters"></div>
 
     <div class="card" id="exercise-card">
-      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+      <div class="task-header-row">
         <span class="task-badge" id="task-category-badge">Aufgabe</span>
-        <button class="btn-outline btn-sm" style="border-radius:8px; cursor:pointer; font-weight:700;" onclick="toggleHint()">💡 Tipp</button>
+        <button type="button" class="lamp-btn" id="lamp-btn" onclick="toggleLamp()" aria-pressed="false" title="Rechentrick & Hinweis ein-/ausschalten">
+          <span class="bulb-icon">💡</span>
+          <span id="lamp-btn-label">Rechentrick</span>
+        </button>
       </div>
 
       <div class="task-prompt" id="task-prompt">Löse die Aufgabe:</div>
       <div id="task-display"></div>
 
-      <div class="hint-box" id="hint-box"></div>
+      <!-- Aktivierbarer Rechentrick / Hinweis über die Lampe -->
+      <div class="trick-box" id="trick-box"></div>
 
       <div id="answer-area"></div>
 
@@ -792,20 +881,29 @@
       </div>
 
       <div class="card">
-        <h2 class="card-title">➕➖ Rechentricks bis 10.000</h2>
-        <div class="formula-card">
-          <strong>1. Stellenweise rechnen:</strong><br>
-          3.400 + 2.500 → Erst Tausender (3.000 + 2.000 = 5.000), dann Hunderter (400 + 500 = 900) → <strong>5.900</strong>
+        <h2 class="card-title">💡 Die besten Rechentricks bis 10.000</h2>
+        <div class="trick-learn-card">
+          <strong>Trick 1 – Stellenweise zerlegen:</strong><br>
+          <code>3.400 + 2.500</code> → Erst Tausender (<code>3.000 + 2.000 = 5.000</code>), dann Hunderter (<code>400 + 500 = 900</code>) → <strong>5.900</strong>
+        </div>
+        <div class="trick-learn-card">
+          <strong>Trick 2 – Nullen-Trick (Kleine Aufgabe nutzen):</strong><br>
+          Streiche gedanklich bei beiden Zahlen die Nullen weg:<br>
+          Aus <code>4.200 + 1.500</code> wird die kleine Aufgabe <code>42 + 15 = 57</code> → Zwei Nullen wieder anhängen → <strong>5.700</strong>!
+        </div>
+        <div class="trick-learn-card">
+          <strong>Trick 3 – Rundungs-Trick (Nahe am Hunderter/Tausender):</strong><br>
+          Statt <code>+ 990</code> rechne erst <code>+ 1.000</code> und ziehe danach <code>10</code> ab!<br>
+          Beispiel: <code>3.450 + 990 = 3.450 + 1.000 − 10 = 4.440</code>.
+        </div>
+        <div class="trick-learn-card">
+          <strong>Trick 4 – Schrittweise zum nächsten Tausender:</strong><br>
+          Von <code>2.640</code> bis <code>3.000</code>:<br>
+          1. Erst zum vollen Hunderter: <code>2.640 + 60 = 2.700</code><br>
+          2. Dann zum vollen Tausender: <code>2.700 + 300 = 3.000</code> → Zusammen <strong>360</strong>!
         </div>
         <div class="formula-card">
-          <strong>2. Nachbarzahlen finden:</strong><br>
-          • <strong>Nachbar-Einer:</strong> 5.399 ← <strong>5.400</strong> → 5.401 (± 1)<br>
-          • <strong>Nachbar-Zehner:</strong> 5.390 ← <strong>5.400</strong> → 5.410 (± 10)<br>
-          • <strong>Nachbar-Hunderter:</strong> 5.300 ← <strong>5.400</strong> → 5.500 (± 100)<br>
-          • <strong>Nachbar-Tausender:</strong> 5.000 ← <strong>5.400</strong> → 6.000 (± 1.000)
-        </div>
-        <div class="formula-card">
-          <strong>3. Runden auf Hunderter oder Tausender:</strong><br>
+          <strong>Runden merken:</strong><br>
           • Bei <strong>0, 1, 2, 3, 4</strong> wird <strong>abgerundet</strong> (z. B. 6.340 ≈ 6.300).<br>
           • Bei <strong>5, 6, 7, 8, 9</strong> wird <strong>aufgerundet</strong> (z. B. 6.350 ≈ 6.400).
         </div>
@@ -816,7 +914,7 @@
     <!-- Lernen: Gewichte -->
     <div id="learn-weights" style="display:none;">
       <div class="card">
-        <h2 class="card-title">⚖️ Gewichtseinheiten im Überblick</h2>
+        <h2 class="card-title">⚖️ Gewichtseinheiten & Rechentricks</h2>
         <p style="margin-top:0; font-size:0.95rem;">In der 4. Klasse rechnen wir mit <strong>Tonne (t)</strong>, <strong>Kilogramm (kg)</strong> und <strong>Gramm (g)</strong>. Die Umrechnungszahl ist immer <strong>1.000</strong>!</p>
 
         <div class="conversion-ladder">
@@ -840,6 +938,13 @@
             <span>¾ Kilogramm (¾ kg)</span>
             <span>= 750 Gramm (750 g)</span>
           </div>
+        </div>
+
+        <div class="trick-learn-card">
+          <strong>💡 Der 3-Stellen-Trick bei Gewichten:</strong><br>
+          Weil <code>1 kg = 1.000 g</code> hat, gehören zu den Gramm immer <strong>3 Stellen</strong>!<br>
+          • <code>3 kg 450 g</code> → 3 vor die drei Stellen → <strong>3.450 g</strong><br>
+          • <strong>Achtung Nullen-Falle:</strong> <code>3 kg 50 g</code> hat nur 2 Ziffern bei Gramm → fülle mit 0 auf: <strong>3.050 g</strong>!
         </div>
 
         <div class="formula-card">
@@ -929,7 +1034,7 @@
 
 <script>
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = 'mathe_profi_4_v100';
+const STORAGE_KEY = 'mathe_profi_4_v101';
 
 const defaultState = {
   points: 0,
@@ -947,10 +1052,11 @@ let currentSubtopic = 'all';
 let currentTask = null;
 let taskAnswered = false;
 let selectedChoice = null;
+let lampActive = false;
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY);
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mathe_profi_4_v100');
     return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
   } catch (e) {
     return { ...defaultState };
@@ -1011,47 +1117,113 @@ function parseGermanNum(str) {
   return Number(cleaned);
 }
 
-// ==================== TASK GENERATORS ====================
+// ==================== TASK GENERATORS WITH RECHENTRICKS ====================
 const generators = {
   // --- ZAHLEN BIS 10.000 ---
   add_sub() {
-    const isAdd = Math.random() < 0.5;
-    const mode = randInt(1, 3);
-    let a, b, ans, hint;
+    const mode = randInt(1, 4);
 
     if (mode === 1) {
-      // Hunderter/Tausender glatt
-      a = randInt(12, 75) * 100;
-      b = randInt(5, 45) * 100;
-      if (isAdd) {
-        if (a + b > 10000) a = 10000 - b - randInt(1, 5) * 100;
-        ans = a + b;
-        hint = `Rechne erst die Tausender zusammen und dann die Hunderter: ${fmtNum(a)} + ${fmtNum(b)}.`;
-      } else {
-        if (a < b) [a, b] = [b, a];
-        ans = a - b;
-        hint = `Ziehe zuerst die Tausender ab und danach die Hunderter.`;
-      }
+      // Nullen-Trick (glatte Hunderter): 3.400 + 2.500 -> 34 + 25 = 59 -> 5.900
+      const isAdd = Math.random() < 0.55;
+      let aH = randInt(14, 68);
+      let bH = randInt(11, 45);
+      if (isAdd && aH + bH > 99) aH = 98 - bH;
+      if (!isAdd && aH <= bH) [aH, bH] = [bH + randInt(5, 25), aH];
+      const a = aH * 100;
+      const b = bH * 100;
+      const ans = isAdd ? a + b : a - b;
+      const op = isAdd ? '+' : '−';
+      const smallRes = isAdd ? aH + bH : aH - bH;
+
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Rechnen',
+        prompt: 'Berechne das Ergebnis:',
+        displayHtml: `<div class="task-equation">${fmtNum(a)} ${op} ${fmtNum(b)} = ?</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${fmtNum(a)} ${op} ${fmtNum(b)} = ${fmtNum(ans)}`,
+        trickTitle: 'Nullen-Trick (Kleine Aufgabe nutzen)',
+        trickSteps: [
+          `Denke dir bei beiden Zahlen die zwei Nullen am Ende kurz weg.`,
+          `Rechne die kleine Aufgabe: <span class="trick-highlight">${aH} ${op} ${bH} = ${smallRes}</span>`,
+          `Hänge die zwei Nullen wieder an: <span class="trick-highlight">${fmtNum(ans)}</span>`
+        ]
+      };
     } else if (mode === 2) {
-      // Mit Zehnern
-      a = randInt(120, 820) * 10;
-      b = randInt(25, 350) * 10;
-      if (isAdd) {
-        if (a + b > 10000) a = 6000;
-        ans = a + b;
-        hint = `Zerlege die zweite Zahl in Tausender, Hunderter und Zehner!`;
-      } else {
-        if (a < b) [a, b] = [b, a];
-        ans = a - b;
-        hint = `Rechne schrittweise: Erst die Hunderter weg, dann die Zehner.`;
-      }
+      // Stellenweise zerlegen (Tausender + Hunderter + Zehner)
+      const isAdd = Math.random() < 0.5;
+      let a = randInt(220, 740) * 10;
+      let b = randInt(115, 345) * 10;
+      if (isAdd && a + b > 9990) a = 5400;
+      if (!isAdd && a <= b) [a, b] = [b + 1250, a];
+      const ans = isAdd ? a + b : a - b;
+      const op = isAdd ? '+' : '−';
+
+      const bT = Math.floor(b / 1000) * 1000;
+      const bH = Math.floor((b % 1000) / 100) * 100;
+      const bZ = b % 100;
+      const step1 = isAdd ? a + bT : a - bT;
+      const step2 = isAdd ? step1 + bH : step1 - bH;
+
+      const steps = [];
+      if (bT > 0) steps.push(`1. Erst die Tausender: <span class="trick-highlight">${fmtNum(a)} ${op} ${fmtNum(bT)} = ${fmtNum(step1)}</span>`);
+      if (bH > 0) steps.push(`${bT > 0 ? '2.' : '1.'} Dann die Hunderter: <span class="trick-highlight">${fmtNum(step1)} ${op} ${fmtNum(bH)} = ${fmtNum(step2)}</span>`);
+      if (bZ > 0) steps.push(`Zum Schluss die Zehner: <span class="trick-highlight">${fmtNum(step2)} ${op} ${fmtNum(bZ)} = ?</span>`);
+
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Rechnen',
+        prompt: 'Berechne das Ergebnis:',
+        displayHtml: `<div class="task-equation">${fmtNum(a)} ${op} ${fmtNum(b)} = ?</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${fmtNum(a)} ${op} ${fmtNum(b)} = ${fmtNum(ans)}`,
+        trickTitle: 'Stellenweise zerlegen (Schritt für Schritt)',
+        trickSteps: steps
+      };
+    } else if (mode === 3) {
+      // Rundungs-Trick: + 990 / - 990 / + 1.990
+      const isAdd = Math.random() < 0.6;
+      const nearT = pick([1000, 2000]);
+      const diff = pick([10, 20]);
+      const b = nearT - diff; // z.B. 990 oder 1980
+      const a = isAdd ? randInt(125, 680) * 10 : randInt(250, 890) * 10;
+      const ans = isAdd ? a + b : a - b;
+      const op = isAdd ? '+' : '−';
+      const firstStep = isAdd ? a + nearT : a - nearT;
+      const corrOp = isAdd ? '−' : '+';
+
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Clever rechnen',
+        prompt: 'Nutze den Rechentrick und berechne:',
+        displayHtml: `<div class="task-equation">${fmtNum(a)} ${op} ${fmtNum(b)} = ?</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${fmtNum(a)} ${op} ${fmtNum(b)} = ${fmtNum(ans)}`,
+        trickTitle: `Rundungs-Trick (${fmtNum(b)} liegt nahe an ${fmtNum(nearT)})`,
+        trickSteps: [
+          `Rechne zuerst mit der glatten Zahl ${fmtNum(nearT)}: <span class="trick-highlight">${fmtNum(a)} ${op} ${fmtNum(nearT)} = ${fmtNum(firstStep)}</span>`,
+          `Da du ${diff} zu viel ${isAdd ? 'dazugezählt' : 'abgezogen'} hast, gleiche es wieder aus: <span class="trick-highlight">${fmtNum(firstStep)} ${corrOp} ${diff} = ?</span>`
+        ]
+      };
     } else {
-      // Ergänzen zum nächsten Tausender
+      // Ergänzen zum nächsten Tausender (Brückentrick)
       const base = randInt(1, 8) * 1000;
-      const offset = randInt(15, 89) * 10;
-      a = base + offset;
+      const hPart = randInt(1, 8) * 100;
+      const zPart = randInt(1, 9) * 10;
+      const a = base + hPart + zPart;
+      const nextH = base + hPart + 100;
       const target = base + 1000;
-      ans = target - a;
+      const toNextH = nextH - a;
+      const toTarget = target - nextH;
+      const ans = target - a;
+
       return {
         domain: 'numbers',
         category: 'Zahlen bis 10.000 • Ergänzen',
@@ -1061,22 +1233,14 @@ const generators = {
         unit: '',
         answer: ans,
         solutionText: `${fmtNum(a)} + ${fmtNum(ans)} = ${fmtNum(target)}`,
-        hint: `Ergänze von ${fmtNum(a)} erst zum nächsten Hunderter (${fmtNum(Math.ceil((a+1)/100)*100)}) und dann bis ${fmtNum(target)}.`
+        trickTitle: 'Brücken-Trick über den vollen Hunderter',
+        trickSteps: [
+          `1. Springe erst zum nächsten vollen Hunderter (${fmtNum(nextH)}): <span class="trick-highlight">+ ${toNextH}</span>`,
+          `2. Springe von ${fmtNum(nextH)} weiter bis ${fmtNum(target)}: <span class="trick-highlight">+ ${toTarget}</span>`,
+          `3. Rechne beide Sprünge zusammen: <span class="trick-highlight">${toNextH} + ${toTarget} = ?</span>`
+        ]
       };
     }
-
-    const op = isAdd ? '+' : '−';
-    return {
-      domain: 'numbers',
-      category: 'Zahlen bis 10.000 • Rechnen',
-      prompt: 'Berechne das Ergebnis:',
-      displayHtml: `<div class="task-equation">${fmtNum(a)} ${op} ${fmtNum(b)} = ?</div>`,
-      type: 'single',
-      unit: '',
-      answer: ans,
-      solutionText: `${fmtNum(a)} ${op} ${fmtNum(b)} = ${fmtNum(ans)}`,
-      hint
-    };
   },
 
   place_value() {
@@ -1087,14 +1251,12 @@ const generators = {
     const num = t * 1000 + h * 100 + z * 10 + e;
 
     if (Math.random() < 0.55) {
-      // Stellenwerte zusammensetzen (auch gemischte Reihenfolge)
       const parts = [
         { val: t * 1000, label: `${t} T` },
         { val: h * 100, label: `${h} H` },
         { val: z * 10, label: `${z} Z` },
         { val: e, label: `${e} E` }
       ].filter(p => p.val > 0);
-      // Zufällig mischen für echte 4.-Klasse-Challenge
       parts.sort(() => Math.random() - 0.5);
       const expr = parts.map(p => p.label).join(' + ');
       return {
@@ -1106,14 +1268,18 @@ const generators = {
         unit: '',
         answer: num,
         solutionText: `${t} T + ${h} H + ${z} Z + ${e} E = ${fmtNum(num)}`,
-        hint: `Ordne im Kopf nach der Stellenwerttafel: Tausender (T) → Hunderter (H) → Zehner (Z) → Einer (E). Vergiss keine 0!`
+        trickTitle: 'Stellenwert-Haus Trick (T - H - Z - E)',
+        trickSteps: [
+          `Sortiere im Kopf immer von groß nach klein: <strong>Tausender → Hunderter → Zehner → Einer</strong>.`,
+          `Trage ein: <span class="trick-highlight">${t} T</span> | <span class="trick-highlight">${h} H</span> | <span class="trick-highlight">${z} Z</span> | <span class="trick-highlight">${e} E</span>`,
+          `Wichtig: Fehlt eine Stelle im Text, schreibe dort eine <strong>0</strong> als Platzhalter!`
+        ]
       };
     } else {
-      // Stellenwert einer Ziffer erfragen
       const places = [
-        { name: 'Tausender (T)', digit: t, mult: 1000 },
-        { name: 'Hunderter (H)', digit: h, mult: 100 },
-        { name: 'Zehner (Z)', digit: z, mult: 10 }
+        { name: 'Tausender (T)', digit: t, posText: '4. Stelle von rechts (ganz vorne)' },
+        { name: 'Hunderter (H)', digit: h, posText: '3. Stelle von rechts' },
+        { name: 'Zehner (Z)', digit: z, posText: '2. Stelle von rechts' }
       ];
       const chosen = pick(places);
       return {
@@ -1125,17 +1291,20 @@ const generators = {
         unit: chosen.name.split(' ')[0],
         answer: chosen.digit,
         solutionText: `In ${fmtNum(num)} steht an der Stelle für ${chosen.name} die Ziffer ${chosen.digit}.`,
-        hint: `Schau dir die Ziffern von rechts nach links an: Einer, Zehner, Hunderter, Tausender.`
+        trickTitle: 'Von rechts nach links zählen (E - Z - H - T)',
+        trickSteps: [
+          `Starte ganz rechts bei den Einern (${e}) und wandere nach links: Einer → Zehner → Hunderter → Tausender.`,
+          `Gesucht ist: <span class="trick-highlight">${chosen.name}</span> (${chosen.posText}).`
+        ]
       };
     }
   },
 
   neighbors_round() {
     const num = randInt(1111, 9889);
-    const mode = randInt(1, 3);
+    const mode = randInt(1, 2);
 
     if (mode === 1) {
-      // Nachbarhunderter oder Nachbartausender
       const isThousand = Math.random() < 0.5;
       const step = isThousand ? 1000 : 100;
       const label = isThousand ? 'Nachbartausender' : 'Nachbarhunderter';
@@ -1152,14 +1321,21 @@ const generators = {
         unit: '',
         answer: ans,
         solutionText: `Die ${label} von ${fmtNum(num)} sind ${fmtNum(prev)} und ${fmtNum(next)}.`,
-        hint: `${label} sind glatte ${isThousand ? 'Tausenderzahlen (1.000, 2.000, ...)' : 'Hunderterzahlen (z. B. 3.400, 3.500)'}.`
+        trickTitle: `Nullen-Anker für ${label}`,
+        trickSteps: [
+          `Ein ${label} endet immer auf <span class="trick-highlight">${isThousand ? 'drei Nullen (.000)' : 'zwei Nullen (00)'}</span>.`,
+          `Für den kleineren ${label}: Ersetze die hinteren ${isThousand ? '3' : '2'} Ziffern durch Nullen → <span class="trick-highlight">${fmtNum(prev)}</span>.`,
+          `Für den größeren ${label}: Zähle noch <span class="trick-highlight">+ ${fmtNum(step)}</span> dazu!`
+        ]
       };
     } else {
-      // Runden auf Hunderter oder Tausender
       const roundTo = Math.random() < 0.5 ? 100 : 1000;
       const roundLabel = roundTo === 100 ? 'Hunderter (H)' : 'Tausender (T)';
       const ans = Math.round(num / roundTo) * roundTo;
       const checkDigit = roundTo === 100 ? Math.floor((num % 100) / 10) : Math.floor((num % 1000) / 100);
+      const neighborName = roundTo === 100 ? 'Zehner-Ziffer' : 'Hunderter-Ziffer';
+      const isUp = checkDigit >= 5;
+
       return {
         domain: 'numbers',
         category: 'Zahlen bis 10.000 • Runden',
@@ -1169,7 +1345,12 @@ const generators = {
         unit: '',
         answer: ans,
         solutionText: `${fmtNum(num)} gerundet auf ${roundLabel} ergibt ${fmtNum(ans)} (entscheidende Ziffer: ${checkDigit}).`,
-        hint: `Achte auf die Ziffer rechts neben dem ${roundLabel}: Bei 0–4 abrunden, bei 5–9 aufrunden!`
+        trickTitle: 'Lupe auf den rechten Nachbarn',
+        trickSteps: [
+          `Schaue auf die Ziffer direkt rechts neben dem ${roundLabel} (die ${neighborName}): hier ist es die <span class="trick-highlight">${checkDigit}</span>.`,
+          `Merkregel: <strong>0, 1, 2, 3, 4</strong> → abrunden | <strong>5, 6, 7, 8, 9</strong> → aufrunden.`,
+          `Da hier eine <strong>${checkDigit}</strong> steht, wird <span class="trick-highlight">${isUp ? 'aufgerundet' : 'abgerundet'}</span>.`
+        ]
       };
     }
   },
@@ -1189,7 +1370,11 @@ const generators = {
       choices: ['<', '=', '>'],
       answer: ans,
       solutionText: `${fmtNum(a)} ${ans} ${fmtNum(b)}`,
-      hint: `Vergleiche von links nach rechts: Zuerst die Tausender, dann Hunderter, Zehner und Einer. Das Krokodil frisst immer die größere Zahl!`
+      trickTitle: 'Stellen-Check von links & Krokodil-Trick',
+      trickSteps: [
+        `Vergleiche Ziffer für Ziffer von links nach rechts: erst Tausender, dann Hunderter, dann Zehner.`,
+        `<strong>Krokodil-Trick:</strong> Das offene Maul (<span class="trick-highlight">&lt;</span> oder <span class="trick-highlight">&gt;</span>) schnappt immer nach der <strong>größeren</strong> Zahl!`
+      ]
     };
   },
 
@@ -1208,7 +1393,11 @@ const generators = {
         unit: '',
         answer: ans,
         solutionText: `${fmtNum(a)} · ${factor} = ${fmtNum(ans)}`,
-        hint: `Beim Malnehmen mit ${factor} rücken alle Ziffern um ${factor === 10 ? 'eine Stelle' : 'zwei Stellen'} nach links (hänge ${factor === 10 ? 'eine 0' : 'zwei Nullen'} an).`
+        trickTitle: `Nullen-Anhänge-Trick (· ${factor})`,
+        trickSteps: [
+          `Zähle die Nullen von ${factor}: Es ${factor === 10 ? 'ist <strong>1 Null</strong>' : 'sind <strong>2 Nullen</strong>'}.`,
+          `Schreibe ${fmtNum(a)} ab und hänge hinten ${factor === 10 ? '<span class="trick-highlight">eine 0</span>' : '<span class="trick-highlight">zwei Nullen (00)</span>'} an!`
+        ]
       };
     } else {
       const divisor = pick([10, 100]);
@@ -1223,7 +1412,11 @@ const generators = {
         unit: '',
         answer: ans,
         solutionText: `${fmtNum(a)} : ${divisor} = ${fmtNum(ans)}`,
-        hint: `Beim Teilen durch ${divisor} streichst du hinten ${divisor === 10 ? 'eine 0' : 'zwei Nullen'} weg.`
+        trickTitle: `Nullen-Streich-Trick (: ${divisor})`,
+        trickSteps: [
+          `Teilen durch ${divisor} ist das Gegenteil von Malnehmen.`,
+          `Streiche hinten bei ${fmtNum(a)} einfach <span class="trick-highlight">${divisor === 10 ? '1 Null' : '2 Nullen'}</span> weg!`
+        ]
       };
     }
   },
@@ -1232,7 +1425,6 @@ const generators = {
   weight_convert() {
     const mode = randInt(1, 4);
     if (mode === 1) {
-      // kg -> g
       const kg = randInt(2, 9);
       const ans = kg * 1000;
       return {
@@ -1244,10 +1436,13 @@ const generators = {
         unit: 'g',
         answer: ans,
         solutionText: `${kg} kg = ${fmtNum(ans)} g`,
-        hint: `Merke: 1 kg = 1.000 g. Rechne also ${kg} · 1.000.`
+        trickTitle: 'Kilo-Trick (1.000er-Sprung)',
+        trickSteps: [
+          `Das Wort „Kilo“ bedeutet <strong>1.000</strong> (1 kg = 1.000 g).`,
+          `Hänge an die ${kg} einfach <span class="trick-highlight">drei Nullen (000)</span> an!`
+        ]
       };
     } else if (mode === 2) {
-      // g -> kg
       const kg = randInt(2, 9);
       const g = kg * 1000;
       return {
@@ -1259,10 +1454,13 @@ const generators = {
         unit: 'kg',
         answer: kg,
         solutionText: `${fmtNum(g)} g = ${kg} kg`,
-        hint: `1.000 g sind 1 kg. Teile ${fmtNum(g)} durch 1.000.`
+        trickTitle: '3-Nullen-Wegstreich-Trick',
+        trickSteps: [
+          `1.000 g sind 1 kg. Streiche bei ${fmtNum(g)} g hinten <span class="trick-highlight">drei Nullen</span> weg!`,
+          `Übrig bleibt direkt die Zahl für Kilogramm.`
+        ]
       };
     } else if (mode === 3) {
-      // t -> kg oder kg -> t
       const t = randInt(2, 9);
       if (Math.random() < 0.5) {
         return {
@@ -1274,7 +1472,11 @@ const generators = {
           unit: 'kg',
           answer: t * 1000,
           solutionText: `${t} t = ${fmtNum(t * 1000)} kg`,
-          hint: `1 Tonne (1 t) hat 1.000 Kilogramm (1.000 kg).`
+          trickTitle: 'Tonnen-Trick (1 t = 1.000 kg)',
+          trickSteps: [
+            `Genau wie bei kg und g gilt auch hier die Zahl <strong>1.000</strong>.`,
+            `Rechne <span class="trick-highlight">${t} · 1.000</span> (3 Nullen anhängen).`
+          ]
         };
       } else {
         return {
@@ -1286,14 +1488,18 @@ const generators = {
           unit: 't',
           answer: t,
           solutionText: `${fmtNum(t * 1000)} kg = ${t} t`,
-          hint: `1.000 kg ergeben genau 1 t.`
+          trickTitle: 'Von kg zu t (3 Nullen weg)',
+          trickSteps: [
+            `1.000 kg sind 1 Tonne.`,
+            `Streiche die <span class="trick-highlight">drei Nullen</span> hinten weg, um Tonnen zu erhalten.`
+          ]
         };
       }
     } else {
-      // Gemischte kg + g -> g (mit Nullen-Falle!)
       const kg = randInt(1, 8);
       const gPart = pick([50, 80, 150, 250, 400, 750, 5]);
       const totalG = kg * 1000 + gPart;
+      const paddedG = String(gPart).padStart(3, '0');
       return {
         domain: 'weights',
         category: 'Gewichte • Umwandeln',
@@ -1303,13 +1509,17 @@ const generators = {
         unit: 'g',
         answer: totalG,
         solutionText: `${kg} kg ${gPart} g = ${fmtNum(kg * 1000)} g + ${gPart} g = ${fmtNum(totalG)} g`,
-        hint: `Wandle zuerst ${kg} kg in ${fmtNum(kg * 1000)} g um und addiere dann ${gPart} g dazu!`
+        trickTitle: 'Der 3-Stellen-Trick (Achtung Nullen-Falle!)',
+        trickSteps: [
+          `Hinter den Kilogramm (${kg}) kommen immer genau <strong>3 Stellen</strong> für die Gramm.`,
+          `Schreibe ${gPart} g dreistellig mit führenden Nullen: <span class="trick-highlight">${paddedG}</span>`,
+          `Setze zusammen: <span class="trick-highlight">${kg}.${paddedG} g</span>`
+        ]
       };
     }
   },
 
   weight_split() {
-    // g -> kg und g (zwei Eingabefelder!)
     const isTon = Math.random() < 0.35;
     if (!isTon) {
       const kg = randInt(1, 9);
@@ -1326,7 +1536,11 @@ const generators = {
         answer1: kg,
         answer2: g,
         solutionText: `${fmtNum(total)} g = ${kg} kg ${g} g`,
-        hint: `Die Tausenderstelle zeigt die vollen Kilogramm an, die restlichen drei Stellen sind die Gramm.`
+        trickTitle: 'Tausender-Trennstrich-Trick',
+        trickSteps: [
+          `Ziehe nach der Tausenderstelle einen gedanklichen Trennstrich: <span class="trick-highlight">${kg} | ${String(g).padStart(3, '0')}</span>`,
+          `Links vom Strich stehen die vollen <strong>kg</strong> (${kg}), rechts vom Strich die <strong>g</strong> (${g}).`
+        ]
       };
     } else {
       const t = randInt(1, 8);
@@ -1343,7 +1557,11 @@ const generators = {
         answer1: t,
         answer2: kg,
         solutionText: `${fmtNum(total)} kg = ${t} t ${kg} kg`,
-        hint: `Die Tausenderstelle sind die vollen Tonnen (1.000 kg = 1 t), der Rest bleibt in kg.`
+        trickTitle: 'Tausender-Trennstrich-Trick',
+        trickSteps: [
+          `Trenne nach dem Tausenderpunkt: <span class="trick-highlight">${t} | ${String(kg).padStart(3, '0')}</span>`,
+          `Vorne stehen die vollen Tonnen (<span class="trick-highlight">${t} t</span>), hinten die restlichen Kilogramm (<span class="trick-highlight">${kg} kg</span>).`
+        ]
       };
     }
   },
@@ -1351,7 +1569,6 @@ const generators = {
   weight_calc() {
     const mode = randInt(1, 3);
     if (mode === 1) {
-      // Addition in g mit Übertrag über 1000g
       const a = randInt(4, 18) * 100;
       const b = randInt(3, 15) * 100;
       const ans = a + b;
@@ -1364,10 +1581,13 @@ const generators = {
         unit: 'g',
         answer: ans,
         solutionText: `${fmtNum(a)} g + ${fmtNum(b)} g = ${fmtNum(ans)} g (${(ans/1000).toLocaleString('de-DE')} kg)`,
-        hint: `Rechne wie bei normalen Zahlen bis 10.000 und vergiss die Einheit g nicht.`
+        trickTitle: 'Nullen-Trick bei Gramm-Zahlen',
+        trickSteps: [
+          `Beide Zahlen enden auf zwei Nullen: Rechne erst <span class="trick-highlight">${a / 100} + ${b / 100} = ${(a + b) / 100}</span>.`,
+          `Hänge die zwei Nullen wieder an → <span class="trick-highlight">${fmtNum(ans)} g</span>.`
+        ]
       };
     } else if (mode === 2) {
-      // Gemischte Einheiten addieren -> Ergebnis in g
       const kg = randInt(1, 4);
       const g1 = randInt(2, 8) * 100;
       const g2 = randInt(2, 9) * 100;
@@ -1381,10 +1601,13 @@ const generators = {
         unit: 'g',
         answer: ans,
         solutionText: `${fmtNum(kg * 1000 + g1)} g + ${g2} g = ${fmtNum(ans)} g`,
-        hint: `Wandle zuerst alles in Gramm um: ${kg} kg ${g1} g sind ${fmtNum(kg * 1000 + g1)} g.`
+        trickTitle: 'Erst Gramm-Teile bündeln!',
+        trickSteps: [
+          `1. Rechne zuerst nur die Gramm zusammen: <span class="trick-highlight">${g1} g + ${g2} g = ${fmtNum(g1 + g2)} g</span>`,
+          `2. Zähle danach die <span class="trick-highlight">${kg} kg (= ${fmtNum(kg * 1000)} g)</span> dazu!`
+        ]
       };
     } else {
-      // Subtraktion: z.B. 3 kg - 450 g = ? g
       const kg = randInt(2, 6);
       const subG = pick([150, 250, 300, 450, 600, 750, 850]);
       const ans = kg * 1000 - subG;
@@ -1397,42 +1620,48 @@ const generators = {
         unit: 'g',
         answer: ans,
         solutionText: `${fmtNum(kg * 1000)} g − ${subG} g = ${fmtNum(ans)} g`,
-        hint: `Wandle ${kg} kg zuerst in ${fmtNum(kg * 1000)} g um, dann kannst du leicht abziehen!`
+        trickTitle: '1 Kilogramm anknabbern-Trick',
+        trickSteps: [
+          `Nimm von den ${kg} kg nur <strong>1 kg (= 1.000 g)</strong> weg, um davon abzuziehen: <span class="trick-highlight">1.000 g − ${subG} g = ${1000 - subG} g</span>`,
+          `Die übrigen <span class="trick-highlight">${kg - 1} kg (= ${fmtNum((kg - 1) * 1000)} g)</span> bleiben einfach erhalten!`
+        ]
       };
     }
   },
 
   weight_complement() {
     const isTon = Math.random() < 0.4;
-    if (!isTon) {
-      const given = pick([150, 200, 250, 350, 400, 450, 550, 650, 750, 820, 900]);
-      const ans = 1000 - given;
-      return {
-        domain: 'weights',
-        category: 'Gewichte • Ergänzen',
-        prompt: 'Wie viel Gramm (g) fehlen bis zu 1 Kilogramm?',
-        displayHtml: `<div class="task-equation">${given} g + <span style="color:var(--primary)">?</span> g = 1 kg</div>`,
-        type: 'single',
-        unit: 'g',
-        answer: ans,
-        solutionText: `${given} g + ${ans} g = 1.000 g = 1 kg`,
-        hint: `Denke daran: 1 kg = 1.000 g. Ergänze von ${given} auf 1.000!`
-      };
-    } else {
-      const given = pick([150, 250, 300, 450, 500, 650, 750, 850]);
-      const ans = 1000 - given;
-      return {
-        domain: 'weights',
-        category: 'Gewichte • Ergänzen',
-        prompt: 'Wie viel Kilogramm (kg) fehlen bis zu 1 Tonne?',
-        displayHtml: `<div class="task-equation">${given} kg + <span style="color:var(--primary)">?</span> kg = 1 t</div>`,
-        type: 'single',
-        unit: 'kg',
-        answer: ans,
-        solutionText: `${given} kg + ${ans} kg = 1.000 kg = 1 t`,
-        hint: `Denke daran: 1 t = 1.000 kg. Ergänze von ${given} auf 1.000!`
-      };
-    }
+    const unit = isTon ? 'kg' : 'g';
+    const bigUnit = isTon ? '1 t' : '1 kg';
+    const given = pick([150, 200, 250, 350, 400, 450, 550, 650, 750, 820, 900]);
+    const ans = 1000 - given;
+    const nextH = Math.ceil((given + 1) / 100) * 100;
+    const step1 = nextH - given;
+    const step2 = 1000 - nextH;
+
+    const steps = step1 > 0
+      ? [
+          `1. Ergänze ${given} ${unit} erst zum nächsten Hunderter (${nextH}): <span class="trick-highlight">+ ${step1} ${unit}</span>`,
+          `2. Von ${nextH} bis 1.000 ${unit} (${bigUnit}) fehlen noch: <span class="trick-highlight">+ ${step2} ${unit}</span>`,
+          `3. Zusammen: <span class="trick-highlight">${step1} + ${step2} = ?</span>`
+        ]
+      : [
+          `Denke an die verliebten Zahlen bis 10: <span class="trick-highlight">${given / 100} + ? = 10</span>`,
+          `Hänge danach wieder zwei Nullen an (weil 1.000 ${unit} = ${bigUnit}).`
+        ];
+
+    return {
+      domain: 'weights',
+      category: 'Gewichte • Ergänzen',
+      prompt: `Wie viel ${unit} fehlen bis zu ${bigUnit}?`,
+      displayHtml: `<div class="task-equation">${given} ${unit} + <span style="color:var(--primary)">?</span> ${unit} = ${bigUnit}</div>`,
+      type: 'single',
+      unit,
+      answer: ans,
+      solutionText: `${given} ${unit} + ${ans} ${unit} = 1.000 ${unit} = ${bigUnit}`,
+      trickTitle: `Ergänzen auf 1.000 ${unit} (${bigUnit})`,
+      trickSteps: steps
+    };
   },
 
   weight_word() {
@@ -1446,7 +1675,11 @@ const generators = {
           unit: 'g',
           answer: ans,
           solution: `${fmtNum(apples)} g + ${fmtNum(bananas)} g = ${fmtNum(ans)} g`,
-          hint: `Rechne beide Gewichte zusammen (Plusaufgabe).`
+          trickTitle: 'Signalwort „insgesamt“ → Plusaufgabe',
+          trickSteps: [
+            `Addiere beide Zahlen stellenweise: <span class="trick-highlight">${fmtNum(apples)} g + ${fmtNum(bananas)} g</span>`,
+            `Tipp: Zerlege die zweite Zahl in Tausender und Hunderter.`
+          ]
         };
       },
       () => {
@@ -1458,7 +1691,11 @@ const generators = {
           unit: 'kg',
           answer: ans,
           solution: `${truckMax} t = ${fmtNum(truckMax * 1000)} kg. ${fmtNum(truckMax * 1000)} kg − ${fmtNum(loaded)} kg = ${fmtNum(ans)} kg.`,
-          hint: `Wandle zuerst ${truckMax} t in Kilogramm um (${fmtNum(truckMax * 1000)} kg) und ziehe ${fmtNum(loaded)} kg ab.`
+          trickTitle: 'Erst gleiche Einheit herstellen!',
+          trickSteps: [
+            `1. Wandle ${truckMax} t in Kilogramm um: <span class="trick-highlight">${truckMax} t = ${fmtNum(truckMax * 1000)} kg</span>`,
+            `2. Ergänze von ${fmtNum(loaded)} kg bis ${fmtNum(truckMax * 1000)} kg (oder rechne Minus).`
+          ]
         };
       },
       () => {
@@ -1470,7 +1707,11 @@ const generators = {
           unit: 'g',
           answer: ans,
           solution: `${flour} kg = ${fmtNum(flour * 1000)} g. ${fmtNum(flour * 1000)} g − ${used} g = ${fmtNum(ans)} g.`,
-          hint: `Rechne ${flour} kg zuerst in Gramm um (${fmtNum(flour * 1000)} g).`
+          trickTitle: '1-Kilogramm-Trick beim Abziehen',
+          trickSteps: [
+            `1. ${flour} kg sind <span class="trick-highlight">${fmtNum(flour * 1000)} g</span>.`,
+            `2. Ziehe ${used} g von 1.000 g ab (<span class="trick-highlight">1.000 − ${used} = ${1000 - used} g</span>) und behalte die restlichen ${flour - 1}.000 g!`
+          ]
         };
       },
       () => {
@@ -1482,7 +1723,11 @@ const generators = {
           unit: 'kg',
           answer: ans,
           solution: `${packs} · ${weightEach} g = ${fmtNum(packs * weightEach)} g = ${ans} kg.`,
-          hint: `Rechne zuerst ${packs} · ${weightEach} g aus und wandle das Ergebnis dann in kg um (1.000 g = 1 kg).`
+          trickTitle: 'Päckchen-Bündel-Trick',
+          trickSteps: [
+            `Immer <span class="trick-highlight">${1000 / weightEach} Packungen</span> à ${weightEach} g ergeben genau <strong>1 kg</strong>!`,
+            `Wie oft passen ${1000 / weightEach} Packungen in ${packs} Packungen?`
+          ]
         };
       }
     ];
@@ -1497,7 +1742,8 @@ const generators = {
       unit: sc.unit,
       answer: sc.answer,
       solutionText: sc.solution,
-      hint: sc.hint
+      trickTitle: sc.trickTitle,
+      trickSteps: sc.trickSteps
     };
   }
 };
@@ -1561,6 +1807,26 @@ document.querySelectorAll('#main-topic-filters .pill-btn').forEach(btn => {
   });
 });
 
+// ==================== LAMP / RECHENTRICK TOGGLE ====================
+function updateLampUI() {
+  const lampBtn = document.getElementById('lamp-btn');
+  const trickBox = document.getElementById('trick-box');
+  if (lampActive) {
+    lampBtn.classList.add('lit');
+    lampBtn.setAttribute('aria-pressed', 'true');
+    trickBox.classList.add('show');
+  } else {
+    lampBtn.classList.remove('lit');
+    lampBtn.setAttribute('aria-pressed', 'false');
+    trickBox.classList.remove('show');
+  }
+}
+
+function toggleLamp() {
+  lampActive = !lampActive;
+  updateLampUI();
+}
+
 // ==================== TASK ENGINE ====================
 function nextTask() {
   taskAnswered = false;
@@ -1569,9 +1835,6 @@ function nextTask() {
   const fb = document.getElementById('feedback-box');
   fb.className = 'feedback-box';
   fb.innerHTML = '';
-
-  const hintBox = document.getElementById('hint-box');
-  hintBox.className = 'hint-box';
 
   document.getElementById('btn-check').style.display = 'flex';
   document.getElementById('btn-next').style.display = 'none';
@@ -1593,7 +1856,16 @@ function nextTask() {
   document.getElementById('task-category-badge').textContent = currentTask.category;
   document.getElementById('task-prompt').textContent = currentTask.prompt;
   document.getElementById('task-display').innerHTML = currentTask.displayHtml;
-  hintBox.innerHTML = `<strong>💡 Rechen-Tipp:</strong> ${currentTask.hint}`;
+
+  const trickBox = document.getElementById('trick-box');
+  const stepsHtml = currentTask.trickSteps.map(s => `<li>${s}</li>`).join('');
+  trickBox.innerHTML = `
+    <div class="trick-header">
+      <span>💡 Rechentrick: ${currentTask.trickTitle}</span>
+    </div>
+    <ul class="trick-steps">${stepsHtml}</ul>
+  `;
+  updateLampUI();
 
   const ansArea = document.getElementById('answer-area');
   if (currentTask.type === 'single') {
@@ -1650,11 +1922,6 @@ function selectChoice(val, btn) {
   selectedChoice = val;
   document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
-}
-
-function toggleHint() {
-  const hb = document.getElementById('hint-box');
-  hb.classList.toggle('show');
 }
 
 function checkAnswer() {
@@ -1730,6 +1997,11 @@ function checkAnswer() {
       <div class="feedback-title">❌ Nicht ganz!</div>
       <div>Richtige Lösung: <strong>${currentTask.solutionText}</strong></div>
     `;
+    // Bei falscher Antwort Lampe automatisch einschalten, damit der Rechentrick sichtbar wird
+    if (!lampActive) {
+      lampActive = true;
+      updateLampUI();
+    }
   }
 
   saveState();
