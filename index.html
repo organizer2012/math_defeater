@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.23)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.24)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -503,7 +503,7 @@
   }
 
 
-  /* Visual Build / Mosaic Stage (🧩 Aufbau-Modus) */
+  /* Visual Build / Mosaic Stage (🧩 Aufbau-Modus mit echtem 10-Teile-Puzzlebild) */
   .build-stage {
     flex-shrink: 0;
     background: linear-gradient(180deg, #0f172a 0%, #1e293b 100%);
@@ -568,66 +568,71 @@
   .build-grid {
     display: grid;
     grid-template-columns: repeat(5, 1fr);
-    gap: 4px;
+    gap: 0px;
     position: relative;
+    border-radius: 8px;
+    overflow: visible;
+    background: rgba(15, 23, 42, 0.65);
+    border: 1.5px solid rgba(148, 163, 184, 0.45);
   }
 
   .mosaic-tile {
-    height: 24px;
-    border-radius: 6px;
-    background: rgba(255, 255, 255, 0.07);
-    border: 1.5px dashed #64748b;
+    height: 36px;
+    background: rgba(255, 255, 255, 0.04);
+    border: 1px dashed rgba(148, 163, 184, 0.35);
     display: flex;
     align-items: center;
     justify-content: center;
-    font-size: 0.82rem;
+    font-size: 0.76rem;
     font-weight: 800;
     color: #94a3b8;
     position: relative;
-    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background 0.2s, border-color 0.2s;
+    transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), opacity 0.25s ease;
   }
 
   .mosaic-tile.placed {
-    border-style: solid;
+    border: 1px solid rgba(255, 255, 255, 0.35);
     color: #fff;
-    box-shadow: inset 0 -2px 0 rgba(0, 0, 0, 0.22);
   }
 
-  .mosaic-tile.motif-rocket.placed {
-    background: linear-gradient(135deg, #6366f1, #4338ca);
-    border-color: #a5b4fc;
+  .mosaic-tile svg.puzzle-piece-svg {
+    width: 100%;
+    height: 100%;
+    display: block;
+    overflow: visible;
   }
 
-  .mosaic-tile.motif-castle.placed {
-    background: linear-gradient(135deg, #f59e0b, #d97706);
-    border-color: #fde68a;
-  }
-
-  .mosaic-tile.motif-robot.placed {
-    background: linear-gradient(135deg, #10b981, #059669);
-    border-color: #6ee7b7;
+  .mosaic-tile .piece-num-badge {
+    position: relative;
+    z-index: 2;
+    background: rgba(15, 23, 42, 0.65);
+    color: #e2e8f0;
+    border-radius: 99px;
+    padding: 0 6px;
+    font-size: 0.72rem;
+    line-height: 1.25;
   }
 
   .mosaic-tile.place-anim {
-    z-index: 12;
+    z-index: 15;
     animation: tilePlaceAnim 0.58s cubic-bezier(0.34, 1.56, 0.64, 1) forwards;
   }
 
   .mosaic-tile.undo-anim {
-    z-index: 12;
+    z-index: 15;
     animation: tileUndoAnim 0.52s ease-out forwards;
   }
 
   @keyframes tilePlaceAnim {
     0% {
-      transform: scale(0.3) translateY(-16px) rotate(-15deg);
-      opacity: 0.25;
+      transform: scale(0.35) translateY(-16px) rotate(-12deg);
+      opacity: 0.3;
       filter: brightness(2.2) drop-shadow(0 0 10px #fde047);
     }
     55% {
-      transform: scale(1.26) translateY(2px) rotate(5deg);
+      transform: scale(1.22) translateY(2px) rotate(4deg);
       opacity: 1;
-      filter: brightness(1.4);
+      filter: brightness(1.35);
     }
     100% {
       transform: scale(1) translateY(0) rotate(0deg);
@@ -639,21 +644,17 @@
   @keyframes tileUndoAnim {
     0% {
       transform: scale(1);
-      background: #ef4444;
-      border-color: #fca5a5;
+      filter: brightness(1.6) hue-rotate(-25deg);
       opacity: 1;
     }
     40% {
-      transform: scale(1.18) rotate(10deg);
-      background: #dc2626;
+      transform: scale(1.16) rotate(8deg);
       opacity: 0.85;
     }
     100% {
-      transform: scale(0.85);
-      opacity: 0.45;
-      background: rgba(255, 255, 255, 0.07);
-      border-style: dashed;
-      border-color: #64748b;
+      transform: scale(0.92);
+      opacity: 0.5;
+      filter: none;
     }
   }
 
@@ -663,8 +664,7 @@
   }
 
   body.pad-active:not(.trick-open) .mosaic-tile {
-    height: 17px;
-    font-size: 0.7rem;
+    height: 27px;
   }
 
   body.pad-active:not(.trick-open) .demolition-stage {
@@ -2109,7 +2109,7 @@
       </button>
       <span class="app-brand-text">Mathe-Profi 4</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.23</span>
+      <span class="version-badge">v1.24</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -2607,7 +2607,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v123';
+const STORAGE_KEY = 'mathe_profi_4_v124';
 
 function getTodayStr() {
   const d = new Date();
@@ -2692,6 +2692,7 @@ function loadStore() {
   try {
     const keys = [
       STORAGE_KEY,
+      'mathe_profi_4_v123',
       'mathe_profi_4_v122',
       'mathe_profi_4_v121',
       'mathe_profi_4_v113',
@@ -2761,23 +2762,105 @@ const buildMotifs = {
   rocket: {
     id: 'rocket',
     icon: '🚀',
-    name: 'Sternen-Rakete',
-    cssClass: 'motif-rocket',
-    parts: ['🔥', '⚙️', '🛢️', '🛡️', '🪟', '🛰️', '🧭', '🔺', '✨', '🚀']
+    name: 'Raketen-Bild',
+    sky: ['#090d1e', '#172554'],
+    renderScene: () => `
+      <!-- Sterne -->
+      <circle cx="32" cy="14" r="1.4" fill="#fde047"/>
+      <circle cx="95" cy="10" r="1.1" fill="#ffffff"/>
+      <circle cx="158" cy="16" r="1.5" fill="#fde047"/>
+      <circle cx="220" cy="12" r="1.2" fill="#93c5fd"/>
+      <circle cx="275" cy="15" r="1.4" fill="#fde047"/>
+      <!-- Mond & Planet -->
+      <circle cx="252" cy="22" r="11" fill="#fef08a"/>
+      <circle cx="256" cy="19" r="3" fill="#fde047"/>
+      <ellipse cx="52" cy="26" rx="14" ry="4" fill="#c084fc" opacity="0.8"/>
+      <circle cx="52" cy="26" r="7" fill="#a855f7"/>
+      <!-- Rakete in der Mitte (x=130..170, y=10..56) -->
+      <polygon points="150,8 137,26 163,26" fill="#ef4444"/>
+      <rect x="139" y="26" width="22" height="22" rx="3" fill="#f8fafc"/>
+      <circle cx="150" cy="36" r="6" fill="#38bdf8" stroke="#1e293b" stroke-width="2"/>
+      <polygon points="139,38 128,50 139,48" fill="#f97316"/>
+      <polygon points="161,38 172,50 161,48" fill="#f97316"/>
+      <!-- Triebwerksflamme -->
+      <polygon points="143,48 150,66 157,48" fill="#fb923c"/>
+      <polygon points="146,48 150,61 154,48" fill="#fde047"/>
+      <!-- Boden / Krater -->
+      <rect x="0" y="62" width="300" height="10" fill="#1e293b"/>
+      <ellipse cx="85" cy="65" rx="18" ry="3" fill="#334155"/>
+      <ellipse cx="215" cy="65" rx="22" ry="3" fill="#334155"/>
+    `
   },
   castle: {
     id: 'castle',
     icon: '🏰',
-    name: 'Ritter-Burg',
-    cssClass: 'motif-castle',
-    parts: ['🪨', '🧱', '🚪', '🧱', '🪨', '🛡️', '🪟', '👑', '🚩', '🏰']
+    name: 'Schloss-Bild',
+    sky: ['#38bdf8', '#bae6fd'],
+    renderScene: () => `
+      <!-- Sonne & Wolken -->
+      <circle cx="262" cy="15" r="10" fill="#facc15"/>
+      <ellipse cx="55" cy="16" rx="18" ry="6" fill="#ffffff" opacity="0.9"/>
+      <ellipse cx="185" cy="14" rx="16" ry="5" fill="#ffffff" opacity="0.85"/>
+      <!-- Hügel -->
+      <ellipse cx="60" cy="56" rx="75" ry="20" fill="#4ade80"/>
+      <ellipse cx="240" cy="56" rx="80" ry="20" fill="#22c55e"/>
+      <!-- Burg-Türme & Mauer -->
+      <rect x="95" y="22" width="20" height="36" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+      <polygon points="92,22 105,8 118,22" fill="#ef4444"/>
+      <line x1="105" y1="8" x2="105" y2="2" stroke="#1e293b" stroke-width="1.4"/>
+      <polygon points="105,2 114,5 105,8" fill="#fde047"/>
+
+      <rect x="185" y="22" width="20" height="36" fill="#e2e8f0" stroke="#475569" stroke-width="1.2"/>
+      <polygon points="182,22 195,8 208,22" fill="#ef4444"/>
+      <line x1="195" y1="8" x2="195" y2="2" stroke="#1e293b" stroke-width="1.4"/>
+      <polygon points="195,2 204,5 195,8" fill="#fde047"/>
+
+      <rect x="115" y="28" width="70" height="30" fill="#f1f5f9" stroke="#475569" stroke-width="1.2"/>
+      <polygon points="132,28 150,11 168,28" fill="#dc2626"/>
+      <!-- Burgtor -->
+      <path d="M141,58 L141,44 A9,9 0 0,1 159,44 L159,58 Z" fill="#78350f"/>
+      <!-- Fenster -->
+      <rect x="102" y="32" width="6" height="8" rx="3" fill="#1e293b"/>
+      <rect x="192" y="32" width="6" height="8" rx="3" fill="#1e293b"/>
+      <rect x="124" y="36" width="6" height="7" rx="3" fill="#1e293b"/>
+      <rect x="170" y="36" width="6" height="7" rx="3" fill="#1e293b"/>
+      <!-- Wiese vorne -->
+      <rect x="0" y="56" width="300" height="16" fill="#16a34a"/>
+    `
   },
   robot: {
     id: 'robot',
     icon: '🤖',
-    name: 'Mega-Roboter',
-    cssClass: 'motif-robot',
-    parts: ['🦾', '⚙️', '🔋', '🦿', '🛡️', '💡', '📡', '👀', '⚡', '🤖']
+    name: 'Roboter-Bild',
+    sky: ['#0f172a', '#1e1b4b'],
+    renderScene: () => `
+      <!-- Hintergrund-Gitter / Energie -->
+      <circle cx="150" cy="36" r="28" fill="#38bdf8" opacity="0.14"/>
+      <!-- Antenne -->
+      <line x1="150" y1="18" x2="150" y2="7" stroke="#94a3b8" stroke-width="2.5"/>
+      <circle cx="150" cy="6" r="4" fill="#ef4444"/>
+      <!-- Kopf -->
+      <rect x="124" y="17" width="52" height="22" rx="6" fill="#cbd5e1" stroke="#334155" stroke-width="1.5"/>
+      <!-- Augen -->
+      <circle cx="138" cy="27" r="5" fill="#0f172a"/>
+      <circle cx="138" cy="27" r="2.5" fill="#38bdf8"/>
+      <circle cx="162" cy="27" r="5" fill="#0f172a"/>
+      <circle cx="162" cy="27" r="2.5" fill="#38bdf8"/>
+      <!-- Mund -->
+      <rect x="137" y="34" width="26" height="3" rx="1.5" fill="#475569"/>
+      <!-- Rumpf -->
+      <rect x="118" y="40" width="64" height="22" rx="5" fill="#94a3b8" stroke="#334155" stroke-width="1.5"/>
+      <circle cx="150" cy="51" r="6" fill="#facc15" stroke="#ca8a04" stroke-width="1.2"/>
+      <circle cx="132" cy="48" r="2.5" fill="#22c55e"/>
+      <circle cx="168" cy="48" r="2.5" fill="#ef4444"/>
+      <!-- Arme -->
+      <rect x="102" y="43" width="15" height="6" rx="2" fill="#64748b"/>
+      <circle cx="99" cy="46" r="4" fill="#38bdf8"/>
+      <rect x="183" y="43" width="15" height="6" rx="2" fill="#64748b"/>
+      <circle cx="201" cy="46" r="4" fill="#38bdf8"/>
+      <!-- Boden -->
+      <rect x="0" y="64" width="300" height="8" fill="#1e293b"/>
+    `
   }
 };
 let buildTotalParts = 10;
@@ -2786,641 +2869,6 @@ let buildMotifKey = 'rocket';
 let buildLastChangedIdx = -1;
 let buildLastAction = ''; // 'place' | 'undo'
 let roundEnded = false;
-
-if (store.useCustomPad === null) {
-  store.useCustomPad = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-}
-
-let linkedFileHandle = null;
-let syncWriteInProgress = false;
-
-function buildExportPayload() {
-  store.profiles[store.activeId] = state;
-  return {
-    app: 'Mathe-Profi-4',
-    version: '1.21',
-    exportedAt: new Date().toISOString(),
-    data: store
-  };
-}
-
-async function writeToLinkedFile() {
-  if (!linkedFileHandle || syncWriteInProgress) return;
-  try {
-    syncWriteInProgress = true;
-    const writable = await linkedFileHandle.createWritable();
-    await writable.write(JSON.stringify(buildExportPayload(), null, 2));
-    await writable.close();
-    const st = document.getElementById('backup-status-text');
-    if (st) {
-      const now = new Date();
-      const hh = String(now.getHours()).padStart(2, '0');
-      const mm = String(now.getMinutes()).padStart(2, '0');
-      st.textContent = `✅ Auto-Sync aktiv (${linkedFileHandle.name} • ${hh}:${mm} Uhr)`;
-      st.classList.add('synced');
-    }
-  } catch (e) {
-    linkedFileHandle = null;
-    updateBackupUI();
-  } finally {
-    syncWriteInProgress = false;
-  }
-}
-
-function saveState() {
-  try {
-    store.profiles[store.activeId] = state;
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
-  } catch (e) {}
-  if (linkedFileHandle) {
-    writeToLinkedFile();
-  }
-}
-
-function updateBackupUI() {
-  const syncRow = document.getElementById('auto-sync-row');
-  const syncBtn = document.getElementById('btn-link-sync-file');
-  const statusEl = document.getElementById('backup-status-text');
-  if (syncRow && typeof window.showSaveFilePicker === 'function') {
-    syncRow.style.display = 'block';
-    if (syncBtn) {
-      syncBtn.textContent = linkedFileHandle
-        ? `✅ Verknüpft: ${linkedFileHandle.name}`
-        : '🔄 Auto-Sync-Datei verknüpfen (Desktop)';
-    }
-  }
-  if (statusEl && !linkedFileHandle && store.lastBackupAt) {
-    statusEl.textContent = `Letztes Backup: ${store.lastBackupAt}`;
-  }
-}
-
-async function linkAutoSyncFile() {
-  if (typeof window.showSaveFilePicker !== 'function') return;
-  try {
-    const handle = await window.showSaveFilePicker({
-      suggestedName: 'mathe-profi-4-spielstand.json',
-      types: [{
-        description: 'Mathe-Profi JSON-Spielstand',
-        accept: { 'application/json': ['.json'] }
-      }]
-    });
-    linkedFileHandle = handle;
-    await writeToLinkedFile();
-    updateBackupUI();
-  } catch (e) {}
-}
-
-function exportBackupFile() {
-  try {
-    const today = getTodayStr();
-    store.lastBackupAt = new Date().toLocaleString('de-DE', { day: '2-digit', month: '2-digit', year: 'numeric', hour: '2-digit', minute: '2-digit' });
-    saveState();
-    const jsonStr = JSON.stringify(buildExportPayload(), null, 2);
-    const blob = new Blob([jsonStr], { type: 'application/json;charset=utf-8' });
-    const url = URL.createObjectURL(blob);
-    const a = document.createElement('a');
-    a.href = url;
-    a.download = `mathe-profi-4-backup-${today}.json`;
-    document.body.appendChild(a);
-    a.click();
-    document.body.removeChild(a);
-    setTimeout(() => URL.revokeObjectURL(url), 1500);
-    updateBackupUI();
-  } catch (e) {
-    alert('Backup konnte nicht erstellt werden: ' + e.message);
-  }
-}
-
-function triggerImportBackup() {
-  const inp = document.getElementById('backup-file-input');
-  if (inp) {
-    inp.value = '';
-    inp.click();
-  }
-}
-
-function handleImportBackupFile(event) {
-  const file = event.target.files && event.target.files[0];
-  if (!file) return;
-  const reader = new FileReader();
-  reader.onload = function(e) {
-    try {
-      const parsed = JSON.parse(e.target.result);
-      const rawData = parsed && parsed.data ? parsed.data : parsed;
-      if (!rawData || (!rawData.profiles && typeof rawData.points !== 'number')) {
-        alert('Ungültige Backup-Datei.');
-        return;
-      }
-      const importedStore = migrateLegacyState(rawData);
-      const profileNames = Object.values(importedStore.profiles).map(p => p.name).join(', ');
-      if (!confirm(`Backup mit folgenden Profilen laden?
-(${profileNames})
-
-Aktuelle Browser-Daten werden dadurch ersetzt.`)) {
-        return;
-      }
-      store = importedStore;
-      if (!store.profiles[store.activeId]) {
-        store.activeId = Object.keys(store.profiles)[0] || 'p1';
-      }
-      state = store.profiles[store.activeId];
-      ensureDayEntry(state, getTodayStr());
-      selectedHistoryDate = getTodayStr();
-      saveState();
-      applyWorldAndAvatar();
-      updateHeader();
-      updateGameHUD();
-      renderStats();
-      if (currentView === 'practice' && !roundEnded) {
-        nextTask();
-      }
-      const st = document.getElementById('backup-status-text');
-      if (st) {
-        st.textContent = `✅ Backup erfolgreich geladen (${file.name})`;
-        st.classList.add('synced');
-      }
-    } catch (err) {
-      alert('Fehler beim Lesen der Backup-Datei.');
-    }
-  };
-  reader.readAsText(file);
-}
-
-function formatDuration(sec) {
-  const s = Math.max(0, Math.floor(sec || 0));
-  const mins = Math.floor(s / 60);
-  const rem = s % 60;
-  if (mins === 0) return `${rem} Sek.`;
-  const hrs = Math.floor(mins / 60);
-  const mRem = mins % 60;
-  if (hrs === 0) return `${mins} Min. ${rem} s`;
-  return `${hrs} Std. ${mRem} Min.`;
-}
-
-function getAccuracyPercent(p) {
-  if (!p || !p.attempts) return 0;
-  return Math.round((p.solved / p.attempts) * 100);
-}
-
-function switchProfile(profileId) {
-  if (!store.profiles[profileId]) return;
-  saveState();
-  store.activeId = profileId;
-  state = store.profiles[profileId];
-  if (state.dailyDate !== getTodayStr()) {
-    state.dailyDate = getTodayStr();
-    state.dailySolved = 0;
-  }
-  ensureDayEntry(state, getTodayStr());
-  selectedHistoryDate = getTodayStr();
-  saveState();
-  applyWorldAndAvatar();
-  updateHeader();
-  updateGameHUD();
-  renderStats();
-  if (currentView === 'practice' && !roundEnded) {
-    nextTask();
-  }
-}
-
-function toggleAccordion(secId) {
-  const sec = document.getElementById(secId);
-  if (!sec) return;
-  sec.classList.toggle('open');
-}
-
-function renameActiveProfile() {
-  const inp = document.getElementById('rename-profile-input');
-  if (!inp) return;
-  const newName = (inp.value || '').trim();
-  if (!newName) {
-    inp.focus();
-    return;
-  }
-  state.name = newName;
-  saveState();
-  updateHeader();
-  renderStats();
-}
-
-function deleteProfile(profileId) {
-  const ids = Object.keys(store.profiles);
-  if (ids.length <= 1 || !store.profiles[profileId]) return;
-
-  const target = store.profiles[profileId];
-  const targetName = target.name || 'Spieler';
-  if (!confirm(`Möchtest du das Profil „${targetName}“ wirklich dauerhaft löschen?`)) {
-    return;
-  }
-
-  delete store.profiles[profileId];
-
-  if (store.activeId === profileId) {
-    const remainingIds = Object.keys(store.profiles);
-    store.activeId = remainingIds[0];
-    state = store.profiles[store.activeId];
-    if (state.dailyDate !== getTodayStr()) {
-      state.dailyDate = getTodayStr();
-      state.dailySolved = 0;
-    }
-    ensureDayEntry(state, getTodayStr());
-    selectedHistoryDate = getTodayStr();
-    applyWorldAndAvatar();
-    updateHeader();
-    updateGameHUD();
-    if (currentView === 'practice' && !roundEnded) {
-      nextTask();
-    }
-  }
-
-  saveState();
-  renderStats();
-}
-
-function createProfile() {
-  const inp = document.getElementById('new-profile-name');
-  const rawName = (inp.value || '').trim();
-  if (!rawName) {
-    inp.focus();
-    return;
-  }
-  const existingCount = Object.keys(store.profiles).length;
-  const newId = 'p_' + Date.now();
-  const starterAvatars = ['🦉', '🚀', '🦄', '🐺', '🧙', '🐉'];
-  const newPlayer = makePlayerData(rawName, starterAvatars[existingCount % starterAvatars.length]);
-  ensureDayEntry(newPlayer, getTodayStr());
-  store.profiles[newId] = newPlayer;
-  store.activeId = newId;
-  state = newPlayer;
-  selectedHistoryDate = getTodayStr();
-  inp.value = '';
-  saveState();
-  applyWorldAndAvatar();
-  updateHeader();
-  updateGameHUD();
-  renderStats();
-}
-
-const IDLE_PAUSE_MS = 60000; // Nach 60 Sek. ohne Eingabe pausieren
-let lastInteractionAt = Date.now();
-
-function markUserInteraction() {
-  lastInteractionAt = Date.now();
-  updateSolveTimerBadge();
-}
-
-function isActivelySolving() {
-  if (document.hidden) return false;
-  if (currentView !== 'practice') return false;
-  if (roundEnded || taskAnswered) return false;
-  if (!currentTask) return false;
-  if (Date.now() - lastInteractionAt > IDLE_PAUSE_MS) return false;
-  return true;
-}
-
-function updateSolveTimerBadge() {
-  const pill = document.getElementById('solve-state-pill');
-  if (!pill) return;
-  const active = isActivelySolving();
-  pill.textContent = active ? '⏱️ Aktiv' : '⏸️ Pause';
-  pill.classList.toggle('paused', !active);
-}
-
-['pointerdown', 'keydown', 'input', 'touchstart'].forEach(evtName => {
-  document.addEventListener(evtName, markUserInteraction, { passive: true });
-});
-
-setInterval(() => {
-  if (isActivelySolving()) {
-    state.totalSeconds = (state.totalSeconds || 0) + 1;
-    const dayEntry = ensureDayEntry(state, getTodayStr());
-    dayEntry.seconds = (dayEntry.seconds || 0) + 1;
-    if (state.totalSeconds % 5 === 0) {
-      saveState();
-    }
-  }
-  updateSolveTimerBadge();
-  const badge = document.getElementById('active-profile-time-badge');
-  if (badge && currentView === 'stats') {
-    badge.textContent = `⏱️ ${formatDuration(state.totalSeconds)}`;
-  }
-}, 1000);
-
-// ==================== WORLDS & AVATARS ====================
-const worlds = [
-  { id: 'classic', icon: '🧭', name: 'Klassik-Blau', bodyClass: '' },
-  { id: 'space', icon: '🚀', name: 'Weltraum', bodyClass: 'theme-space' },
-  { id: 'nature', icon: '🌿', name: 'Tier-Dschungel', bodyClass: 'theme-nature' },
-  { id: 'magic', icon: '🔮', name: 'Magie-Schule', bodyClass: 'theme-magic' },
-  { id: 'stadium', icon: '⚽', name: 'Stadion-Cup', bodyClass: 'theme-stadium' }
-];
-
-const avatars = [
-  { emoji: '🦊', name: 'Fuchs', minPts: 0 },
-  { emoji: '🦉', name: 'Eule', minPts: 0 },
-  { emoji: '🚀', name: 'Rakete', minPts: 50 },
-  { emoji: '🦄', name: 'Einhorn', minPts: 100 },
-  { emoji: '🐺', name: 'Wolf', minPts: 200 },
-  { emoji: '🧙', name: 'Zauberer', minPts: 350 },
-  { emoji: '🐉', name: 'Drache', minPts: 500 },
-  { emoji: '👑', name: 'Champion', minPts: 850 }
-];
-
-function applyWorldAndAvatar() {
-  document.body.classList.remove('theme-space', 'theme-nature', 'theme-magic', 'theme-stadium');
-  const w = worlds.find(item => item.id === state.theme);
-  if (w && w.bodyClass) {
-    document.body.classList.add(w.bodyClass);
-  }
-  document.getElementById('hdr-avatar').textContent = state.avatar || '🦊';
-}
-
-function selectWorld(worldId) {
-  state.theme = worldId;
-  saveState();
-  applyWorldAndAvatar();
-  renderStats();
-}
-
-function selectAvatar(emoji, minPts) {
-  if (state.points < minPts) return;
-  state.avatar = emoji;
-  saveState();
-  applyWorldAndAvatar();
-  renderStats();
-}
-
-function openWorldTab() {
-  switchView('stats', null);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function toggleStatsView() {
-  if (currentView === 'stats') {
-    switchView('practice');
-  } else {
-    openWorldTab();
-  }
-}
-
-// ==================== SUBTOPICS CONFIG ====================
-const topicLabels = {
-  all: 'Alle Themen',
-  numbers: 'Bis 10.000',
-  weights: 'Gewichte'
-};
-
-const subtopicsMap = {
-  all: [
-    { id: 'all', label: '🎲 Bunter Mix' },
-    { id: 'add_sub', label: '➕➖ Plus & Minus' },
-    { id: 'sequences', label: '📈 Zahlenfolgen' },
-    { id: 'place_value', label: '🔢 Stellenwerte' },
-    { id: 'weight_compare', label: '⚖️ Gewichte vergleichen' },
-    { id: 'weight_calc', label: '🧮 Mit Gewichten rechnen' }
-  ],
-  numbers: [
-    { id: 'all', label: '🎲 Alle Zahlen-Aufgaben' },
-    { id: 'add_sub', label: '➕➖ Plus & Minus' },
-    { id: 'sequences', label: '📈 Zahlenfolgen' },
-    { id: 'place_value', label: '🔢 Stellenwerte' },
-    { id: 'neighbors_round', label: '🎯 Nachbarn & Runden' },
-    { id: 'compare_num', label: '⚖️ Zahlen vergleichen' },
-    { id: 'mul_div_10', label: '✖️➗ Mal & Geteilt (10/100)' },
-    { id: 'number_riddle', label: '🧩 Zahlenrätsel' },
-    { id: 'math_language', label: '🗣️ Mathematiksprache' }
-  ],
-  weights: [
-    { id: 'all', label: '🎲 Alle Gewichte' },
-    { id: 'weight_convert', label: '🔄 Umwandeln (mg/g/kg/t)' },
-    { id: 'weight_compare', label: '⚖️ Gewichte vergleichen' },
-    { id: 'weight_split', label: '📦 Gemischte Schreibweise' },
-    { id: 'weight_calc', label: '➕➖ Gewichte rechnen' },
-    { id: 'weight_complement', label: '🎯 Ergänzen auf 1 kg / 1 t' },
-    { id: 'weight_vocab', label: '⚖️ Waage & Fachsprache' },
-    { id: 'weight_word', label: '📖 Sachaufgaben (6 Schritte)' }
-  ]
-};
-
-// ==================== HELPERS ====================
-function randInt(min, max) {
-  return Math.floor(Math.random() * (max - min + 1)) + min;
-}
-
-function pick(arr) {
-  return arr[Math.floor(Math.random() * arr.length)];
-}
-
-function fmtNum(n) {
-  return n.toLocaleString('de-DE');
-}
-
-function parseGermanNum(str) {
-  if (typeof str !== 'string') return NaN;
-  const cleaned = str.trim().replace(/\./g, '').replace(/\s+/g, '').replace(',', '.');
-  if (cleaned === '') return NaN;
-  return Number(cleaned);
-}
-
-// ==================== GAMING MODES ENGINE ====================
-const bossNames = [
-  'Zahlen-Drache 🐉',
-  'Gewichts-Golem 🗿',
-  'Tausender-Troll 👹',
-  'Komma-Krake 🐙',
-  'Waagen-Wächter 🤖'
-];
-
-function stopSprintTimer() {
-  if (sprintTimerId) {
-    clearInterval(sprintTimerId);
-    sprintTimerId = null;
-  }
-  sprintRunning = false;
-}
-
-function selectGameMode(mode) {
-  stopSprintTimer();
-  gameMode = mode;
-  roundEnded = false;
-
-  document.querySelectorAll('#game-mode-strip .mode-pill').forEach(btn => {
-    btn.classList.toggle('active', btn.dataset.mode === mode);
-  });
-
-  if (mode === 'sprint') {
-    sprintSecondsLeft = 60;
-    sprintScore = 0;
-    sprintRunning = true;
-    sprintTimerId = setInterval(() => {
-      if (currentView !== 'practice' || gameMode !== 'sprint' || roundEnded) return;
-      sprintSecondsLeft--;
-      updateGameHUD();
-      if (sprintSecondsLeft <= 0) {
-        finishGameRound('sprint');
-      }
-    }, 1000);
-  } else if (mode === 'survival') {
-    survivalHearts = 3;
-    survivalScore = 0;
-  } else if (mode === 'boss') {
-    bossStep = 1;
-    bossName = pick(bossNames);
-  } else if (mode === 'demolition') {
-    demoTotalBricks = 10;
-    demoRemainingBricks = 10;
-    demoStyle = Math.random() < 0.5 ? 'brick' : 'ice';
-    demoLastChangedIdx = -1;
-    demoLastAction = '';
-  } else if (mode === 'build') {
-    buildTotalParts = 10;
-    buildPlacedParts = 0;
-    buildLastChangedIdx = -1;
-    buildLastAction = '';
-  }
-
-  document.getElementById('active-task-container').style.display = 'block';
-  document.getElementById('game-over-container').style.display = 'none';
-  updateGameHUD();
-  updateSolveTimerBadge();
-  nextTask();
-}
-
-function updateGameHUD() {
-  const hud = document.getElementById('game-hud');
-  const dailyDone = Math.min(state.dailySolved, 10);
-
-  if (gameMode === 'explorer') {
-    hud.innerHTML = `
-      <div class="hud-left">
-        <span>🧘 Entdecker</span>
-        <span class="solve-state-pill paused" id="solve-state-pill">⏱️ Aktiv</span>
-      </div>
-      <div class="hud-right">
-        <span style="color:var(--text-muted);">Tagesziel:</span>
-        <span>${dailyDone >= 10 ? '✅ 10/10' : `${dailyDone}/10 🎯`}</span>
-      </div>
-    `;
-  } else if (gameMode === 'sprint') {
-    const urgentClass = sprintSecondsLeft <= 10 ? 'timer-urgent' : '';
-    hud.innerHTML = `
-      <div class="hud-left">
-        <span class="${urgentClass}">⏱️ ${sprintSecondsLeft}s</span>
-        <span>•</span>
-        <span>✅ ${sprintScore} gelöst</span>
-      </div>
-      <div class="hud-right">
-        <span style="color:var(--text-muted);">Rekord: ${state.sprintBest}</span>
-      </div>
-    `;
-  } else if (gameMode === 'survival') {
-    const heartsDisplay = '❤️'.repeat(survivalHearts) + '🤍'.repeat(Math.max(0, 3 - survivalHearts));
-    hud.innerHTML = `
-      <div class="hud-left">
-        <span>${heartsDisplay}</span>
-      </div>
-      <div class="hud-right">
-        <span>Runde: ${survivalScore}</span>
-        <span style="color:var(--text-muted);">(Rekord: ${state.survivalBest})</span>
-      </div>
-    `;
-  } else if (gameMode === 'boss') {
-    const remaining = bossMaxSteps - bossStep + 1;
-    const pct = Math.max(0, Math.round((remaining / bossMaxSteps) * 100));
-    hud.innerHTML = `
-      <div class="hud-left">
-        <span>${bossName}</span>
-      </div>
-      <div class="hud-right" style="flex:1; justify-content:flex-end;">
-        <div class="boss-hp-wrap"><div class="boss-hp-fill" style="width:${pct}%"></div></div>
-        <span>${bossStep}/${bossMaxSteps}</span>
-      </div>
-    `;
-  } else if (gameMode === 'demolition') {
-    const destroyed = demoTotalBricks - demoRemainingBricks;
-    const label = demoStyle === 'ice' ? '🧊 Eis-Kristallwand' : '🧱 Festungsmauer';
-    hud.innerHTML = `
-      <div class="hud-left">
-        <span>${label}</span>
-      </div>
-      <div class="hud-right">
-        <span>💥 ${destroyed}/${demoTotalBricks} zerlegt</span>
-      </div>
-    `;
-  } else if (gameMode === 'build') {
-    const motif = buildMotifs[buildMotifKey] || buildMotifs.rocket;
-    hud.innerHTML = `
-      <div class="hud-left">
-        <span>${motif.icon} ${motif.name}</span>
-      </div>
-      <div class="hud-right">
-        <span>🧩 ${buildPlacedParts}/${buildTotalParts} Teile</span>
-      </div>
-    `;
-  }
-
-  renderDemolitionStage();
-  renderBuildStage();
-}
-
-function renderDemolitionStage() {
-  const stage = document.getElementById('demolition-stage');
-  if (!stage) return;
-  if (gameMode !== 'demolition' || roundEnded) {
-    stage.style.display = 'none';
-    stage.classList.remove('stage-shake', 'stage-rebuild-pulse');
-    return;
-  }
-  stage.style.display = 'block';
-
-  // Bühnen-Wackeln oder Rückbau-Puls bei neuer Aktion auslösen
-  stage.classList.remove('stage-shake', 'stage-rebuild-pulse');
-  if (demoLastAction === 'blast') {
-    void stage.offsetWidth;
-    stage.classList.add('stage-shake');
-  } else if (demoLastAction === 'rebuild') {
-    void stage.offsetWidth;
-    stage.classList.add('stage-rebuild-pulse');
-  }
-
-  const destroyedCount = demoTotalBricks - demoRemainingBricks;
-  const titleText = demoStyle === 'ice'
-    ? '❄️ Zersplittere alle Eisblöcke mit richtigen Lösungen!'
-    : '💥 Zerschieße die Mauer Block für Block!';
-  const brickIcon = demoStyle === 'ice' ? '🧊' : '🧱';
-
-  let bricksHtml = '';
-  for (let i = 0; i < demoTotalBricks; i++) {
-    const isDestroyed = i < destroyedCount;
-    const classes = ['wall-brick'];
-    if (demoStyle === 'ice') classes.push('ice-style');
-    if (isDestroyed) classes.push('destroyed');
-
-    let fxBadge = '';
-    if (i === demoLastChangedIdx && demoLastAction === 'blast') {
-      classes.push('blast-anim');
-      fxBadge = `<span class="brick-fx-pop">${demoStyle === 'ice' ? '❄️✨' : '💥✨'}</span>`;
-    } else if (i === demoLastChangedIdx && demoLastAction === 'rebuild') {
-      classes.push('rebuild-anim');
-      fxBadge = `<span class="brick-fx-pop">🔧</span>`;
-    }
-
-    bricksHtml += `<div class="${classes.join(' ')}">${isDestroyed ? '💥' : brickIcon}${fxBadge}</div>`;
-  }
-
-  // Einmalige Animations-Flags zurücksetzen, damit ein späteres Neu-Rendern sie nicht wiederholt
-  demoLastChangedIdx = -1;
-  demoLastAction = '';
-
-  stage.innerHTML = `
-    <div class="demolition-top">
-      <span>${titleText}</span>
-      <span>Noch ${demoRemainingBricks}</span>
-    </div>
-    <div class="demolition-wall">${bricksHtml}</div>
-  `;
-}
-
 
 function selectBuildMotif(motifKey) {
   if (!buildMotifs[motifKey]) return;
@@ -3450,15 +2898,26 @@ function renderBuildStage() {
   }
 
   const motif = buildMotifs[buildMotifKey] || buildMotifs.rocket;
+  const gradId = `skyGrad_${motif.id}`;
   const motifBtnsHtml = Object.values(buildMotifs).map(m => `
     <button type="button" class="motif-mini-btn ${m.id === buildMotifKey ? 'active' : ''}"
             onclick="selectBuildMotif('${m.id}')" title="Motiv: ${m.name}">${m.icon}</button>
   `).join('');
 
+  // 5 Spalten x 2 Zeilen = 10 Puzzleteile eines durchgehenden Bildes (viewBox 300x72)
+  const cols = 5;
+  const tileW = 60;
+  const tileH = 36;
+
   let tilesHtml = '';
   for (let i = 0; i < buildTotalParts; i++) {
     const isPlaced = i < buildPlacedParts;
-    const classes = ['mosaic-tile', motif.cssClass];
+    const col = i % cols;
+    const row = Math.floor(i / cols);
+    const vx = col * tileW;
+    const vy = row * tileH;
+
+    const classes = ['mosaic-tile'];
     if (isPlaced) classes.push('placed');
 
     let fxBadge = '';
@@ -3470,8 +2929,20 @@ function renderBuildStage() {
       fxBadge = `<span class="brick-fx-pop">↩️</span>`;
     }
 
-    const content = isPlaced ? motif.parts[i] : `${i + 1}`;
-    tilesHtml += `<div class="${classes.join(' ')}">${content}${fxBadge}</div>`;
+    const pieceSvg = isPlaced ? `
+      <svg class="puzzle-piece-svg" viewBox="${vx} ${vy} ${tileW} ${tileH}" preserveAspectRatio="none" aria-hidden="true">
+        <defs>
+          <linearGradient id="${gradId}_${i}" x1="0%" y1="0%" x2="0%" y2="100%">
+            <stop offset="0%" stop-color="${motif.sky[0]}"/>
+            <stop offset="100%" stop-color="${motif.sky[1]}"/>
+          </linearGradient>
+        </defs>
+        <rect x="${vx}" y="${vy}" width="${tileW}" height="${tileH}" fill="url(#${gradId}_${i})"/>
+        ${motif.renderScene()}
+      </svg>
+    ` : `<span class="piece-num-badge">${i + 1}</span>`;
+
+    tilesHtml += `<div class="${classes.join(' ')}">${pieceSvg}${fxBadge}</div>`;
   }
 
   buildLastChangedIdx = -1;
@@ -3479,7 +2950,7 @@ function renderBuildStage() {
 
   stage.innerHTML = `
     <div class="build-top">
-      <span>🧩 Baue das 10-teilige Mosaik auf!</span>
+      <span>🧩 10-Teile-Puzzle: ${motif.name}</span>
       <div class="build-motif-pills">${motifBtnsHtml}</div>
     </div>
     <div class="build-grid">${tilesHtml}</div>
