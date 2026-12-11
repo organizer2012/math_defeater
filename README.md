@@ -22,10 +22,10 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - Tägliche Mission mit dem Ziel von zehn gelösten Aufgaben sowie persönliche Rekorde für Sprint und Boss-Siege.
 - Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Profile, Welt & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile und bietet einen direkten Rückweg zum Spielen.
 - Mehrere benannte Spieler-Profile mit eigener Welt, Fortschritt und Rekorden; Profile können in der Profilübersicht gewechselt oder neu angelegt werden, der aktive Name erscheint als Schaltfläche in der Kopfzeile.
-- In der Profilübersicht werden für jedes Profil Level, Nutzungszeit, Sterne und Trefferquote angezeigt; eine tagesgenaue Historie zeigt Nutzungszeit, gelöste Aufgaben, Trefferquote und Punkte pro Datum.
+- In der Profilübersicht werden für jedes Profil Level, Nutzungszeit, Sterne und Trefferquote angezeigt; die aktive Nutzungszeit wird sekundengenau angezeigt. Eine tagesgenaue Historie zeigt Nutzungszeit, gelöste Aufgaben, Trefferquote und Punkte pro Datum.
 - Sterne, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
 - Lokale Speicherung des Lernstands für alle Profile im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden, Nutzungs-Historie und Abzeichen des ausgewählten Profils.
-- In der Profilübersicht lässt sich der komplette Spielstand als JSON-Datei sichern oder wiederherstellen; auf unterstützten Desktop-Browsern kann zusätzlich eine Datei für die automatische Synchronisierung verknüpft werden.
+- In der Profilübersicht lässt sich der komplette Spielstand als JSON-Datei sichern oder wiederherstellen; nach dem Speichern wird Datum und Uhrzeit des letzten Backups angezeigt. Auf unterstützten Desktop-Browsern kann zusätzlich eine Datei für die automatische Synchronisierung verknüpft werden.
 
 ## Wiederverwendbare GitHub Actions
 
