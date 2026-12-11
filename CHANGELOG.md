@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.21 — Neuer Abriss-Modus
+
+- Neuer Spielmodus „Abriss“ mit einer Mauer oder Eiswand aus zehn Blöcken: richtige Antworten zerstören einen Block, falsche Antworten bauen einen Block wieder auf.
+- Nach dem vollständigen Abbau gibt es 50 Abriss-Sterne; zerlegte Mauern werden gezählt und mit den Abzeichen „Mauer-Brecher“ und „Abriss-Profi“ belohnt.
+
 ## v1.20 — Zahlenrätsel und neue Gewichtsthemen
 
 - Neue Übungen helfen beim Lösen von Zahlenrätseln mit der passenden Umkehraufgabe.
