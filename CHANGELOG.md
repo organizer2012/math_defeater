@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.03 — Zahlenfolgen und Gewichts-Vergleiche
+
+- Neue Übungsaufgaben zu auf- und absteigenden Zahlenfolgen bis 10.000.
+- Neue Aufgaben zum Vergleichen von Gewichten in unterschiedlichen Schreibweisen und Einheiten.
+- Die Gewichts-Sachaufgaben wurden um weitere Alltagsbeispiele ergänzt.
+
 ## v1.02 — Komma-Kilogramm und Gramm
 
 - Neue Übungsaufgaben zum Addieren und Subtrahieren von Gewichten mit Komma-Kilogramm und Gramm.
