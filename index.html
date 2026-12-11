@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.02)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.03)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -787,7 +787,7 @@
   <div class="header-top">
     <div class="app-title">
       <span>🧮 Mathe-Profi 4</span>
-      <span class="version-badge">v1.02</span>
+      <span class="version-badge">v1.03</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" title="Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -1034,7 +1034,7 @@
 
 <script>
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = 'mathe_profi_4_v102';
+const STORAGE_KEY = 'mathe_profi_4_v103';
 
 const defaultState = {
   points: 0,
@@ -1056,7 +1056,7 @@ let lampActive = false;
 
 function loadState() {
   try {
-    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mathe_profi_4_v101') || localStorage.getItem('mathe_profi_4_v100');
+    const raw = localStorage.getItem(STORAGE_KEY) || localStorage.getItem('mathe_profi_4_v102') || localStorage.getItem('mathe_profi_4_v101') || localStorage.getItem('mathe_profi_4_v100');
     return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
   } catch (e) {
     return { ...defaultState };
@@ -1074,14 +1074,15 @@ const subtopicsMap = {
   all: [
     { id: 'all', label: '🎲 Bunter Mix' },
     { id: 'add_sub', label: '➕➖ Plus & Minus' },
+    { id: 'sequences', label: '📈 Zahlenfolgen' },
     { id: 'place_value', label: '🔢 Stellenwerte' },
-    { id: 'neighbors_round', label: '🎯 Nachbarn & Runden' },
-    { id: 'weight_convert', label: '🔄 Gewichte umwandeln' },
-    { id: 'weight_calc', label: '⚖️ Mit Gewichten rechnen' }
+    { id: 'weight_compare', label: '⚖️ Gewichte vergleichen' },
+    { id: 'weight_calc', label: '🧮 Mit Gewichten rechnen' }
   ],
   numbers: [
     { id: 'all', label: '🎲 Alle Zahlen-Aufgaben' },
     { id: 'add_sub', label: '➕➖ Plus & Minus' },
+    { id: 'sequences', label: '📈 Zahlenfolgen' },
     { id: 'place_value', label: '🔢 Stellenwerte' },
     { id: 'neighbors_round', label: '🎯 Nachbarn & Runden' },
     { id: 'compare_num', label: '⚖️ Zahlen vergleichen' },
@@ -1090,6 +1091,7 @@ const subtopicsMap = {
   weights: [
     { id: 'all', label: '🎲 Alle Gewichte' },
     { id: 'weight_convert', label: '🔄 Umwandeln (g/kg/t)' },
+    { id: 'weight_compare', label: '⚖️ Gewichte vergleichen' },
     { id: 'weight_split', label: '📦 Gemischte Schreibweise' },
     { id: 'weight_calc', label: '➕➖ Gewichte rechnen' },
     { id: 'weight_complement', label: '🎯 Ergänzen auf 1 kg / 1 t' },
@@ -1421,6 +1423,35 @@ const generators = {
     }
   },
 
+  sequences() {
+    const isUp = Math.random() < 0.6;
+    const step = pick([50, 100, 150, 200, 250, 500, 1000, 1200]);
+    const start = isUp
+      ? randInt(10, 45) * 100 + pick([0, 50])
+      : randInt(55, 95) * 100 + pick([0, 50]);
+    const dir = isUp ? 1 : -1;
+    const seq = [0, 1, 2, 3, 4].map(i => start + i * step * dir);
+    const ans = seq[4];
+    const opSign = isUp ? '+' : '−';
+
+    return {
+      domain: 'numbers',
+      category: 'Zahlen bis 10.000 • Zahlenfolgen',
+      prompt: 'Setze die Zahlenfolge logisch fort:',
+      displayHtml: `<div class="task-equation" style="font-size:1.35rem;">${fmtNum(seq[0])} &nbsp;→&nbsp; ${fmtNum(seq[1])} &nbsp;→&nbsp; ${fmtNum(seq[2])} &nbsp;→&nbsp; ${fmtNum(seq[3])} &nbsp;→&nbsp; <span style="color:var(--primary)">?</span></div>`,
+      type: 'single',
+      unit: '',
+      answer: ans,
+      solutionText: `Schrittweite ${opSign} ${fmtNum(step)} → ${fmtNum(seq[3])} ${opSign} ${fmtNum(step)} = ${fmtNum(ans)}`,
+      trickTitle: 'Sprung-Abstand zwischen Nachbarzahlen finden',
+      trickSteps: [
+        `1. Schaue dir die ersten beiden Zahlen an: Wie verändert sich <span class="trick-highlight">${fmtNum(seq[0])}</span> zu <span class="trick-highlight">${fmtNum(seq[1])}</span>?`,
+        `2. Der Sprung beträgt jedes Mal <span class="trick-highlight">${opSign} ${fmtNum(step)}</span>.`,
+        `3. Rechne vom letzten Wert weiter: <span class="trick-highlight">${fmtNum(seq[3])} ${opSign} ${fmtNum(step)} = ?</span>`
+      ]
+    };
+  },
+
   // --- GEWICHTE (t, kg, g) ---
   weight_convert() {
     const mode = randInt(1, 4);
@@ -1517,6 +1548,87 @@ const generators = {
         ]
       };
     }
+  },
+
+  weight_compare() {
+    const mode = randInt(1, 3);
+    let leftStr, rightStr, leftG, rightG, trickSteps;
+
+    if (mode === 1) {
+      // Komma-kg vs g (mit Nullen-Falle z.B. 1,5 kg vs 1.050 g vs 1.500 g)
+      const kg = randInt(1, 6);
+      const variants = [
+        { dec: `${kg},5 kg`, gDec: kg * 1000 + 500, otherG: kg * 1000 + 50 },
+        { dec: `${kg},05 kg`, gDec: kg * 1000 + 50, otherG: kg * 1000 + 500 },
+        { dec: `${kg},25 kg`, gDec: kg * 1000 + 250, otherG: kg * 1000 + 250 },
+        { dec: `${kg},75 kg`, gDec: kg * 1000 + 750, otherG: kg * 1000 + 705 }
+      ];
+      const v = pick(variants);
+      const flip = Math.random() < 0.5;
+      if (!flip) {
+        leftStr = v.dec;
+        rightStr = `${fmtNum(v.otherG)} g`;
+        leftG = v.gDec;
+        rightG = v.otherG;
+      } else {
+        leftStr = `${fmtNum(v.otherG)} g`;
+        rightStr = v.dec;
+        leftG = v.otherG;
+        rightG = v.gDec;
+      }
+      trickSteps = [
+        `Wandle beide Seiten in <strong>Gramm (g)</strong> um, damit du fair vergleichen kannst:`,
+        `Linke Seite: <span class="trick-highlight">${fmtNum(leftG)} g</span> | Rechte Seite: <span class="trick-highlight">${fmtNum(rightG)} g</span>`,
+        `Denke daran: <span class="trick-highlight">${v.dec} = ${fmtNum(v.gDec)} g</span> (immer 3 Stellen nach dem Komma auffüllen!).`
+      ];
+    } else if (mode === 2) {
+      // Gemischte Schreibweise vs Komma-kg oder g (z.B. 2 kg 40 g vs 2,4 kg)
+      const kg = randInt(2, 8);
+      const gSmall = pick([40, 80, 200, 500]);
+      const leftActualG = kg * 1000 + gSmall;
+      const rightDecG = Math.random() < 0.5 ? leftActualG : kg * 1000 + (gSmall < 100 ? gSmall * 10 : gSmall);
+      const decStr = (rightDecG / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+
+      leftStr = `${kg} kg ${gSmall} g`;
+      rightStr = `${decStr} kg`;
+      leftG = leftActualG;
+      rightG = rightDecG;
+      trickSteps = [
+        `1. ${kg} kg ${gSmall} g sind dreistellig geschrieben: <span class="trick-highlight">${fmtNum(leftG)} g</span>`,
+        `2. ${decStr} kg sind in Gramm: <span class="trick-highlight">${fmtNum(rightG)} g</span>`,
+        `3. Vergleiche jetzt beide Grammzahlen!`
+      ];
+    } else {
+      // Tonnen vs Kilogramm (z.B. 3,5 t vs 3.500 kg oder 3.050 kg)
+      const t = randInt(1, 7);
+      const half = pick([500, 250, 750, 50]);
+      const tG = t * 1000 + half;
+      const tDec = (tG / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+      const otherKg = Math.random() < 0.5 ? tG : t * 1000 + (half === 50 ? 500 : 50);
+
+      leftStr = `${tDec} t`;
+      rightStr = `${fmtNum(otherKg)} kg`;
+      leftG = tG;
+      rightG = otherKg;
+      trickSteps = [
+        `1 Tonne = 1.000 kg. Wandle beide Seiten in <strong>kg</strong> um:`,
+        `<span class="trick-highlight">${tDec} t = ${fmtNum(tG)} kg</span> gegenüber <span class="trick-highlight">${fmtNum(otherKg)} kg</span>.`
+      ];
+    }
+
+    const ans = leftG < rightG ? '<' : (leftG > rightG ? '>' : '=');
+    return {
+      domain: 'weights',
+      category: 'Gewichte • Vergleichen',
+      prompt: 'Welches Gewicht ist größer, kleiner oder gleich? (<, > oder =)',
+      displayHtml: `<div class="task-equation" style="font-size:1.5rem;">${leftStr} &nbsp;⬜&nbsp; ${rightStr}</div>`,
+      type: 'choice',
+      choices: ['<', '=', '>'],
+      answer: ans,
+      solutionText: `${leftStr} ${ans} ${rightStr}`,
+      trickTitle: 'Erst gleiche Einheit herstellen!',
+      trickSteps
+    };
   },
 
   weight_split() {
@@ -1713,68 +1825,189 @@ const generators = {
   },
 
   weight_word() {
+    const names = ['Mia', 'Lukas', 'Leonie', 'Jonas', 'Hannah', 'Noah', 'Emma', 'Ben', 'Sofie', 'Paul'];
+    const name1 = pick(names);
+    let name2 = pick(names);
+    if (name2 === name1) name2 = 'Anna';
+
     const scenarios = [
+      // 1. Einkauf zusammenrechnen (g + g)
       () => {
-        const apples = randInt(1, 3) * 1000 + pick([200, 500]);
-        const bananas = pick([500, 750, 800, 1200]);
-        const ans = apples + bananas;
+        const items = [
+          ['Äpfel', 'Birnen'],
+          ['Kartoffeln', 'Karotten'],
+          ['Erdbeeren', 'Kirschen'],
+          ['Tomaten', 'Gurken']
+        ];
+        const [itemA, itemB] = pick(items);
+        const a = randInt(1, 3) * 1000 + pick([200, 250, 500, 750]);
+        const b = pick([450, 500, 750, 800, 1250, 1500]);
+        const ans = a + b;
         return {
-          text: `Mia kauft auf dem Wochenmarkt ${fmtNum(apples)} g Äpfel und ${fmtNum(bananas)} g Bananen. Wie viel Gramm wiegt ihr Einkauf insgesamt?`,
+          text: `${name1} kauft auf dem Wochenmarkt ${fmtNum(a)} g ${itemA} und ${fmtNum(b)} g ${itemB}. Wie viel Gramm wiegt der Einkauf insgesamt?`,
           unit: 'g',
           answer: ans,
-          solution: `${fmtNum(apples)} g + ${fmtNum(bananas)} g = ${fmtNum(ans)} g`,
+          solution: `${fmtNum(a)} g + ${fmtNum(b)} g = ${fmtNum(ans)} g`,
           trickTitle: 'Signalwort „insgesamt“ → Plusaufgabe',
           trickSteps: [
-            `Addiere beide Zahlen stellenweise: <span class="trick-highlight">${fmtNum(apples)} g + ${fmtNum(bananas)} g</span>`,
+            `Addiere beide Gewichte zusammen: <span class="trick-highlight">${fmtNum(a)} g + ${fmtNum(b)} g</span>`,
             `Tipp: Zerlege die zweite Zahl in Tausender und Hunderter.`
           ]
         };
       },
+      // 2. Lieferwagen / Aufzug Zuladung (t und kg)
       () => {
-        const truckMax = randInt(4, 8);
-        const loaded = randInt(15, truckMax * 10 - 12) * 100;
-        const ans = truckMax * 1000 - loaded;
+        const vehicles = [
+          ['Ein Lieferwagen', 'laden', 'aufgeladen', 'dazu geladen'],
+          ['Ein kleiner LKW', 'transportieren', 'beladen', 'zugeladen'],
+          ['Ein Lastenaufzug', 'tragen', 'eingeladen', 'dazu gestellt']
+        ];
+        const [subj, verb1, verb2, verb3] = pick(vehicles);
+        const maxT = randInt(3, 8);
+        const loaded = randInt(12, maxT * 10 - 11) * 100;
+        const ans = maxT * 1000 - loaded;
         return {
-          text: `Ein Lieferwagen darf insgesamt ${truckMax} t laden. Es sind schon ${fmtNum(loaded)} kg aufgeladen. Wie viel Kilogramm dürfen noch dazu geladen werden?`,
+          text: `${subj} darf insgesamt ${maxT} t ${verb1}. Es sind schon ${fmtNum(loaded)} kg ${verb2}. Wie viel Kilogramm dürfen noch ${verb3} werden?`,
           unit: 'kg',
           answer: ans,
-          solution: `${truckMax} t = ${fmtNum(truckMax * 1000)} kg. ${fmtNum(truckMax * 1000)} kg − ${fmtNum(loaded)} kg = ${fmtNum(ans)} kg.`,
-          trickTitle: 'Erst gleiche Einheit herstellen!',
+          solution: `${maxT} t = ${fmtNum(maxT * 1000)} kg → ${fmtNum(maxT * 1000)} kg − ${fmtNum(loaded)} kg = ${fmtNum(ans)} kg`,
+          trickTitle: 'Erst gleiche Einheit herstellen (t → kg)',
           trickSteps: [
-            `1. Wandle ${truckMax} t in Kilogramm um: <span class="trick-highlight">${truckMax} t = ${fmtNum(truckMax * 1000)} kg</span>`,
-            `2. Ergänze von ${fmtNum(loaded)} kg bis ${fmtNum(truckMax * 1000)} kg (oder rechne Minus).`
+            `1. Wandle ${maxT} t in Kilogramm um: <span class="trick-highlight">${maxT} t = ${fmtNum(maxT * 1000)} kg</span>`,
+            `2. Ergänze von ${fmtNum(loaded)} kg bis ${fmtNum(maxT * 1000)} kg (oder rechne Minus).`
           ]
         };
       },
+      // 3. Backen / Vorrat Restmenge (kg - g)
       () => {
-        const flour = randInt(2, 5);
-        const used = pick([250, 400, 500, 750]);
-        const ans = flour * 1000 - used;
+        const goods = [
+          ['Mehl', 'einen großen Kuchen'],
+          ['Zucker', 'Plätzchen'],
+          ['Haferflocken', 'Müsliriegel'],
+          ['Nüsse', 'ein Brot']
+        ];
+        const [good, dish] = pick(goods);
+        const startKg = randInt(2, 5);
+        const used = pick([150, 250, 350, 400, 500, 650, 750]);
+        const ans = startKg * 1000 - used;
         return {
-          text: `In einem Vorratsglas sind ${flour} kg Mehl. Für einen großen Kuchen werden ${used} g verbraucht. Wie viel Gramm Mehl sind noch übrig?`,
+          text: `In einem Vorratsbehälter sind ${startKg} kg ${good}. Für ${dish} werden ${used} g verbraucht. Wie viel Gramm ${good} sind noch übrig?`,
           unit: 'g',
           answer: ans,
-          solution: `${flour} kg = ${fmtNum(flour * 1000)} g. ${fmtNum(flour * 1000)} g − ${used} g = ${fmtNum(ans)} g.`,
+          solution: `${startKg} kg = ${fmtNum(startKg * 1000)} g → ${fmtNum(startKg * 1000)} g − ${used} g = ${fmtNum(ans)} g`,
           trickTitle: '1-Kilogramm-Trick beim Abziehen',
           trickSteps: [
-            `1. ${flour} kg sind <span class="trick-highlight">${fmtNum(flour * 1000)} g</span>.`,
-            `2. Ziehe ${used} g von 1.000 g ab (<span class="trick-highlight">1.000 − ${used} = ${1000 - used} g</span>) und behalte die restlichen ${flour - 1}.000 g!`
+            `1. ${startKg} kg sind <span class="trick-highlight">${fmtNum(startKg * 1000)} g</span>.`,
+            `2. Ziehe ${used} g von 1.000 g ab (<span class="trick-highlight">1.000 − ${used} = ${1000 - used} g</span>) und behalte die restlichen ${startKg - 1}.000 g!`
           ]
         };
       },
+      // 4. Mehrere gleiche Packungen -> Ergebnis in kg
       () => {
-        const packs = randInt(4, 8);
-        const weightEach = pick([250, 500]);
-        const ans = (packs * weightEach) / 1000;
+        const packsList = [
+          ['Packungen Butter', 250],
+          ['Tafeln Schokolade', 100],
+          ['Becher Joghurt', 500],
+          ['Päckchen Käse', 200]
+        ];
+        const [packName, weightEach] = pick(packsList);
+        const perKg = 1000 / weightEach;
+        const mult = randInt(2, 5);
+        const packs = perKg * mult;
+        const ans = mult;
         return {
-          text: `Im Supermarkt liegen ${packs} Packungen Butter. Jede Packung wiegt ${weightEach} g. Wie viel Kilogramm (kg) wiegen alle Packungen zusammen?`,
+          text: `Im Supermarkt liegen ${packs} ${packName}. Jede Einheit wiegt ${weightEach} g. Wie viel Kilogramm (kg) wiegen alle zusammen?`,
           unit: 'kg',
           answer: ans,
-          solution: `${packs} · ${weightEach} g = ${fmtNum(packs * weightEach)} g = ${ans} kg.`,
+          solution: `${packs} · ${weightEach} g = ${fmtNum(packs * weightEach)} g = ${ans} kg`,
           trickTitle: 'Päckchen-Bündel-Trick',
           trickSteps: [
-            `Immer <span class="trick-highlight">${1000 / weightEach} Packungen</span> à ${weightEach} g ergeben genau <strong>1 kg</strong>!`,
-            `Wie oft passen ${1000 / weightEach} Packungen in ${packs} Packungen?`
+            `Immer <span class="trick-highlight">${perKg} Stück</span> à ${weightEach} g ergeben genau <strong>1 kg (= 1.000 g)</strong>!`,
+            `Teile ${packs} durch ${perKg}: <span class="trick-highlight">${packs} : ${perKg} = ? kg</span>`
+          ]
+        };
+      },
+      // 5. Schulranzen / Rucksack mit Komma-kg + g
+      () => {
+        const bagKg = randInt(1, 2);
+        const bagDecG = pick([200, 350, 450, 500, 800]);
+        const baseG = bagKg * 1000 + bagDecG;
+        const decStr = (baseG / 1000).toLocaleString('de-DE', { minimumFractionDigits: 1, maximumFractionDigits: 3 });
+        const bottleG = pick([500, 650, 750, 850]);
+        const ans = baseG + bottleG;
+        return {
+          text: `Der Schulranzen von ${name1} wiegt ${decStr} kg. Jetzt kommt noch eine Trinkflasche mit ${bottleG} g hinein. Wie viel Gramm wiegt der Ranzen jetzt?`,
+          unit: 'g',
+          answer: ans,
+          solution: `${decStr} kg = ${fmtNum(baseG)} g → ${fmtNum(baseG)} g + ${bottleG} g = ${fmtNum(ans)} g`,
+          trickTitle: 'Komma-Kilogramm zuerst in Gramm übersetzen',
+          trickSteps: [
+            `1. Wandle ${decStr} kg in Gramm um: <span class="trick-highlight">${fmtNum(baseG)} g</span>`,
+            `2. Rechne die Trinkflasche dazu: <span class="trick-highlight">${fmtNum(baseG)} g + ${bottleG} g = ? g</span>`
+          ]
+        };
+      },
+      // 6. Gewichtsunterschied zweier Personen / Tiere / Pakete
+      () => {
+        const animals = [
+          ['Hund Bello', 'Katze Luna'],
+          ['Dackel Waldi', 'Kater Felix'],
+          ['Paket A', 'Paket B']
+        ];
+        const [aName, bName] = pick(animals);
+        const w1 = randInt(4, 9) * 1000 + pick([200, 400, 500, 800]);
+        const diff = randInt(12, 35) * 100;
+        const w2 = w1 - diff;
+        return {
+          text: `${aName} wiegt ${fmtNum(w1)} g. ${bName} wiegt ${fmtNum(w2)} g. Um wie viel Gramm ist ${aName} schwerer als ${bName}?`,
+          unit: 'g',
+          answer: diff,
+          solution: `${fmtNum(w1)} g − ${fmtNum(w2)} g = ${fmtNum(diff)} g`,
+          trickTitle: 'Unterschied = Minus rechnen (oder ergänzen)',
+          trickSteps: [
+            `Rechne: <span class="trick-highlight">${fmtNum(w1)} g − ${fmtNum(w2)} g</span>`,
+            `Tipp: Ziehe erst die Tausender ab, dann die Hunderter.`
+          ]
+        };
+      },
+      // 7. Postpaket Porto-Grenze (z.B. bis 2 kg oder 5 kg)
+      () => {
+        const limitKg = pick([2, 5]);
+        const bookG = randInt(6, 12) * 100;
+        const toyG = randInt(3, 7) * 100;
+        const usedG = bookG + toyG;
+        const ans = limitKg * 1000 - usedG;
+        return {
+          text: `${name1} möchte ein Paket verschicken, das höchstens ${limitKg} kg wiegen darf. Im Karton liegen schon ein Buch (${fmtNum(bookG)} g) und ein Spiel (${toyG} g). Wie viel Gramm dürfen noch hinein?`,
+          unit: 'g',
+          answer: ans,
+          solution: `${limitKg} kg = ${fmtNum(limitKg * 1000)} g; schon drin: ${fmtNum(usedG)} g → frei: ${fmtNum(ans)} g`,
+          trickTitle: 'Erst zusammenzählen, dann vom Limit abziehen',
+          trickSteps: [
+            `1. Rechne den bisherigen Inhalt zusammen: <span class="trick-highlight">${fmtNum(bookG)} g + ${toyG} g = ${fmtNum(usedG)} g</span>`,
+            `2. ${limitKg} kg sind <span class="trick-highlight">${fmtNum(limitKg * 1000)} g</span>. Ziehe ${fmtNum(usedG)} g davon ab!`
+          ]
+        };
+      },
+      // 8. Brüche bei Gewichten (½ kg, ¼ kg, ¾ kg)
+      () => {
+        const fracOptions = [
+          { label: '½ kg', g: 500 },
+          { label: '¼ kg', g: 250 },
+          { label: '¾ kg', g: 750 }
+        ];
+        const f1 = pick(fracOptions);
+        const extraG = pick([150, 250, 300, 450, 500]);
+        const ans = f1.g + extraG;
+        return {
+          text: `${name1} wiegt beim Backen ${f1.label} Quark und ${extraG} g Sahne ab. Wie viel Gramm sind das zusammen?`,
+          unit: 'g',
+          answer: ans,
+          solution: `${f1.label} = ${f1.g} g → ${f1.g} g + ${extraG} g = ${fmtNum(ans)} g`,
+          trickTitle: 'Bruch-Kilogramm in Gramm merken',
+          trickSteps: [
+            `Merke: <strong>½ kg = 500 g</strong>, <strong>¼ kg = 250 g</strong>, <strong>¾ kg = 750 g</strong>.`,
+            `Hier gilt: <span class="trick-highlight">${f1.label} = ${f1.g} g</span>. Rechne plus ${extraG} g!`
           ]
         };
       }
@@ -1891,9 +2124,9 @@ function nextTask() {
   if (currentSubtopic !== 'all') {
     pool = [currentSubtopic];
   } else if (currentTopic === 'numbers') {
-    pool = ['add_sub', 'place_value', 'neighbors_round', 'compare_num', 'mul_div_10'];
+    pool = ['add_sub', 'sequences', 'place_value', 'neighbors_round', 'compare_num', 'mul_div_10'];
   } else if (currentTopic === 'weights') {
-    pool = ['weight_convert', 'weight_split', 'weight_calc', 'weight_complement', 'weight_word'];
+    pool = ['weight_convert', 'weight_compare', 'weight_split', 'weight_calc', 'weight_complement', 'weight_word'];
   } else {
     pool = Object.keys(generators);
   }
