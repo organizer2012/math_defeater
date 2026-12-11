@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.33 — Neues Einmaleins bis 15 × 15
+
+- Neue zufällige Übungen zum Einmaleins bis 15 × 15, darunter Produkte und Ergänzungsaufgaben.
+- Die Lernübersicht erklärt passende Tricks für die 11er- bis 15er-Reihe.
+- Bestehende Lernstände aus v1.32 werden beim Update übernommen.
+
 ## v1.32 — Überarbeitete Helden-Grafiken
 
 - Die sechs Helden-Grafiken in der Profilübersicht und in der vergrößerten Vorschau wurden überarbeitet und werden vollständig dargestellt.
