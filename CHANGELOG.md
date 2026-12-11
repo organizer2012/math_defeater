@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.27 — Kompakter Spielmodus-Umschalter
+
+- Der aktive Spielmodus wird als kompakte Schaltfläche in der Statuszeile angezeigt.
+- Die Auswahl der sechs Spielmodi öffnet sich über dieser Schaltfläche als übersichtliches Raster und schließt sich nach der Wahl automatisch.
+- Bestehende Lernstände aus v1.26 werden beim Update übernommen.
+
 ## v1.26 — Profilbezogene Spielrunden
 
 - Der gewählte Spielmodus wird je Spieler-Profil gespeichert und beim Profilwechsel oder Neustart wiederhergestellt.
