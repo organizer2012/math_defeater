@@ -20,9 +20,11 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - Sofortige Auswertung und richtige Lösungen nach falschen Antworten.
 - Vier Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen und zehn Boss-Kämpfe; auf kleinen Bildschirmen werden alle vier Auswahlfelder kompakt nebeneinander angezeigt.
 - Tägliche Mission mit dem Ziel von zehn gelösten Aufgaben sowie persönliche Rekorde für Sprint und Boss-Siege.
-- Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Welt, Avatar & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile und bietet einen direkten Rückweg zum Spielen.
+- Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Profile, Welt & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile und bietet einen direkten Rückweg zum Spielen.
+- Mehrere benannte Spieler-Profile mit eigener Welt, Fortschritt und Rekorden; Profile können in der Profilübersicht gewechselt oder neu angelegt werden, der aktive Name erscheint als Schaltfläche in der Kopfzeile.
+- In der Profilübersicht werden für jedes Profil Level, Nutzungszeit, Sterne und Trefferquote angezeigt; eine tagesgenaue Historie zeigt Nutzungszeit, gelöste Aufgaben, Trefferquote und Punkte pro Datum.
 - Sterne, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
-- Lokale Speicherung des Lernstands im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden und Abzeichen.
+- Lokale Speicherung des Lernstands für alle Profile im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden, Nutzungs-Historie und Abzeichen des ausgewählten Profils.
 
 ## Wiederverwendbare GitHub Actions
 
