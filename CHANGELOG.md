@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.15 — Übersichtliche Profilansicht
+
+- Die Profilübersicht ist in aufklappbare Bereiche gegliedert.
+- Das aktive Spieler-Profil lässt sich direkt in der Profilübersicht umbenennen.
+- Die Kopfzeile passt sich auf schmalen Bildschirmen kompakter an.
+
 ## v1.14 — Nutzungsanzeige und Datensicherung
 
 - Die Nutzungszeit des aktiven Profils wird in der Profilübersicht sekundengenau angezeigt.
