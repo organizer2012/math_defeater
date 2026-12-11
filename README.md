@@ -10,10 +10,10 @@
 
 ## Funktionen
 
-- Zufällige Übungsaufgaben zu Zahlen bis 10.000: Plus und Minus, Zahlenfolgen mit übersichtlicher Kästchen- und Pfeil-Darstellung, Stellenwerte, Nachbarzahlen und Runden, Vergleichen, Mal- und Geteiltrechnen mit 10 und 100, das Einmaleins bis 15 × 15 sowie Zahlenrätsel mit Umkehraufgaben.
+- Zufällige Übungsaufgaben zu Zahlen bis 10.000: Plus und Minus, Zahlenfolgen mit übersichtlicher Kästchen- und Pfeil-Darstellung, Stellenwerte, Nachbarzahlen und Runden, Vergleichen, Mal- und Geteiltrechnen mit 10 und 100, das Einmaleins von 1 × 1 bis 10 × 10 sowie bis 15 × 15 sowie Zahlenrätsel mit Umkehraufgaben.
 - Übungsaufgaben zur Mathematiksprache, unter anderem zum Bilden kleinster und größter Zahlen, zum Doppelten und zur Hälfte sowie zu Vorgängern und Nachfolgern.
 - Zufällige Übungsaufgaben zu Gewichten: Umwandeln von Milligramm, Gramm, Kilogramm und Tonnen, Vergleichen verschiedener Gewichtseinheiten, gemischte Schreibweise, Rechnen mit Komma-Kilogramm und Gramm sowie Ergänzen und vielfältige Sachaufgaben.
-- Lernübersichten zur Stellenwerttafel, zu Rechentricks und zur Mathematiksprache, zum Einmaleins bis 15 × 15 sowie zu Gewichtseinheiten und Waagen-Fachsprache mit einem interaktiven Gewichts-Umrechner; die Ansicht lässt sich über die neue 📘-Schaltfläche in der Kopfzeile öffnen und schließen.
+- Lernübersichten zur Stellenwerttafel, zu Rechentricks und zur Mathematiksprache, zum Einmaleins von 1 × 1 bis 10 × 10 mit Anker-, Verdoppelungs- und Halbierungs-Tricks sowie zum Einmaleins bis 15 × 15 sowie zu Gewichtseinheiten und Waagen-Fachsprache mit einem interaktiven Gewichts-Umrechner; die Ansicht lässt sich über die neue 📘-Schaltfläche in der Kopfzeile öffnen und schließen.
 - Kompakter, einklappbarer Themen-Wähler für Zahlen bis 10.000, Gewichte und einzelne Aufgabentypen; die Auswahl bricht auf schmalen Bildschirmen mehrzeilig um.
 - Integrierter Ziffernblock für Touch-Geräte mit eigener Ein- und Ausschaltoption; bei geöffnetem Pad bleibt die Aufgabenansicht kompakt und beginnt oben, nach der Auswertung blendet sich das Pad vollständig aus.
 - Aktivierbare Rechentricks zur jeweiligen Aufgabe; bei falschen Antworten wird die Lampe automatisch eingeschaltet. Lernübersichten enthalten zusätzliche Rechenhilfen für Zahlen und Gewichte.

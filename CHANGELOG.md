@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.34 — Neues kleines Einmaleins
+
+- Neue zufällige Übungen zum Einmaleins von 1 × 1 bis 10 × 10 mit Produkten und Ergänzungsaufgaben.
+- Die Lernübersicht erklärt Tricks für 9er, 5er, 4er und 8er sowie Tausch- und Nachbaraufgaben.
+- Bestehende Lernstände aus v1.33 werden beim Update übernommen.
+
 ## v1.33 — Neues Einmaleins bis 15 × 15
 
 - Neue zufällige Übungen zum Einmaleins bis 15 × 15, darunter Produkte und Ergänzungsaufgaben.
