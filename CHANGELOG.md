@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.12 — Spielerprofile und Lern-Historie
+
+- Mehrere benannte Spieler-Profile mit getrennten Fortschritten, Rekorden und Avatar-Einstellungen sind möglich.
+- Die Profilübersicht zeigt die Leistung jedes Profils und die jeweilige tagesgenaue Nutzungszeit, gelöste Aufgaben, Trefferquote und Punkte.
+- Bestehende Lernstände werden beim Update auf v1.12 als erstes Spieler-Profil übernommen.
+- Das Zurücksetzen löscht Sterne, Rekorde, Nutzungs-Historie und Abzeichen nur für das ausgewählte Profil.
+
 ## v1.11 — Verbesserte Darstellung auf schmalen Bildschirmen
 
 - Die Themenauswahl wird auf schmalen Bildschirmen mehrzeilig dargestellt statt horizontal gescrollt.
