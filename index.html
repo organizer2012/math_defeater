@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.25)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.26)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -2043,7 +2043,7 @@
       </button>
       <span class="app-brand-text">Mathe-Profi 4</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.25</span>
+      <span class="version-badge">v1.26</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -2541,7 +2541,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v125';
+const STORAGE_KEY = 'mathe_profi_4_v126';
 
 function getTodayStr() {
   const d = new Date();
@@ -2568,6 +2568,10 @@ function makePlayerData(name, avatar) {
     bossWins: 0,
     demolitionWins: 0,
     mosaicsBuilt: 0,
+    gameMode: 'explorer',
+    survivalHearts: 3,
+    survivalScore: 0,
+    roundEnded: false,
     totalSeconds: 0,
     dailyDate: getTodayStr(),
     dailySolved: 0,
@@ -2626,6 +2630,7 @@ function loadStore() {
   try {
     const keys = [
       STORAGE_KEY,
+      'mathe_profi_4_v125',
       'mathe_profi_4_v124',
       'mathe_profi_4_v123',
       'mathe_profi_4_v122',
@@ -2676,14 +2681,16 @@ let activeInputId = 'ans-input-1';
 let currentView = 'practice';
 let selectedHistoryDate = getTodayStr();
 
-// Gaming Mode Runtime State
-let gameMode = 'explorer';
+// Gaming Mode Runtime State (persisted per profile)
+let gameMode = ['explorer', 'sprint', 'survival', 'boss', 'demolition', 'build'].includes(state.gameMode)
+  ? state.gameMode
+  : 'explorer';
 let sprintTimerId = null;
 let sprintSecondsLeft = 60;
 let sprintScore = 0;
 let sprintRunning = false;
-let survivalHearts = 3;
-let survivalScore = 0;
+let survivalHearts = Number.isInteger(state.survivalHearts) ? Math.max(0, Math.min(3, state.survivalHearts)) : 3;
+let survivalScore = Number.isFinite(state.survivalScore) ? Math.max(0, state.survivalScore) : 0;
 let bossStep = 1;
 let bossMaxSteps = 10;
 let bossName = 'Zahlen-Drache 🐉';
@@ -2785,7 +2792,7 @@ let buildPlacedParts = 0;
 let buildMotifKey = 'rocket';
 let buildLastChangedIdx = -1;
 let buildLastAction = ''; // 'place' | 'undo'
-let roundEnded = false;
+let roundEnded = Boolean(state.roundEnded);
 
 if (store.useCustomPad === null) {
   store.useCustomPad = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
@@ -2829,6 +2836,10 @@ async function writeToLinkedFile() {
 
 function saveState() {
   try {
+    state.gameMode = gameMode;
+    state.survivalHearts = survivalHearts;
+    state.survivalScore = survivalScore;
+    state.roundEnded = roundEnded;
     store.profiles[store.activeId] = state;
     localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   } catch (e) {}
@@ -2973,6 +2984,26 @@ function switchProfile(profileId) {
   }
   ensureDayEntry(state, getTodayStr());
   selectedHistoryDate = getTodayStr();
+  stopSprintTimer();
+  gameMode = ['explorer', 'sprint', 'survival', 'boss', 'demolition', 'build'].includes(state.gameMode)
+    ? state.gameMode
+    : 'explorer';
+  survivalHearts = Number.isInteger(state.survivalHearts) ? Math.max(0, Math.min(3, state.survivalHearts)) : 3;
+  survivalScore = Number.isFinite(state.survivalScore) ? Math.max(0, state.survivalScore) : 0;
+  roundEnded = Boolean(state.roundEnded);
+  if (gameMode === 'sprint' && !roundEnded) {
+    sprintSecondsLeft = 60;
+    sprintScore = 0;
+    sprintRunning = true;
+    sprintTimerId = setInterval(() => {
+      if (currentView !== 'practice' || gameMode !== 'sprint' || roundEnded) return;
+      sprintSecondsLeft--;
+      updateGameHUD();
+      if (sprintSecondsLeft <= 0) {
+        finishGameRound('sprint');
+      }
+    }, 1000);
+  }
   saveState();
   applyWorldAndAvatar();
   updateHeader();
@@ -3281,6 +3312,7 @@ function selectGameMode(mode) {
 
   document.getElementById('active-task-container').style.display = 'block';
   document.getElementById('game-over-container').style.display = 'none';
+  saveState();
   updateGameHUD();
   updateSolveTimerBadge();
   nextTask();
@@ -5505,12 +5537,32 @@ function launchConfetti() {
 }
 
 // ==================== INIT ====================
+document.querySelectorAll('#game-mode-strip .mode-pill').forEach(btn => {
+  btn.classList.toggle('active', btn.dataset.mode === gameMode);
+});
+if (gameMode === 'sprint' && !roundEnded) {
+  sprintSecondsLeft = 60;
+  sprintScore = 0;
+  sprintRunning = true;
+  sprintTimerId = setInterval(() => {
+    if (currentView !== 'practice' || gameMode !== 'sprint' || roundEnded) return;
+    sprintSecondsLeft--;
+    updateGameHUD();
+    if (sprintSecondsLeft <= 0) {
+      finishGameRound('sprint');
+    }
+  }, 1000);
+}
 applyWorldAndAvatar();
 renderSubtopicFilters();
 updateHeader();
 updateGameHUD();
 updateConverter();
-nextTask();
+if (roundEnded && gameMode === 'survival') {
+  finishGameRound('survival');
+} else {
+  nextTask();
+}
 </script>
 </body>
 </html>
