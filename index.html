@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.10)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.11)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -228,7 +228,12 @@
     display: none;
     flex: 1;
     min-height: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
     overflow-y: auto;
+    overscroll-behavior-x: none;
+    touch-action: pan-y;
     -webkit-overflow-scrolling: touch;
     padding-bottom: 12px;
     animation: fadeIn 0.18s ease-out;
@@ -417,12 +422,10 @@
 
   .filter-group {
     display: flex;
+    flex-wrap: wrap;
     gap: 6px;
-    overflow-x: auto;
     padding: 10px 0 8px;
-    scrollbar-width: none;
   }
-  .filter-group::-webkit-scrollbar { display: none; }
 
   .pill-btn {
     border: 1.5px solid var(--border);
@@ -482,6 +485,9 @@
     margin-bottom: 8px;
     box-shadow: var(--shadow);
     border: 1px solid var(--border);
+    width: 100%;
+    max-width: 100%;
+    overflow-x: hidden;
   }
 
   .card-title {
@@ -654,8 +660,9 @@
     display: flex;
     align-items: center;
     gap: 6px;
-    flex: 1;
-    min-width: 125px;
+    flex: 1 1 0;
+    min-width: 0;
+    max-width: 100%;
   }
 
   input[type="text"], input[type="number"] {
@@ -824,13 +831,14 @@
   /* Rechentrick Box */
   .trick-box {
     display: none;
-    margin-top: 12px;
-    padding: 12px 14px;
+    margin-top: 8px;
+    padding: 10px 12px;
     background: linear-gradient(135deg, #fffbeb, #fef3c7);
     border: 1.5px solid #fbbf24;
     border-radius: 12px;
     color: #78350f;
-    font-size: 0.9rem;
+    font-size: 0.86rem;
+    word-break: break-word;
   }
 
   .trick-box.show {
@@ -1299,7 +1307,7 @@
         <span id="hdr-avatar">🦊</span>
       </button>
       <span>Mathe-Profi 4</span>
-      <span class="version-badge">v1.10</span>
+      <span class="version-badge">v1.11</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -1628,7 +1636,7 @@
 
 <script>
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = 'mathe_profi_4_v110';
+const STORAGE_KEY = 'mathe_profi_4_v111';
 
 function getTodayStr() {
   const d = new Date();
@@ -1688,6 +1696,7 @@ if (state.useCustomPad === null) {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem('mathe_profi_4_v110')
       || localStorage.getItem('mathe_profi_4_v109')
       || localStorage.getItem('mathe_profi_4_v108')
       || localStorage.getItem('mathe_profi_4_v107')
