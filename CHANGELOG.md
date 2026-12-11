@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.14 — Nutzungsanzeige und Datensicherung
+
+- Die Nutzungszeit des aktiven Profils wird in der Profilübersicht sekundengenau angezeigt.
+- Nach dem Speichern eines Backups werden Datum und Uhrzeit des letzten Backups in der Datensicherung angezeigt.
+
 ## v1.13 — Datensicherung für Spielstände
 
 - Der komplette Spielstand kann in der Profilübersicht als JSON-Datei gespeichert und wiederhergestellt werden.
