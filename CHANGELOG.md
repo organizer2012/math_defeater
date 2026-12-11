@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.35 — Schneller Einstieg ins Einmaleins
+
+- In der Lernübersicht gibt es einen Schnell-Direktstart für Übungen von 1 × 1 bis 10 × 10 und von 1 × 1 bis 15 × 15.
+- Neue kompakte Mathe-Tipps erklären 9er-, 5er-, 4er- und 8er-Tricks sowie Zerlegungen für die Reihen 11 bis 15.
+- Bestehende Lernstände aus v1.34 werden beim Update übernommen.
+
 ## v1.34 — Neues kleines Einmaleins
 
 - Neue zufällige Übungen zum Einmaleins von 1 × 1 bis 10 × 10 mit Produkten und Ergänzungsaufgaben.
