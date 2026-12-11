@@ -20,7 +20,7 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - Sofortige Auswertung und richtige Lösungen nach falschen Antworten.
 - Vier Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen und zehn Boss-Kämpfe.
 - Tägliche Mission mit dem Ziel von zehn gelösten Aufgaben sowie persönliche Rekorde für Sprint und Boss-Siege.
-- Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden.
+- Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Welt, Avatar & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile.
 - Sterne, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
 - Lokale Speicherung des Lernstands im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden und Abzeichen.
 
