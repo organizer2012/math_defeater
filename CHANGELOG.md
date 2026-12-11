@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.29 — Helden-Icons und Tab-Favicons
+
+- In „Profile, Welt & Erfolge“ lassen sich sechs illustrierte Helden-Icons auswählen.
+- Das gewählte Helden-Icon erscheint als Profilbild und setzt das passende Browser-Tab-Icon.
+- Die bestehenden Emoji-Begleiter bleiben auswählbar, bestehende Lernstände werden beim Update übernommen.
+
 ## v1.28 — Neue Bezeichnung „Math Defeater“
 
 - Die Anwendung heißt jetzt „Math Defeater“ und zeigt den neuen Namen im Seitentitel und in der Kopfzeile.
