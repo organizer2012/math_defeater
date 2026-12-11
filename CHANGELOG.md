@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.19 — Übersichtliche Zahlenfolgen und kompakte Eingabe
+
+- Zahlenfolgen werden in Kästchen mit Pfeilen dargestellt.
+- Bei geöffnetem Ziffern-Pad bleibt die Aufgabenansicht kompakt und beginnt oben.
+
 ## v1.18 — Aktive Lernzeit
 
 - Im Entdecker-Modus zeigt eine Statusanzeige, ob die Lernzeit aktiv gezählt wird oder pausiert.
