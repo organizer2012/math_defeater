@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.04 — Mobile-Eingabe und Themen-Auswahl
+
+- Die Themen- und Aufgabenauswahl ist in einer kompakten, einklappbaren Leiste untergebracht.
+- Auf Touch-Geräten steht ein integrierter Ziffernblock für Antworten zur Verfügung; er lässt sich ein- und ausschalten.
+- Rechentricks werden unter Eingabe und Auswertung angezeigt und führen per „Regel“-Taste direkt zur passenden Lernübersicht.
+
 ## v1.03 — Zahlenfolgen und Gewichts-Vergleiche
 
 - Neue Übungsaufgaben zu auf- und absteigenden Zahlenfolgen bis 10.000.
