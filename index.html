@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.15)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.17)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -273,12 +273,14 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Gaming Mode Bar (4 modes fit cleanly on mobile screens) */
+  /* Gaming Mode Bar (4 equal shrinking columns so Boss-Kampf never overflows on narrow phones) */
   .mode-strip {
     flex-shrink: 0;
     display: grid;
-    grid-template-columns: repeat(4, 1fr);
-    gap: 5px;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 4px;
+    width: 100%;
+    max-width: 100%;
     margin-bottom: 6px;
   }
 
@@ -286,21 +288,27 @@
     border: 1.5px solid var(--border);
     background: var(--card);
     color: var(--text);
-    padding: 7px 4px;
-    border-radius: 11px;
-    font-size: 0.73rem;
+    padding: 6px 2px;
+    border-radius: 10px;
+    font-size: clamp(0.64rem, 2.7vw, 0.78rem);
     font-weight: 800;
     cursor: pointer;
     display: flex;
     align-items: center;
     justify-content: center;
-    gap: 3px;
+    gap: 2px;
+    min-width: 0;
+    overflow: hidden;
+    text-overflow: ellipsis;
     white-space: nowrap;
     box-shadow: 0 2px 6px rgba(15,23,42,0.04);
     transition: all 0.15s;
   }
 
   @media (min-width: 480px) {
+    .mode-strip {
+      gap: 6px;
+    }
     .mode-pill {
       font-size: 0.82rem;
       padding: 8px 10px;
@@ -1309,24 +1317,53 @@
     margin-top: 8px;
   }
 
+  .profile-row-wrap {
+    display: flex;
+    align-items: stretch;
+    gap: 6px;
+    width: 100%;
+  }
+
   .profile-option {
     display: flex;
     align-items: center;
     justify-content: space-between;
-    gap: 10px;
+    gap: 8px;
     background: #fff;
     border: 2px solid var(--border);
     border-radius: 12px;
-    padding: 9px 11px;
+    padding: 9px 10px;
     cursor: pointer;
     text-align: left;
-    width: 100%;
+    flex: 1;
+    min-width: 0;
     transition: all 0.15s;
   }
 
   .profile-option.active {
     border-color: var(--primary);
     background: var(--primary-light);
+  }
+
+  .profile-del-btn {
+    background: #fff;
+    border: 2px solid #fecaca;
+    color: var(--danger);
+    border-radius: 12px;
+    padding: 0 11px;
+    font-size: 0.95rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+    transition: background-color 0.15s, transform 0.1s;
+  }
+
+  .profile-del-btn:active {
+    transform: scale(0.95);
+    background: var(--danger-light);
   }
 
   .profile-opt-left {
@@ -1596,7 +1633,7 @@
       </button>
       <span class="app-brand-text">Mathe-Profi 4</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.15</span>
+      <span class="version-badge">v1.17</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -2012,7 +2049,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v115';
+const STORAGE_KEY = 'mathe_profi_4_v117';
 
 function getTodayStr() {
   const d = new Date();
@@ -2165,7 +2202,7 @@ function buildExportPayload() {
   store.profiles[store.activeId] = state;
   return {
     app: 'Mathe-Profi-4',
-    version: '1.14',
+    version: '1.17',
     exportedAt: new Date().toISOString(),
     data: store
   };
@@ -2367,6 +2404,40 @@ function renameActiveProfile() {
   state.name = newName;
   saveState();
   updateHeader();
+  renderStats();
+}
+
+function deleteProfile(profileId) {
+  const ids = Object.keys(store.profiles);
+  if (ids.length <= 1 || !store.profiles[profileId]) return;
+
+  const target = store.profiles[profileId];
+  const targetName = target.name || 'Spieler';
+  if (!confirm(`Möchtest du das Profil „${targetName}“ wirklich dauerhaft löschen?`)) {
+    return;
+  }
+
+  delete store.profiles[profileId];
+
+  if (store.activeId === profileId) {
+    const remainingIds = Object.keys(store.profiles);
+    store.activeId = remainingIds[0];
+    state = store.profiles[store.activeId];
+    if (state.dailyDate !== getTodayStr()) {
+      state.dailyDate = getTodayStr();
+      state.dailySolved = 0;
+    }
+    ensureDayEntry(state, getTodayStr());
+    selectedHistoryDate = getTodayStr();
+    applyWorldAndAvatar();
+    updateHeader();
+    updateGameHUD();
+    if (currentView === 'practice' && !roundEnded) {
+      nextTask();
+    }
+  }
+
+  saveState();
   renderStats();
 }
 
@@ -4081,21 +4152,36 @@ function checkAnswer() {
 const levels = [
   { min: 0, title: 'Level 1: Rechen-Starter' },
   { min: 100, title: 'Level 2: Zahlen-Entdecker' },
-  { min: 250, title: 'Level 3: Gewichte-Kenner' },
-  { min: 500, title: 'Level 4: Tausender-Fuchs' },
-  { min: 850, title: 'Level 5: Mathe-Champion' },
-  { min: 1300, title: 'Level 6: Großmeister 4. Klasse' }
+  { min: 300, title: 'Level 3: Gewichte-Kenner' },
+  { min: 750, title: 'Level 4: Tausender-Fuchs' },
+  { min: 1500, title: 'Level 5: Mathe-Champion' },
+  { min: 3000, title: 'Level 6: Großmeister 4. Klasse' },
+  { min: 6000, title: 'Level 7: Zahlen-Titan' },
+  { min: 10000, title: 'Level 8: Legende der 10.000' }
 ];
 
 const badges = [
+  // Einstieg & Grundlagen
   { id: 'first', icon: '🌟', name: 'Erster Schritt', req: '1 Aufgabe richtig gelöst', check: s => s.solved >= 1 },
   { id: 'streak5', icon: '🔥', name: 'Feuer und Flamme', req: '5 Aufgaben in Folge richtig', check: s => s.bestStreak >= 5 },
-  { id: 'num10', icon: '🔢', name: 'Tausender-Profi', req: '10 Zahlen-Aufgaben gelöst', check: s => s.numbersSolved >= 10 },
-  { id: 'wgt10', icon: '⚖️', name: 'Waagen-Meister', req: '10 Gewichte-Aufgaben gelöst', check: s => s.weightsSolved >= 10 },
+  { id: 'num10', icon: '🔢', name: 'Tausender-Starter', req: '10 Zahlen-Aufgaben gelöst', check: s => s.numbersSolved >= 10 },
+  { id: 'wgt10', icon: '⚖️', name: 'Waagen-Starter', req: '10 Gewichte-Aufgaben gelöst', check: s => s.weightsSolved >= 10 },
+  // Mittlere Meilensteine
   { id: 'boss1', icon: '👾', name: 'Boss-Bezwinger', req: '1 Boss-Kampf gewonnen', check: s => s.bossWins >= 1 },
   { id: 'sprint8', icon: '⏱️', name: 'Blitz-Rechner', req: '8 Aufgaben im 60s-Sprint', check: s => s.sprintBest >= 8 },
-  { id: 'pts300', icon: '🏅', name: '300-Sterne-Club', req: '300 Sterne gesammelt', check: s => s.points >= 300 },
-  { id: 'solved50', icon: '👑', name: 'Mathe-König/in', req: '50 Aufgaben richtig gelöst', check: s => s.solved >= 50 }
+  { id: 'streak15', icon: '⚡', name: 'Unaufhaltsam', req: '15 Aufgaben in Folge richtig', check: s => s.bestStreak >= 15 },
+  { id: 'solved50', icon: '🏅', name: 'Fleiß-Biene', req: '50 Aufgaben richtig gelöst', check: s => s.solved >= 50 },
+  // Große Langzeit-Sprünge
+  { id: 'num100', icon: '🧮', name: '10.000er-Meister', req: '100 Zahlen-Aufgaben gelöst', check: s => s.numbersSolved >= 100 },
+  { id: 'wgt100', icon: '🏋️', name: 'Tonnen-Experte', req: '100 Gewichte-Aufgaben gelöst', check: s => s.weightsSolved >= 100 },
+  { id: 'boss5', icon: '🛡️', name: 'Drachen-Jäger', req: '5 Boss-Kämpfe gewonnen', check: s => s.bossWins >= 5 },
+  { id: 'sprint15', icon: '🚀', name: 'Turbo-Hirn', req: '15 Aufgaben im 60s-Sprint', check: s => s.sprintBest >= 15 },
+  { id: 'streak30', icon: '☄️', name: 'Mega-Serie', req: '30 Aufgaben in Folge richtig', check: s => s.bestStreak >= 30 },
+  { id: 'solved250', icon: '🎓', name: 'Rechen-Ass', req: '250 Aufgaben richtig gelöst', check: s => s.solved >= 250 },
+  { id: 'pts2500', icon: '💎', name: 'Diamant-Sammler', req: '2.500 Sterne gesammelt', check: s => s.points >= 2500 },
+  { id: 'solved500', icon: '👑', name: 'Mathe-Großmeister', req: '500 Aufgaben richtig gelöst', check: s => s.solved >= 500 },
+  { id: 'pts10000', icon: '🏆', name: '10.000-Sterne-Legende', req: '10.000 Sterne gesammelt', check: s => s.points >= 10000 },
+  { id: 'time60', icon: '⏳', name: 'Ausdauer-Profi', req: '60 Minuten aktiv geübt', check: s => (s.totalSeconds || 0) >= 3600 }
 ];
 
 function updateHeader() {
@@ -4127,24 +4213,28 @@ function renderProfilesPreview() {
   const listEl = document.getElementById('profile-list');
   if (!listEl) return;
   const entries = Object.entries(store.profiles);
+  const canDelete = entries.length > 1;
   listEl.innerHTML = entries.map(([id, p]) => {
     const isAct = id === store.activeId;
     const acc = getAccuracyPercent(p);
     const lvl = getLevelTitleForPoints(p.points || 0);
     return `
-      <button type="button" class="profile-option ${isAct ? 'active' : ''}" onclick="switchProfile('${id}')">
-        <div class="profile-opt-left">
-          <span class="profile-opt-avatar">${p.avatar || '🦊'}</span>
-          <div>
-            <div class="profile-opt-name">${p.name || 'Spieler'} ${isAct ? '• Aktiv' : ''}</div>
-            <div class="profile-opt-sub">${lvl} • ⏱️ ${formatDuration(p.totalSeconds || 0)}</div>
+      <div class="profile-row-wrap">
+        <button type="button" class="profile-option ${isAct ? 'active' : ''}" onclick="switchProfile('${id}')">
+          <div class="profile-opt-left">
+            <span class="profile-opt-avatar">${p.avatar || '🦊'}</span>
+            <div style="min-width:0;">
+              <div class="profile-opt-name">${p.name || 'Spieler'} ${isAct ? '• Aktiv' : ''}</div>
+              <div class="profile-opt-sub">${lvl} • ⏱️ ${formatDuration(p.totalSeconds || 0)}</div>
+            </div>
           </div>
-        </div>
-        <div class="profile-opt-preview">
-          <div class="profile-opt-pts">⭐ ${fmtNum(p.points || 0)}</div>
-          <div class="profile-opt-acc">🎯 ${acc}% (${p.solved || 0}/${p.attempts || 0})</div>
-        </div>
-      </button>
+          <div class="profile-opt-preview">
+            <div class="profile-opt-pts">⭐ ${fmtNum(p.points || 0)}</div>
+            <div class="profile-opt-acc">🎯 ${acc}% (${p.solved || 0}/${p.attempts || 0})</div>
+          </div>
+        </button>
+        ${canDelete ? `<button type="button" class="profile-del-btn" onclick="deleteProfile('${id}')" title="Profil „${(p.name || 'Spieler').replace(/"/g, '&quot;')}“ löschen" aria-label="Profil löschen">🗑️</button>` : ''}
+      </div>
     `;
   }).join('');
 
@@ -4223,8 +4313,9 @@ function renderStats() {
   const worldSum = document.getElementById('acc-world-summary');
   if (worldSum) worldSum.textContent = `${state.avatar || '🦊'} ${state.name || 'Spieler'}`;
 
+  const unlockedCount = badges.filter(b => b.check(state)).length;
   const recSum = document.getElementById('acc-records-summary');
-  if (recSum) recSum.textContent = `⭐ ${fmtNum(state.points || 0)}`;
+  if (recSum) recSum.textContent = `🎖️ ${unlockedCount}/${badges.length} • ⭐ ${fmtNum(state.points || 0)}`;
 
   const dailyDone = Math.min(state.dailySolved, 10);
   document.getElementById('daily-count-text').textContent = dailyDone >= 10 ? '✅ Geschafft (10/10)' : `${dailyDone} / 10`;
