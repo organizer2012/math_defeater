@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.37 — Einklappbare Lernübersichten
+
+- Die Karten der Lernübersichten für Zahlen, Einmaleins und Gewichte lassen sich einzeln öffnen und einklappen.
+- Bestehende Lernstände aus v1.36 werden beim Update übernommen.
+
 ## v1.36 — Korrekte Einmaleins-Lernübersicht
 
 - Die Tipps und Direktstarts für das kleine Einmaleins und das Einmaleins bis 15 × 15 werden gemeinsam in der Lernübersicht zu Zahlen und Einmaleins angezeigt.
