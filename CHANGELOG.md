@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.32 — Überarbeitete Helden-Grafiken
+
+- Die sechs Helden-Grafiken in der Profilübersicht und in der vergrößerten Vorschau wurden überarbeitet und werden vollständig dargestellt.
+- Bestehende Lernstände aus v1.31 werden beim Update übernommen.
+
 ## v1.31 — Aktualisierte Helden-Grafiken
 
 - Die sechs Heldenbilder in der Profilübersicht und in der vergrößerten Vorschau wurden aktualisiert und werden vollständig dargestellt.
