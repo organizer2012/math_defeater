@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.36 — Korrekte Einmaleins-Lernübersicht
+
+- Die Tipps und Direktstarts für das kleine Einmaleins und das Einmaleins bis 15 × 15 werden gemeinsam in der Lernübersicht zu Zahlen und Einmaleins angezeigt.
+- Bestehende Lernstände aus v1.35 werden beim Update übernommen.
+
 ## v1.35 — Schneller Einstieg ins Einmaleins
 
 - In der Lernübersicht gibt es einen Schnell-Direktstart für Übungen von 1 × 1 bis 10 × 10 und von 1 × 1 bis 15 × 15.
