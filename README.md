@@ -1,12 +1,21 @@
 # Math Defeater
 
-Ein neues, zunächst leeres HTML-App-Projekt. Die Anwendung wird in `index.html` ergänzt und über GitHub Pages veröffentlicht.
+Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klasse. Die Anwendung läuft als statische HTML-App in `index.html` und wird über GitHub Pages veröffentlicht.
 
 ## Projektstart
 
 - `index.html` ist der Einstiegspunkt der Anwendung.
 - GitHub Pages veröffentlicht den Inhalt von `main` aus dem Repository-Wurzelverzeichnis.
 - `CHANGELOG.md` hält nutzerseitige Änderungen fest.
+
+## Funktionen
+
+- Zufällige Übungsaufgaben zu Zahlen bis 10.000: Plus und Minus, Stellenwerte, Nachbarzahlen und Runden, Vergleichen sowie Mal- und Geteiltrechnen mit 10 und 100.
+- Zufällige Übungsaufgaben zu Gewichten: Umwandeln von Gramm, Kilogramm und Tonnen, gemischte Schreibweise, Rechnen, Ergänzen und Sachaufgaben.
+- Lernübersichten zur Stellenwerttafel, zu Rechentricks und zu Gewichtseinheiten mit einem interaktiven Gewichts-Umrechner.
+- Tipps zu Aufgaben, sofortige Auswertung und richtige Lösungen nach falschen Antworten.
+- Punkte, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
+- Lokale Speicherung des Lernstands im Browser sowie eine Funktion zum Zurücksetzen des Spielstands.
 
 ## Wiederverwendbare GitHub Actions
 
