@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.30 — Helden-Vorschau und Tab-Favicon
+
+- Jedes Helden-Icon verfügt in der Profilübersicht über eine Lupe zur vergrößerten Vorschau.
+- Die Vorschau zeigt das Helden-Bild und das Browser-Tab-Favicon sowie einen Umschalter für 1,5-fachen Zoom.
+- Aus der Vorschau lässt sich das Helden-Icon direkt auswählen.
+- Bestehende Lernstände aus v1.29 werden beim Update übernommen.
+
 ## v1.29 — Helden-Icons und Tab-Favicons
 
 - In „Profile, Welt & Erfolge“ lassen sich sechs illustrierte Helden-Icons auswählen.
