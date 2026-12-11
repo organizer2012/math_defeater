@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.25 — Zusammenhängende Puzzle-Bilder
+
+- Im Aufbau-Modus ergeben die zehn gelegten Teile jetzt ein zusammenhängendes Puzzle-Bild mit Rakete, Schloss oder Roboter.
+- Bestehende Lernstände aus v1.24 werden beim Update übernommen.
+
 ## v1.24 — Echte Bilder im Aufbau-Modus
 
 - Im Aufbau-Modus setzen die zehn gelegten Teile jetzt zusammenhängende Bilder aus Rakete, Schloss oder Roboter zu einem 10-Teile-Puzzle zusammen.
