@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.18 — Aktive Lernzeit
+
+- Im Entdecker-Modus zeigt eine Statusanzeige, ob die Lernzeit aktiv gezählt wird oder pausiert.
+- Die Nutzungszeit wird bei 60 Sekunden ohne Eingabe sowie außerhalb aktiver Übung angehalten.
+
 ## v1.17 — Erweiterte Fortschritte und Profilverwaltung
 
 - Nicht benötigte Spieler-Profile lassen sich einzeln in der Profilübersicht löschen.
