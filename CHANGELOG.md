@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.01 — Rechentricks und Hilfestellungen
+
+- Jede Übungsaufgabe bietet einen passenden Rechentrick über die Lampe; nach einer falschen Antwort wird der Hinweis automatisch eingeblendet.
+- Die Lernübersichten enthalten zusätzliche Rechentricks für Zahlen bis 10.000 und für Gewichtseinheiten.
+
 ## v1.00 — Erste Veröffentlichung
 
 - Mathe-Übungen für Zahlen bis 10.000 und für Gewichte in den Einheiten Tonnen, Kilogramm und Gramm.
