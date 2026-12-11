@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.05)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.06)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -151,6 +151,31 @@
   .stat-pill.pulse {
     transform: scale(1.18);
     background: rgba(253, 224, 71, 0.45);
+  }
+
+  .hdr-trophy-btn {
+    background: rgba(255, 255, 255, 0.2);
+    border: 1.5px solid rgba(255, 255, 255, 0.35);
+    color: #fff;
+    border-radius: 99px;
+    padding: 4px 9px;
+    font-size: 0.84rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    transition: transform 0.15s, background-color 0.15s;
+  }
+
+  .hdr-trophy-btn:active {
+    transform: scale(0.95);
+  }
+
+  .hdr-trophy-btn.active-view {
+    background: #fde047;
+    color: #1e293b;
+    border-color: #fde047;
   }
 
   .xp-progress-wrap {
@@ -1244,11 +1269,12 @@
         <span id="hdr-avatar">🦊</span>
       </button>
       <span>Mathe-Profi 4</span>
-      <span class="version-badge">v1.05</span>
+      <span class="version-badge">v1.06</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
       <div class="stat-pill" id="pill-streak" title="Serie">🔥 <span id="hdr-streak">0</span></div>
+      <button type="button" class="hdr-trophy-btn" id="hdr-trophy-btn" onclick="toggleStatsView()" title="Welt, Avatar & Erfolge öffnen">🏆</button>
     </div>
   </div>
   <div class="xp-progress-wrap">
@@ -1476,6 +1502,10 @@
 
   <!-- ==================== WELT & ERFOLGE VIEW ==================== -->
   <section id="view-stats" class="view-section">
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
+      <strong style="font-size:0.98rem;">🌍 Welt, Avatar & Erfolge</strong>
+      <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="switchView('practice', document.getElementById('nav-btn-practice'))">🎮 Zurück zum Spielen</button>
+    </div>
     <!-- Tagesziel -->
     <div class="daily-mission-card">
       <div class="daily-top">
@@ -1560,23 +1590,19 @@
 </div>
 
 <nav class="bottom-nav">
-  <button class="nav-btn active" onclick="switchView('practice', this)">
-    <span class="nav-icon">🎮</span>
+  <button class="nav-btn active" id="nav-btn-practice" onclick="switchView('practice', this)">
+    <span class="nav-icon">✏️</span>
     <span>Spielen</span>
   </button>
-  <button class="nav-btn" onclick="switchView('learn', this)">
+  <button class="nav-btn" id="nav-btn-learn" onclick="switchView('learn', this)">
     <span class="nav-icon">📘</span>
     <span>Lernen</span>
-  </button>
-  <button class="nav-btn" onclick="switchView('stats', this)">
-    <span class="nav-icon">🏆</span>
-    <span>Welt & Erfolge</span>
   </button>
 </nav>
 
 <script>
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = 'mathe_profi_4_v105';
+const STORAGE_KEY = 'mathe_profi_4_v106';
 
 function getTodayStr() {
   const d = new Date();
@@ -1636,6 +1662,7 @@ if (state.useCustomPad === null) {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem('mathe_profi_4_v105')
       || localStorage.getItem('mathe_profi_4_v104')
       || localStorage.getItem('mathe_profi_4_v103')
       || localStorage.getItem('mathe_profi_4_v102')
@@ -1698,8 +1725,16 @@ function selectAvatar(emoji, minPts) {
 }
 
 function openWorldTab() {
-  const statsNav = document.querySelectorAll('.nav-btn')[2];
-  switchView('stats', statsNav);
+  switchView('stats', null);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleStatsView() {
+  if (currentView === 'stats') {
+    switchView('practice', document.getElementById('nav-btn-practice'));
+  } else {
+    openWorldTab();
+  }
 }
 
 // ==================== SUBTOPICS CONFIG ====================
@@ -2836,6 +2871,10 @@ function switchView(viewName, btn) {
   document.getElementById('view-' + viewName).classList.add('active');
   document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
   if (btn) btn.classList.add('active');
+  const trophyBtn = document.getElementById('hdr-trophy-btn');
+  if (trophyBtn) {
+    trophyBtn.classList.toggle('active-view', viewName === 'stats');
+  }
   if (viewName === 'stats') renderStats();
   syncNumpadVisibility();
 }
