@@ -12,7 +12,7 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 
 - Zufällige Übungsaufgaben zu Zahlen bis 10.000: Plus und Minus, Zahlenfolgen, Stellenwerte, Nachbarzahlen und Runden, Vergleichen sowie Mal- und Geteiltrechnen mit 10 und 100.
 - Zufällige Übungsaufgaben zu Gewichten: Umwandeln von Gramm, Kilogramm und Tonnen, Vergleichen verschiedener Gewichtseinheiten, gemischte Schreibweise, Rechnen mit Komma-Kilogramm und Gramm sowie Ergänzen und vielfältige Sachaufgaben.
-- Lernübersichten zur Stellenwerttafel, zu Rechentricks und zu Gewichtseinheiten mit einem interaktiven Gewichts-Umrechner.
+- Lernübersichten zur Stellenwerttafel, zu Rechentricks und zu Gewichtseinheiten mit einem interaktiven Gewichts-Umrechner; die Ansicht lässt sich über die neue 📘-Schaltfläche in der Kopfzeile öffnen und schließen.
 - Kompakter, einklappbarer Themen-Wähler für Zahlen bis 10.000, Gewichte und einzelne Aufgabentypen.
 - Integrierter Ziffernblock für Touch-Geräte mit eigener Ein- und Ausschaltoption.
 - Aktivierbare Rechentricks zur jeweiligen Aufgabe; bei falschen Antworten wird die Lampe automatisch eingeschaltet. Lernübersichten enthalten zusätzliche Rechenhilfen für Zahlen und Gewichte.
@@ -20,7 +20,7 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - Sofortige Auswertung und richtige Lösungen nach falschen Antworten.
 - Vier Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen und zehn Boss-Kämpfe.
 - Tägliche Mission mit dem Ziel von zehn gelösten Aufgaben sowie persönliche Rekorde für Sprint und Boss-Siege.
-- Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Welt, Avatar & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile.
+- Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Welt, Avatar & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile und bietet einen direkten Rückweg zum Spielen.
 - Sterne, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
 - Lokale Speicherung des Lernstands im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden und Abzeichen.
 

@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.07 — Lernhilfe in der Kopfzeile
+
+- Die Lernübersichten lassen sich über die neue 📘-Schaltfläche in der Kopfzeile öffnen und schließen.
+- Die untere Hauptnavigation wurde entfernt; Lernen und Welt & Erfolge werden über die Kopfzeilen-Schaltflächen gewechselt.
+- Lernübersichten und „Welt, Avatar & Erfolge“ bieten jeweils eine Schaltfläche „Zurück zum Spielen“.
+- Der bisherige lokale Lernstand wird beim Update auf v1.07 übernommen.
+
 ## v1.06 — Schnellzugriff auf Welt & Erfolge
 
 - Die Ansicht „Welt, Avatar & Erfolge“ lässt sich über die neue 🏆-Schaltfläche in der Kopfzeile öffnen und schließen.
