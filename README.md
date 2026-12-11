@@ -1,6 +1,6 @@
 # Math Defeater
 
-Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klasse. Die Anwendung läuft als statische HTML-App in `index.html` und wird über GitHub Pages veröffentlicht.
+**Math Defeater** ist eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klasse. Die Anwendung läuft als statische HTML-App in `index.html` und wird über GitHub Pages veröffentlicht.
 
 ## Projektstart
 

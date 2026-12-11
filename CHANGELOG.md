@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.28 — Neue Bezeichnung „Math Defeater“
+
+- Die Anwendung heißt jetzt „Math Defeater“ und zeigt den neuen Namen im Seitentitel und in der Kopfzeile.
+- Gesicherte Spielstände erhalten Dateinamen mit „Math Defeater“.
+- Bestehende Lernstände werden beim Update übernommen.
+
 ## v1.27 — Kompakter Spielmodus-Umschalter
 
 - Der aktive Spielmodus wird als kompakte Schaltfläche in der Statuszeile angezeigt.
