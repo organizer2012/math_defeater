@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.14)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.15)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -84,10 +84,13 @@
   /* Sticky Header */
   header {
     flex-shrink: 0;
+    width: 100%;
+    max-width: 100%;
+    overflow: hidden;
     z-index: 100;
     background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: #fff;
-    padding: 7px 10px;
+    padding: 7px 8px;
     box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
     transition: background 0.25s;
   }
@@ -96,6 +99,7 @@
     display: flex;
     justify-content: space-between;
     align-items: center;
+    width: 100%;
     max-width: 720px;
     margin: 0 auto;
     gap: 4px;
@@ -103,14 +107,21 @@
   }
 
   .app-title {
-    font-size: 0.95rem;
+    font-size: 0.86rem;
     font-weight: 800;
     letter-spacing: -0.01em;
     display: flex;
     align-items: center;
-    gap: 5px;
+    gap: 4px;
     white-space: nowrap;
-    flex-shrink: 0;
+    min-width: 0;
+    flex: 1 1 auto;
+    overflow: hidden;
+  }
+
+  .app-brand-text {
+    overflow: hidden;
+    text-overflow: ellipsis;
   }
 
   .avatar-chip {
@@ -118,40 +129,49 @@
     border: 1.5px solid rgba(255,255,255,0.38);
     border-radius: 99px;
     padding: 2px 6px;
-    font-size: 0.85rem;
+    font-size: 0.84rem;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 2px;
+    justify-content: center;
     color: #fff;
     font-weight: 700;
+    flex-shrink: 0;
   }
 
   .version-badge {
-    font-size: 0.62rem;
+    font-size: 0.6rem;
     background: rgba(255,255,255,0.2);
     padding: 1px 5px;
     border-radius: 99px;
     font-weight: 600;
+    flex-shrink: 0;
+  }
+
+  @media (max-width: 420px) {
+    .version-badge {
+      display: none;
+    }
   }
 
   .score-bar {
     display: flex;
-    gap: 4px;
+    gap: 3px;
     align-items: center;
     flex-shrink: 0;
   }
 
   .stat-pill {
     background: rgba(255, 255, 255, 0.18);
-    padding: 3px 7px;
+    padding: 3px 6px;
     border-radius: 99px;
-    font-size: 0.76rem;
+    font-size: 0.72rem;
     font-weight: 700;
     display: flex;
     align-items: center;
     gap: 2px;
     white-space: nowrap;
+    flex-shrink: 0;
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s;
   }
 
@@ -165,8 +185,8 @@
     border: 1.5px solid rgba(255, 255, 255, 0.35);
     color: #fff;
     border-radius: 99px;
-    padding: 3px 7px;
-    font-size: 0.8rem;
+    padding: 3px 6px;
+    font-size: 0.75rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
@@ -1179,19 +1199,96 @@
     color: var(--text-muted);
   }
 
+  /* Accordion Sections in Profile/World/Stats View */
+  .acc-section {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    margin-bottom: 10px;
+    box-shadow: var(--shadow);
+    flex-shrink: 0;
+    width: 100%;
+    overflow: hidden;
+  }
+
+  .acc-header {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 11px 13px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px;
+    cursor: pointer;
+    text-align: left;
+    color: var(--text);
+    font-size: 0.92rem;
+    font-weight: 800;
+  }
+
+  .acc-header-right {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    font-size: 0.76rem;
+    color: var(--text-muted);
+    font-weight: 700;
+    flex-shrink: 0;
+  }
+
+  .acc-chevron {
+    transition: transform 0.2s ease;
+    font-size: 0.8rem;
+    color: var(--text-muted);
+  }
+
+  .acc-section.open .acc-chevron {
+    transform: rotate(180deg);
+  }
+
+  .acc-body {
+    display: none;
+    padding: 0 12px 12px;
+    border-top: 1px solid var(--border);
+    background: #ffffff;
+  }
+
+  .acc-section.open .acc-body {
+    display: block;
+    animation: fadeIn 0.16s ease-out;
+  }
+
+  .profile-rename-box {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1px dashed var(--border);
+    align-items: center;
+  }
+
+  .profile-rename-box input {
+    flex: 1;
+    padding: 7px 10px;
+    font-size: 0.86rem;
+    text-align: left;
+  }
+
   .profile-bar-chip {
     background: rgba(255, 255, 255, 0.22);
     border: 1.5px solid rgba(255, 255, 255, 0.36);
     color: #fff;
     border-radius: 99px;
-    padding: 2px 8px;
-    font-size: 0.74rem;
+    padding: 2px 6px;
+    font-size: 0.68rem;
     font-weight: 800;
     cursor: pointer;
     display: inline-flex;
     align-items: center;
-    gap: 3px;
-    max-width: 92px;
+    gap: 2px;
+    min-width: 0;
+    max-width: 64px;
     overflow: hidden;
     text-overflow: ellipsis;
     white-space: nowrap;
@@ -1497,9 +1594,9 @@
       <button type="button" class="avatar-chip" onclick="openWorldTab()" title="Avatar & Themenwelt wählen">
         <span id="hdr-avatar">🦊</span>
       </button>
-      <span>Mathe-Profi 4</span>
+      <span class="app-brand-text">Mathe-Profi 4</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.14</span>
+      <span class="version-badge">v1.15</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -1737,103 +1834,152 @@
 
   <!-- ==================== WELT, PROFILE & ERFOLGE VIEW ==================== -->
   <section id="view-stats" class="view-section">
-    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong style="font-size:0.98rem;">👤 Profile, Welt & Erfolge</strong>
+    <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px; flex-shrink:0;">
+      <strong style="font-size:0.96rem;">👤 Profile, Welt & Erfolge</strong>
       <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="switchView('practice')">🎮 Zurück zum Spielen</button>
     </div>
 
-    <!-- Spieler-Profile mit Leistungsvorschau -->
-    <div class="profile-switcher-card">
-      <div style="display:flex; justify-content:space-between; align-items:center;">
-        <strong style="font-size:0.92rem;">👥 Wer spielt gerade? (Leistungsvorschau)</strong>
-        <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);" id="active-profile-time-badge">⏱️ 0 Sek.</span>
-      </div>
-      <div class="profile-list" id="profile-list"></div>
-      <div class="profile-create-row">
-        <input type="text" id="new-profile-name" placeholder="Neues Profil (z. B. Leon)..." maxlength="18">
-        <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="createProfile()">+ Neu</button>
+    <!-- Akkordeon 1: Spieler-Profile & Umbenennen -->
+    <div class="acc-section open" id="acc-profiles">
+      <button type="button" class="acc-header" onclick="toggleAccordion('acc-profiles')">
+        <span>👥 Spieler-Profile & Vorschau</span>
+        <div class="acc-header-right">
+          <span id="active-profile-time-badge">⏱️ 0 Sek.</span>
+          <span class="acc-chevron">▼</span>
+        </div>
+      </button>
+      <div class="acc-body">
+        <div class="profile-list" id="profile-list"></div>
+
+        <div class="profile-rename-box">
+          <input type="text" id="rename-profile-input" placeholder="Aktuelles Profil umbenennen..." maxlength="18">
+          <button type="button" class="btn btn-success btn-sm" style="flex:0 0 auto;" onclick="renameActiveProfile()">✏️ Speichern</button>
+        </div>
+
+        <div class="profile-create-row">
+          <input type="text" id="new-profile-name" placeholder="Neues Profil anlegen (z. B. Leon)..." maxlength="18">
+          <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="createProfile()">+ Neu</button>
+        </div>
       </div>
     </div>
 
-    <!-- Tagesziel -->
-    <div class="daily-mission-card">
-      <div class="daily-top">
-        <span>🎯 Tages-Mission (10 Aufgaben)</span>
-        <span id="daily-count-text">0 / 10</span>
-      </div>
-      <div class="daily-track">
-        <div class="daily-fill" id="daily-bar"></div>
+    <!-- Akkordeon 2: Tages-Mission & Themenwelt / Avatar -->
+    <div class="acc-section open" id="acc-world">
+      <button type="button" class="acc-header" onclick="toggleAccordion('acc-world')">
+        <span>🎨 Themenwelt, Begleiter & Tagesziel</span>
+        <div class="acc-header-right">
+          <span id="acc-world-summary">🦊 Fuchs</span>
+          <span class="acc-chevron">▼</span>
+        </div>
+      </button>
+      <div class="acc-body">
+        <div class="daily-mission-card" style="margin-top:10px;">
+          <div class="daily-top">
+            <span>🎯 Tages-Mission (10 Aufgaben)</span>
+            <span id="daily-count-text">0 / 10</span>
+          </div>
+          <div class="daily-track">
+            <div class="daily-fill" id="daily-bar"></div>
+          </div>
+        </div>
+
+        <div style="font-weight:800; font-size:0.86rem; margin-bottom:6px;">🎨 Themenwelt wählen</div>
+        <div class="world-grid" id="world-list"></div>
+
+        <div style="font-weight:800; font-size:0.86rem; margin:10px 0 4px;">🐾 Begleiter (Avatar)</div>
+        <p style="margin:0 0 8px; font-size:0.78rem; color:var(--text-muted);">Neue Begleiter schaltest du mit deinen gesammelten Sternen (⭐) frei.</p>
+        <div class="avatar-grid" id="avatar-list"></div>
       </div>
     </div>
 
-    <!-- Themenwelt & Avatar -->
-    <div class="card">
-      <h2 class="card-title">🎨 Themenwelt wählen</h2>
-      <div class="world-grid" id="world-list"></div>
+    <!-- Akkordeon 3: Rekorde, Lernstand & Abzeichen -->
+    <div class="acc-section" id="acc-records">
+      <button type="button" class="acc-header" onclick="toggleAccordion('acc-records')">
+        <span>🏆 Rekorde & Abzeichen</span>
+        <div class="acc-header-right">
+          <span id="acc-records-summary">⭐ 0</span>
+          <span class="acc-chevron">▼</span>
+        </div>
+      </button>
+      <div class="acc-body">
+        <div class="stats-grid" style="margin-top:10px;">
+          <div class="stat-card">
+            <div class="stat-num" id="stat-points">0</div>
+            <div class="stat-desc">Gesamt-Sterne ⭐</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-solved">0</div>
+            <div class="stat-desc">Richtig gelöst</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-sprint-best">0</div>
+            <div class="stat-desc">60s-Sprint Rekord ⏱️</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-boss-wins">0</div>
+            <div class="stat-desc">Bosse besiegt 👾</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-best-streak">0</div>
+            <div class="stat-desc">Beste Serie 🔥</div>
+          </div>
+          <div class="stat-card">
+            <div class="stat-num" id="stat-accuracy">0%</div>
+            <div class="stat-desc">Trefferquote</div>
+          </div>
+        </div>
 
-      <h2 class="card-title" style="margin-top:14px;">🐾 Dein Begleiter (Avatar)</h2>
-      <p style="margin:0 0 8px; font-size:0.82rem; color:var(--text-muted);">Neue Begleiter schaltest du automatisch mit deinen gesammelten Sternen (⭐) frei!</p>
-      <div class="avatar-grid" id="avatar-list"></div>
+        <h3 class="card-title" style="margin-top:10px;">🎖️ Abzeichen</h3>
+        <div class="badge-grid" id="badge-list"></div>
+      </div>
     </div>
 
-    <!-- Statistiken & Highscores -->
-    <div class="card">
-      <h2 class="card-title">🏆 Rekorde & Lernstand</h2>
-      <div class="stats-grid">
-        <div class="stat-card">
-          <div class="stat-num" id="stat-points">0</div>
-          <div class="stat-desc">Gesamt-Sterne ⭐</div>
+    <!-- Akkordeon 4: Tagesgenaue Nutzungszeit-Historie -->
+    <div class="acc-section" id="acc-history">
+      <button type="button" class="acc-header" onclick="toggleAccordion('acc-history')">
+        <span>📅 Nutzungszeit-Historie</span>
+        <div class="acc-header-right">
+          <span>Tagesgenau</span>
+          <span class="acc-chevron">▼</span>
         </div>
-        <div class="stat-card">
-          <div class="stat-num" id="stat-solved">0</div>
-          <div class="stat-desc">Richtig gelöst</div>
+      </button>
+      <div class="acc-body">
+        <div class="history-controls" style="margin-top:10px;">
+          <input type="date" id="history-date-picker" onchange="onHistoryDateChange(this.value)">
+          <button type="button" class="btn btn-outline btn-sm" style="flex:0 0 auto;" onclick="selectTodayHistory()">Heute</button>
         </div>
-        <div class="stat-card">
-          <div class="stat-num" id="stat-sprint-best">0</div>
-          <div class="stat-desc">60s-Sprint Rekord ⏱️</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="stat-boss-wins">0</div>
-          <div class="stat-desc">Bosse besiegt 👾</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="stat-best-streak">0</div>
-          <div class="stat-desc">Beste Serie 🔥</div>
-        </div>
-        <div class="stat-card">
-          <div class="stat-num" id="stat-accuracy">0%</div>
-          <div class="stat-desc">Trefferquote</div>
-        </div>
+        <div class="history-summary-box" id="history-day-detail"></div>
+        <div class="history-day-list" id="history-day-list"></div>
       </div>
+    </div>
 
-      <h3 class="card-title" style="margin-top:16px;">📅 Nutzungszeit-Historie (tagesgenau)</h3>
-      <div class="history-controls">
-        <input type="date" id="history-date-picker" onchange="onHistoryDateChange(this.value)">
-        <button type="button" class="btn btn-outline btn-sm" style="flex:0 0 auto;" onclick="selectTodayHistory()">Heute</button>
+    <!-- Akkordeon 5: Gerätesicherung & Zurücksetzen -->
+    <div class="acc-section" id="acc-backup">
+      <button type="button" class="acc-header" onclick="toggleAccordion('acc-backup')">
+        <span>💾 Gerätesicherung & Reset</span>
+        <div class="acc-header-right">
+          <span>JSON</span>
+          <span class="acc-chevron">▼</span>
+        </div>
+      </button>
+      <div class="acc-body">
+        <div class="backup-box" style="margin-top:10px;">
+          <div style="display:flex; justify-content:space-between; align-items:center;">
+            <strong style="font-size:0.9rem;">💾 Datensicherung auf dem Gerät</strong>
+          </div>
+          <div class="backup-status" id="backup-status-text">Zusätzlich zum Browser-Speicher als Datei sichern oder wiederherstellen.</div>
+          <div class="backup-btn-grid">
+            <button type="button" class="btn btn-primary btn-sm" onclick="exportBackupFile()">💾 Backup speichern</button>
+            <button type="button" class="btn btn-outline btn-sm" onclick="triggerImportBackup()">📂 Backup laden</button>
+          </div>
+          <div class="backup-sync-row" id="auto-sync-row" style="display:none;">
+            <button type="button" class="btn btn-success btn-sm" style="width:100%;" id="btn-link-sync-file" onclick="linkAutoSyncFile()">🔄 Auto-Sync-Datei verknüpfen (Desktop)</button>
+          </div>
+          <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none;" onchange="handleImportBackupFile(event)">
+        </div>
+
+        <button class="btn btn-outline btn-sm" style="width:100%; margin-top:12px; color:var(--danger); border-color:#fecaca;" onclick="resetProgress()">🗑️ Spielstand zurücksetzen</button>
       </div>
-      <div class="history-summary-box" id="history-day-detail"></div>
-      <div class="history-day-list" id="history-day-list"></div>
-
-      <h3 class="card-title" style="margin-top:16px;">🎖️ Abzeichen</h3>
-      <div class="badge-grid" id="badge-list"></div>
-
-      <div class="backup-box">
-        <div style="display:flex; justify-content:space-between; align-items:center;">
-          <strong style="font-size:0.92rem;">💾 Datensicherung auf dem Gerät</strong>
-          <span style="font-size:0.72rem; font-weight:700; color:var(--primary-dark);">JSON</span>
-        </div>
-        <div class="backup-status" id="backup-status-text">Zusätzlich zum Browser-Speicher als Datei sichern oder wiederherstellen.</div>
-        <div class="backup-btn-grid">
-          <button type="button" class="btn btn-primary btn-sm" onclick="exportBackupFile()">💾 Backup speichern</button>
-          <button type="button" class="btn btn-outline btn-sm" onclick="triggerImportBackup()">📂 Backup laden</button>
-        </div>
-        <div class="backup-sync-row" id="auto-sync-row" style="display:none;">
-          <button type="button" class="btn btn-success btn-sm" style="width:100%;" id="btn-link-sync-file" onclick="linkAutoSyncFile()">🔄 Auto-Sync-Datei verknüpfen (Desktop)</button>
-        </div>
-        <input type="file" id="backup-file-input" accept=".json,application/json" style="display:none;" onchange="handleImportBackupFile(event)">
-      </div>
-
-      <button class="btn btn-outline btn-sm" style="width:100%; margin-top:14px; color:var(--danger); border-color:#fecaca;" onclick="resetProgress()">🗑️ Spielstand zurücksetzen</button>
     </div>
   </section>
 </main>
@@ -1866,7 +2012,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v114';
+const STORAGE_KEY = 'mathe_profi_4_v115';
 
 function getTodayStr() {
   const d = new Date();
@@ -2202,6 +2348,26 @@ function switchProfile(profileId) {
   if (currentView === 'practice' && !roundEnded) {
     nextTask();
   }
+}
+
+function toggleAccordion(secId) {
+  const sec = document.getElementById(secId);
+  if (!sec) return;
+  sec.classList.toggle('open');
+}
+
+function renameActiveProfile() {
+  const inp = document.getElementById('rename-profile-input');
+  if (!inp) return;
+  const newName = (inp.value || '').trim();
+  if (!newName) {
+    inp.focus();
+    return;
+  }
+  state.name = newName;
+  saveState();
+  updateHeader();
+  renderStats();
 }
 
 function createProfile() {
@@ -4050,6 +4216,15 @@ function renderStats() {
   renderProfilesPreview();
   renderUsageHistory();
   updateBackupUI();
+
+  const renameInp = document.getElementById('rename-profile-input');
+  if (renameInp) renameInp.value = state.name || '';
+
+  const worldSum = document.getElementById('acc-world-summary');
+  if (worldSum) worldSum.textContent = `${state.avatar || '🦊'} ${state.name || 'Spieler'}`;
+
+  const recSum = document.getElementById('acc-records-summary');
+  if (recSum) recSum.textContent = `⭐ ${fmtNum(state.points || 0)}`;
 
   const dailyDone = Math.min(state.dailySolved, 10);
   document.getElementById('daily-count-text').textContent = dailyDone >= 10 ? '✅ Geschafft (10/10)' : `${dailyDone} / 10`;
