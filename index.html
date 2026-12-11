@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.11)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.12)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -1179,11 +1179,172 @@
     color: var(--text-muted);
   }
 
+  .profile-bar-chip {
+    background: rgba(255, 255, 255, 0.22);
+    border: 1.5px solid rgba(255, 255, 255, 0.36);
+    color: #fff;
+    border-radius: 99px;
+    padding: 2px 8px;
+    font-size: 0.74rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 3px;
+    max-width: 92px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .profile-switcher-card {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 14px;
+    padding: 12px;
+    margin-bottom: 14px;
+  }
+
+  .profile-list {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  .profile-option {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    background: #fff;
+    border: 2px solid var(--border);
+    border-radius: 12px;
+    padding: 9px 11px;
+    cursor: pointer;
+    text-align: left;
+    width: 100%;
+    transition: all 0.15s;
+  }
+
+  .profile-option.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .profile-opt-left {
+    display: flex;
+    align-items: center;
+    gap: 9px;
+    min-width: 0;
+  }
+
+  .profile-opt-avatar {
+    font-size: 1.5rem;
+    flex-shrink: 0;
+  }
+
+  .profile-opt-name {
+    font-weight: 800;
+    font-size: 0.9rem;
+    color: var(--text);
+  }
+
+  .profile-opt-sub {
+    font-size: 0.74rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .profile-opt-preview {
+    text-align: right;
+    flex-shrink: 0;
+  }
+
+  .profile-opt-pts {
+    font-weight: 800;
+    font-size: 0.85rem;
+    color: var(--primary-dark);
+  }
+
+  .profile-opt-acc {
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: var(--secondary-dark);
+  }
+
+  .profile-create-row {
+    display: flex;
+    gap: 6px;
+    margin-top: 10px;
+  }
+
+  .profile-create-row input {
+    flex: 1;
+    padding: 8px 10px;
+    font-size: 0.88rem;
+    text-align: left;
+  }
+
+  .history-controls {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    margin-bottom: 10px;
+    flex-wrap: wrap;
+  }
+
+  .history-controls input[type="date"] {
+    padding: 7px 10px;
+    border-radius: 10px;
+    border: 1.5px solid #cbd5e1;
+    font-weight: 700;
+    font-size: 0.84rem;
+    color: var(--text);
+    background: #fff;
+  }
+
+  .history-summary-box {
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    border-radius: 12px;
+    padding: 10px 12px;
+    margin-bottom: 10px;
+    font-size: 0.86rem;
+    color: var(--primary-dark);
+    font-weight: 700;
+  }
+
+  .history-day-list {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+    max-height: 220px;
+    overflow-y: auto;
+  }
+
+  .history-day-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 10px;
+    font-size: 0.82rem;
+    cursor: pointer;
+  }
+
+  .history-day-row.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+  }
+
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 16px;
+    gap: 8px;
+    margin-bottom: 14px;
   }
 
   .stat-card {
@@ -1307,7 +1468,8 @@
         <span id="hdr-avatar">🦊</span>
       </button>
       <span>Mathe-Profi 4</span>
-      <span class="version-badge">v1.11</span>
+      <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
+      <span class="version-badge">v1.12</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -1543,12 +1705,26 @@
     </div>
   </section>
 
-  <!-- ==================== WELT & ERFOLGE VIEW ==================== -->
+  <!-- ==================== WELT, PROFILE & ERFOLGE VIEW ==================== -->
   <section id="view-stats" class="view-section">
     <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:10px;">
-      <strong style="font-size:0.98rem;">🌍 Welt, Avatar & Erfolge</strong>
+      <strong style="font-size:0.98rem;">👤 Profile, Welt & Erfolge</strong>
       <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="switchView('practice')">🎮 Zurück zum Spielen</button>
     </div>
+
+    <!-- Spieler-Profile mit Leistungsvorschau -->
+    <div class="profile-switcher-card">
+      <div style="display:flex; justify-content:space-between; align-items:center;">
+        <strong style="font-size:0.92rem;">👥 Wer spielt gerade? (Leistungsvorschau)</strong>
+        <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);" id="active-profile-time-badge">⏱️ 0 Min</span>
+      </div>
+      <div class="profile-list" id="profile-list"></div>
+      <div class="profile-create-row">
+        <input type="text" id="new-profile-name" placeholder="Neues Profil (z. B. Leon)..." maxlength="18">
+        <button type="button" class="btn btn-primary btn-sm" style="flex:0 0 auto;" onclick="createProfile()">+ Neu</button>
+      </div>
+    </div>
+
     <!-- Tagesziel -->
     <div class="daily-mission-card">
       <div class="daily-top">
@@ -1600,6 +1776,14 @@
         </div>
       </div>
 
+      <h3 class="card-title" style="margin-top:16px;">📅 Nutzungszeit-Historie (tagesgenau)</h3>
+      <div class="history-controls">
+        <input type="date" id="history-date-picker" onchange="onHistoryDateChange(this.value)">
+        <button type="button" class="btn btn-outline btn-sm" style="flex:0 0 auto;" onclick="selectTodayHistory()">Heute</button>
+      </div>
+      <div class="history-summary-box" id="history-day-detail"></div>
+      <div class="history-day-list" id="history-day-list"></div>
+
       <h3 class="card-title" style="margin-top:16px;">🎖️ Abzeichen</h3>
       <div class="badge-grid" id="badge-list"></div>
 
@@ -1635,37 +1819,123 @@
 
 
 <script>
-// ==================== STATE & STORAGE ====================
-const STORAGE_KEY = 'mathe_profi_4_v111';
+// ==================== STATE, PROFILES & USAGE HISTORY ====================
+const STORAGE_KEY = 'mathe_profi_4_v112';
 
 function getTodayStr() {
   const d = new Date();
-  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+  const y = d.getFullYear();
+  const m = String(d.getMonth() + 1).padStart(2, '0');
+  const day = String(d.getDate()).padStart(2, '0');
+  return `${y}-${m}-${day}`;
 }
 
-const defaultState = {
-  points: 0,
-  streak: 0,
-  bestStreak: 0,
-  solved: 0,
-  attempts: 0,
-  numbersSolved: 0,
-  weightsSolved: 0,
-  sprintBest: 0,
-  survivalBest: 0,
-  bossWins: 0,
-  theme: 'classic',
-  avatar: '🦊',
-  dailyDate: getTodayStr(),
-  dailySolved: 0,
-  useCustomPad: null
-};
+function makePlayerData(name, avatar) {
+  return {
+    name: name || 'Spieler 1',
+    avatar: avatar || '🦊',
+    theme: 'classic',
+    points: 0,
+    streak: 0,
+    bestStreak: 0,
+    solved: 0,
+    attempts: 0,
+    numbersSolved: 0,
+    weightsSolved: 0,
+    sprintBest: 0,
+    survivalBest: 0,
+    bossWins: 0,
+    totalSeconds: 0,
+    dailyDate: getTodayStr(),
+    dailySolved: 0,
+    history: {} // { 'YYYY-MM-DD': { seconds: 0, solved: 0, attempts: 0, points: 0 } }
+  };
+}
 
-let state = loadState();
+function ensureDayEntry(player, dateStr) {
+  if (!player.history) player.history = {};
+  if (!player.history[dateStr]) {
+    player.history[dateStr] = { seconds: 0, solved: 0, attempts: 0, points: 0 };
+  }
+  return player.history[dateStr];
+}
+
+function buildInitialStore() {
+  const p1 = makePlayerData('Spieler 1', '🦊');
+  return {
+    activeId: 'p1',
+    useCustomPad: null,
+    profiles: {
+      p1: p1
+    }
+  };
+}
+
+function migrateLegacyState(rawObj) {
+  const store = buildInitialStore();
+  if (!rawObj) return store;
+  if (rawObj.profiles && rawObj.activeId) {
+    store.activeId = rawObj.activeId;
+    store.useCustomPad = rawObj.useCustomPad ?? null;
+    for (const [id, p] of Object.entries(rawObj.profiles)) {
+      store.profiles[id] = { ...makePlayerData(p.name, p.avatar), ...p, history: p.history || {} };
+    }
+    return store;
+  }
+  // Migrate flat v1.00-v1.11 state into p1
+  const base = makePlayerData('Spieler 1', rawObj.avatar || '🦊');
+  const merged = { ...base, ...rawObj, history: {} };
+  const today = getTodayStr();
+  if (merged.solved > 0 || merged.points > 0) {
+    merged.history[today] = {
+      seconds: merged.totalSeconds || 0,
+      solved: merged.solved || 0,
+      attempts: merged.attempts || 0,
+      points: merged.points || 0
+    };
+  }
+  store.profiles.p1 = merged;
+  store.useCustomPad = rawObj.useCustomPad ?? null;
+  return store;
+}
+
+function loadStore() {
+  try {
+    const keys = [
+      STORAGE_KEY,
+      'mathe_profi_4_v111',
+      'mathe_profi_4_v110',
+      'mathe_profi_4_v109',
+      'mathe_profi_4_v108',
+      'mathe_profi_4_v107',
+      'mathe_profi_4_v106',
+      'mathe_profi_4_v105',
+      'mathe_profi_4_v104',
+      'mathe_profi_4_v103',
+      'mathe_profi_4_v102',
+      'mathe_profi_4_v101',
+      'mathe_profi_4_v100'
+    ];
+    for (const k of keys) {
+      const raw = localStorage.getItem(k);
+      if (raw) {
+        return migrateLegacyState(JSON.parse(raw));
+      }
+    }
+  } catch (e) {}
+  return buildInitialStore();
+}
+
+let store = loadStore();
+if (!store.profiles[store.activeId]) {
+  store.activeId = Object.keys(store.profiles)[0] || 'p1';
+}
+let state = store.profiles[store.activeId];
 if (state.dailyDate !== getTodayStr()) {
   state.dailyDate = getTodayStr();
   state.dailySolved = 0;
 }
+ensureDayEntry(state, getTodayStr());
 
 let currentTopic = 'all';
 let currentSubtopic = 'all';
@@ -1675,106 +1945,107 @@ let selectedChoice = null;
 let lampActive = false;
 let activeInputId = 'ans-input-1';
 let currentView = 'practice';
+let selectedHistoryDate = getTodayStr();
 
 // Gaming Mode Runtime State
-let gameMode = 'explorer'; // 'explorer' | 'sprint' | 'survival' | 'boss'
+let gameMode = 'explorer';
 let sprintTimerId = null;
 let sprintSecondsLeft = 60;
 let sprintScore = 0;
 let sprintRunning = false;
 let survivalHearts = 3;
 let survivalScore = 0;
-let bossStep = 1; // 1..10
+let bossStep = 1;
 let bossMaxSteps = 10;
 let bossName = 'Zahlen-Drache 🐉';
 let roundEnded = false;
 
-if (state.useCustomPad === null) {
-  state.useCustomPad = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
-}
-
-function loadState() {
-  try {
-    const raw = localStorage.getItem(STORAGE_KEY)
-      || localStorage.getItem('mathe_profi_4_v110')
-      || localStorage.getItem('mathe_profi_4_v109')
-      || localStorage.getItem('mathe_profi_4_v108')
-      || localStorage.getItem('mathe_profi_4_v107')
-      || localStorage.getItem('mathe_profi_4_v106')
-      || localStorage.getItem('mathe_profi_4_v105')
-      || localStorage.getItem('mathe_profi_4_v104')
-      || localStorage.getItem('mathe_profi_4_v103')
-      || localStorage.getItem('mathe_profi_4_v102')
-      || localStorage.getItem('mathe_profi_4_v101')
-      || localStorage.getItem('mathe_profi_4_v100');
-    return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
-  } catch (e) {
-    return { ...defaultState };
-  }
+if (store.useCustomPad === null) {
+  store.useCustomPad = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 }
 
 function saveState() {
   try {
-    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+    store.profiles[store.activeId] = state;
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(store));
   } catch (e) {}
 }
 
-// ==================== WORLDS & AVATARS ====================
-const worlds = [
-  { id: 'classic', icon: '🧭', name: 'Klassik-Blau', bodyClass: '' },
-  { id: 'space', icon: '🚀', name: 'Weltraum', bodyClass: 'theme-space' },
-  { id: 'nature', icon: '🌿', name: 'Tier-Dschungel', bodyClass: 'theme-nature' },
-  { id: 'magic', icon: '🔮', name: 'Magie-Schule', bodyClass: 'theme-magic' },
-  { id: 'stadium', icon: '⚽', name: 'Stadion-Cup', bodyClass: 'theme-stadium' }
-];
-
-const avatars = [
-  { emoji: '🦊', name: 'Fuchs', minPts: 0 },
-  { emoji: '🦉', name: 'Eule', minPts: 0 },
-  { emoji: '🚀', name: 'Rakete', minPts: 50 },
-  { emoji: '🦄', name: 'Einhorn', minPts: 100 },
-  { emoji: '🐺', name: 'Wolf', minPts: 200 },
-  { emoji: '🧙', name: 'Zauberer', minPts: 350 },
-  { emoji: '🐉', name: 'Drache', minPts: 500 },
-  { emoji: '👑', name: 'Champion', minPts: 850 }
-];
-
-function applyWorldAndAvatar() {
-  document.body.classList.remove('theme-space', 'theme-nature', 'theme-magic', 'theme-stadium');
-  const w = worlds.find(item => item.id === state.theme);
-  if (w && w.bodyClass) {
-    document.body.classList.add(w.bodyClass);
-  }
-  document.getElementById('hdr-avatar').textContent = state.avatar || '🦊';
+function formatDuration(sec) {
+  const s = Math.max(0, Math.floor(sec || 0));
+  const mins = Math.floor(s / 60);
+  const rem = s % 60;
+  if (mins === 0) return `${rem} Sek.`;
+  const hrs = Math.floor(mins / 60);
+  const mRem = mins % 60;
+  if (hrs === 0) return `${mins} Min. ${rem} s`;
+  return `${hrs} Std. ${mRem} Min.`;
 }
 
-function selectWorld(worldId) {
-  state.theme = worldId;
+function getAccuracyPercent(p) {
+  if (!p || !p.attempts) return 0;
+  return Math.round((p.solved / p.attempts) * 100);
+}
+
+function switchProfile(profileId) {
+  if (!store.profiles[profileId]) return;
+  saveState();
+  store.activeId = profileId;
+  state = store.profiles[profileId];
+  if (state.dailyDate !== getTodayStr()) {
+    state.dailyDate = getTodayStr();
+    state.dailySolved = 0;
+  }
+  ensureDayEntry(state, getTodayStr());
+  selectedHistoryDate = getTodayStr();
   saveState();
   applyWorldAndAvatar();
+  updateHeader();
+  updateGameHUD();
+  renderStats();
+  if (currentView === 'practice' && !roundEnded) {
+    nextTask();
+  }
+}
+
+function createProfile() {
+  const inp = document.getElementById('new-profile-name');
+  const rawName = (inp.value || '').trim();
+  if (!rawName) {
+    inp.focus();
+    return;
+  }
+  const existingCount = Object.keys(store.profiles).length;
+  const newId = 'p_' + Date.now();
+  const starterAvatars = ['🦉', '🚀', '🦄', '🐺', '🧙', '🐉'];
+  const newPlayer = makePlayerData(rawName, starterAvatars[existingCount % starterAvatars.length]);
+  ensureDayEntry(newPlayer, getTodayStr());
+  store.profiles[newId] = newPlayer;
+  store.activeId = newId;
+  state = newPlayer;
+  selectedHistoryDate = getTodayStr();
+  inp.value = '';
+  saveState();
+  applyWorldAndAvatar();
+  updateHeader();
+  updateGameHUD();
   renderStats();
 }
 
-function selectAvatar(emoji, minPts) {
-  if (state.points < minPts) return;
-  state.avatar = emoji;
-  saveState();
-  applyWorldAndAvatar();
-  renderStats();
-}
-
-function openWorldTab() {
-  switchView('stats', null);
-  window.scrollTo({ top: 0, behavior: 'smooth' });
-}
-
-function toggleStatsView() {
-  if (currentView === 'stats') {
-    switchView('practice');
-  } else {
-    openWorldTab();
+// Active usage time tracker (ticks every second while page is visible)
+setInterval(() => {
+  if (document.hidden) return;
+  state.totalSeconds = (state.totalSeconds || 0) + 1;
+  const dayEntry = ensureDayEntry(state, getTodayStr());
+  dayEntry.seconds = (dayEntry.seconds || 0) + 1;
+  if (state.totalSeconds % 5 === 0) {
+    saveState();
   }
-}
+  const badge = document.getElementById('active-profile-time-badge');
+  if (badge && currentView === 'stats') {
+    badge.textContent = `⏱️ ${formatDuration(state.totalSeconds)}`;
+  }
+}, 1000);
 
 // ==================== SUBTOPICS CONFIG ====================
 const topicLabels = {
@@ -3016,7 +3287,7 @@ document.querySelectorAll('#main-topic-filters .pill-btn').forEach(btn => {
 
 // ==================== CUSTOM MOBILE NUMPAD ====================
 function toggleNumpad() {
-  state.useCustomPad = !state.useCustomPad;
+  store.useCustomPad = !store.useCustomPad;
   saveState();
   applyInputReadonlyState();
   syncNumpadVisibility();
@@ -3025,7 +3296,7 @@ function toggleNumpad() {
 function applyInputReadonlyState() {
   const inputs = document.querySelectorAll('#answer-area input');
   inputs.forEach(inp => {
-    if (state.useCustomPad) {
+    if (store.useCustomPad) {
       inp.setAttribute('readonly', 'readonly');
     } else {
       inp.removeAttribute('readonly');
@@ -3044,11 +3315,11 @@ function syncNumpadVisibility() {
   const dock = document.getElementById('numpad-dock');
   const padBtn = document.getElementById('pad-toggle-btn');
 
-  padBtn.classList.toggle('active-pad', Boolean(state.useCustomPad));
+  padBtn.classList.toggle('active-pad', Boolean(store.useCustomPad));
 
   // Pad nur anzeigen, solange die Aufgabe noch nicht beantwortet wurde
   const needsTextInput = currentView === 'practice' && !roundEnded && !taskAnswered && currentTask && (currentTask.type === 'single' || currentTask.type === 'dual');
-  const showPad = Boolean(state.useCustomPad) && needsTextInput;
+  const showPad = Boolean(store.useCustomPad) && needsTextInput;
 
   dock.classList.toggle('visible', showPad);
 
@@ -3173,7 +3444,7 @@ function nextTask() {
     inp.addEventListener('keydown', e => { if (e.key === 'Enter') handleEnterKey(); });
     applyInputReadonlyState();
     setActiveInput('ans-input-1');
-    if (!state.useCustomPad) {
+    if (!store.useCustomPad) {
       setTimeout(() => inp.focus(), 50);
     }
   } else if (currentTask.type === 'dual') {
@@ -3199,7 +3470,7 @@ function nextTask() {
     inp2.addEventListener('keydown', e => { if (e.key === 'Enter') handleEnterKey(); });
     applyInputReadonlyState();
     setActiveInput('ans-input-1');
-    if (!state.useCustomPad) {
+    if (!store.useCustomPad) {
       setTimeout(() => inp1.focus(), 50);
     }
   } else if (currentTask.type === 'choice') {
@@ -3250,7 +3521,7 @@ function checkAnswer() {
     const val = parseGermanNum(inp.value);
     if (isNaN(val)) {
       setActiveInput('ans-input-1');
-      if (!state.useCustomPad) inp.focus();
+      if (!store.useCustomPad) inp.focus();
       return;
     }
     isCorrect = Math.abs(val - currentTask.answer) < 0.001;
@@ -3265,7 +3536,7 @@ function checkAnswer() {
     if (isNaN(v1) || isNaN(v2)) {
       const targetId = isNaN(v1) ? 'ans-input-1' : 'ans-input-2';
       setActiveInput(targetId);
-      if (!state.useCustomPad) document.getElementById(targetId).focus();
+      if (!store.useCustomPad) document.getElementById(targetId).focus();
       return;
     }
     const ok1 = v1 === currentTask.answer1;
@@ -3292,10 +3563,13 @@ function checkAnswer() {
   taskAnswered = true;
   state.attempts++;
 
-  if (state.dailyDate !== getTodayStr()) {
-    state.dailyDate = getTodayStr();
+  const todayStr = getTodayStr();
+  if (state.dailyDate !== todayStr) {
+    state.dailyDate = todayStr;
     state.dailySolved = 0;
   }
+  const dayRec = ensureDayEntry(state, todayStr);
+  dayRec.attempts = (dayRec.attempts || 0) + 1;
 
   const fb = document.getElementById('feedback-box');
   if (isCorrect) {
@@ -3303,12 +3577,14 @@ function checkAnswer() {
     if (state.streak > state.bestStreak) state.bestStreak = state.streak;
     state.solved++;
     state.dailySolved++;
+    dayRec.solved = (dayRec.solved || 0) + 1;
     if (currentTask.domain === 'numbers') state.numbersSolved++;
     if (currentTask.domain === 'weights') state.weightsSolved++;
 
     const bonus = Math.min(state.streak - 1, 5) * 2;
     const gained = 10 + bonus;
     state.points += gained;
+    dayRec.points = (dayRec.points || 0) + gained;
 
     const praises = ['Super gemacht!', 'Klasse gerechnet!', 'Volltreffer!', 'Spitze!', 'Genau richtig!'];
     fb.className = 'feedback-box show success';
@@ -3407,6 +3683,8 @@ const badges = [
 function updateHeader() {
   document.getElementById('hdr-points').textContent = fmtNum(state.points);
   document.getElementById('hdr-streak').textContent = state.streak;
+  const pChip = document.getElementById('hdr-profile-chip');
+  if (pChip) pChip.textContent = state.name || 'Spieler 1';
 
   let curLvlIdx = 0;
   for (let i = 0; i < levels.length; i++) {
@@ -3427,7 +3705,99 @@ function updateHeader() {
   }
 }
 
+function renderProfilesPreview() {
+  const listEl = document.getElementById('profile-list');
+  if (!listEl) return;
+  const entries = Object.entries(store.profiles);
+  listEl.innerHTML = entries.map(([id, p]) => {
+    const isAct = id === store.activeId;
+    const acc = getAccuracyPercent(p);
+    const lvl = getLevelTitleForPoints(p.points || 0);
+    return `
+      <button type="button" class="profile-option ${isAct ? 'active' : ''}" onclick="switchProfile('${id}')">
+        <div class="profile-opt-left">
+          <span class="profile-opt-avatar">${p.avatar || '🦊'}</span>
+          <div>
+            <div class="profile-opt-name">${p.name || 'Spieler'} ${isAct ? '• Aktiv' : ''}</div>
+            <div class="profile-opt-sub">${lvl} • ⏱️ ${formatDuration(p.totalSeconds || 0)}</div>
+          </div>
+        </div>
+        <div class="profile-opt-preview">
+          <div class="profile-opt-pts">⭐ ${fmtNum(p.points || 0)}</div>
+          <div class="profile-opt-acc">🎯 ${acc}% (${p.solved || 0}/${p.attempts || 0})</div>
+        </div>
+      </button>
+    `;
+  }).join('');
+
+  const timeBadge = document.getElementById('active-profile-time-badge');
+  if (timeBadge) timeBadge.textContent = `⏱️ ${formatDuration(state.totalSeconds || 0)}`;
+}
+
+function getLevelTitleForPoints(pts) {
+  let title = levels[0].title;
+  for (let i = 0; i < levels.length; i++) {
+    if (pts >= levels[i].min) title = levels[i].title;
+  }
+  return title;
+}
+
+function renderUsageHistory() {
+  const picker = document.getElementById('history-date-picker');
+  const detailBox = document.getElementById('history-day-detail');
+  const listBox = document.getElementById('history-day-list');
+  if (!picker || !detailBox || !listBox) return;
+
+  if (!selectedHistoryDate) selectedHistoryDate = getTodayStr();
+  picker.value = selectedHistoryDate;
+
+  const hist = state.history || {};
+  const rec = hist[selectedHistoryDate] || { seconds: 0, solved: 0, attempts: 0, points: 0 };
+  const dayAcc = rec.attempts > 0 ? Math.round((rec.solved / rec.attempts) * 100) : 0;
+
+  detailBox.innerHTML = `
+    <div>📆 Tag: <strong>${selectedHistoryDate}</strong> (${state.name})</div>
+    <div style="margin-top:4px; font-weight:600;">
+      ⏱️ Nutzungszeit: <strong>${formatDuration(rec.seconds)}</strong> •
+      ✅ Gelöst: <strong>${rec.solved}</strong> •
+      🎯 Quote: <strong>${dayAcc}%</strong> •
+      ⭐ <strong>+${rec.points}</strong>
+    </div>
+  `;
+
+  const dates = Object.keys(hist).sort().reverse();
+  if (dates.length === 0) {
+    listBox.innerHTML = `<div style="font-size:0.82rem; color:var(--text-muted);">Noch keine Tageseinträge vorhanden.</div>`;
+    return;
+  }
+
+  listBox.innerHTML = dates.map(dStr => {
+    const item = hist[dStr];
+    const sel = dStr === selectedHistoryDate;
+    return `
+      <div class="history-day-row ${sel ? 'selected' : ''}" onclick="onHistoryDateChange('${dStr}')">
+        <strong>📅 ${dStr}</strong>
+        <span>⏱️ ${formatDuration(item.seconds)} • ✅ ${item.solved}</span>
+      </div>
+    `;
+  }).join('');
+}
+
+function onHistoryDateChange(val) {
+  if (!val) return;
+  selectedHistoryDate = val;
+  renderUsageHistory();
+}
+
+function selectTodayHistory() {
+  selectedHistoryDate = getTodayStr();
+  renderUsageHistory();
+}
+
 function renderStats() {
+  renderProfilesPreview();
+  renderUsageHistory();
+
   const dailyDone = Math.min(state.dailySolved, 10);
   document.getElementById('daily-count-text').textContent = dailyDone >= 10 ? '✅ Geschafft (10/10)' : `${dailyDone} / 10`;
   document.getElementById('daily-bar').style.width = (dailyDone * 10) + '%';
@@ -3472,9 +3842,12 @@ function renderStats() {
 }
 
 function resetProgress() {
-  if (confirm('Möchtest du wirklich alle Sterne, Rekorde und Abzeichen zurücksetzen?')) {
-    const padPref = state.useCustomPad;
-    state = { ...defaultState, useCustomPad: padPref, dailyDate: getTodayStr() };
+  if (confirm(`Möchtest du wirklich alle Sterne, Rekorde, Zeit-Historie und Abzeichen von „${state.name}“ zurücksetzen?`)) {
+    const fresh = makePlayerData(state.name, state.avatar);
+    fresh.theme = state.theme;
+    ensureDayEntry(fresh, getTodayStr());
+    state = fresh;
+    selectedHistoryDate = getTodayStr();
     saveState();
     applyWorldAndAvatar();
     updateHeader();
