@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.27)</title>
+<title>Math Defeater – Zahlen bis 10.000 & Gewichte (v1.28)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -2074,9 +2074,9 @@
       <button type="button" class="avatar-chip" onclick="openWorldTab()" title="Avatar & Themenwelt wählen">
         <span id="hdr-avatar">🦊</span>
       </button>
-      <span class="app-brand-text">Mathe-Profi 4</span>
+      <span class="app-brand-text">Math Defeater</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.27</span>
+      <span class="version-badge">v1.28</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -2574,7 +2574,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v127';
+const STORAGE_KEY = 'math_defeater_v128';
 
 function getTodayStr() {
   const d = new Date();
@@ -2663,6 +2663,8 @@ function loadStore() {
   try {
     const keys = [
       STORAGE_KEY,
+      'math_defeater_v127',
+      'mathe_profi_4_v127',
       'mathe_profi_4_v126',
       'mathe_profi_4_v125',
       'mathe_profi_4_v124',
@@ -2838,7 +2840,7 @@ let syncWriteInProgress = false;
 function buildExportPayload() {
   store.profiles[store.activeId] = state;
   return {
-    app: 'Mathe-Profi-4',
+    app: 'Math Defeater-4',
     version: '1.21',
     exportedAt: new Date().toISOString(),
     data: store
@@ -2903,9 +2905,9 @@ async function linkAutoSyncFile() {
   if (typeof window.showSaveFilePicker !== 'function') return;
   try {
     const handle = await window.showSaveFilePicker({
-      suggestedName: 'mathe-profi-4-spielstand.json',
+      suggestedName: 'math-defeater-spielstand.json',
       types: [{
-        description: 'Mathe-Profi JSON-Spielstand',
+        description: 'Math Defeater JSON-Spielstand',
         accept: { 'application/json': ['.json'] }
       }]
     });
@@ -2925,7 +2927,7 @@ function exportBackupFile() {
     const url = URL.createObjectURL(blob);
     const a = document.createElement('a');
     a.href = url;
-    a.download = `mathe-profi-4-backup-${today}.json`;
+    a.download = `math-defeater-backup-${today}.json`;
     document.body.appendChild(a);
     a.click();
     document.body.removeChild(a);
