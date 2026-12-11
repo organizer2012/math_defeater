@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.17 — Erweiterte Fortschritte und Profilverwaltung
+
+- Nicht benötigte Spieler-Profile lassen sich einzeln in der Profilübersicht löschen.
+- Das Spieler-Level-System umfasst jetzt acht Stufen.
+- Neue Abzeichen belohnen längere Rechenserien, höhere Aufgabenzahlen, Boss-Siege, Sprint-Rekorde, Sternsammlungen und Nutzungszeit; die Anzahl freigeschalteter Abzeichen wird in der Übersicht angezeigt.
+- Die Auswahl der vier Spielmodi bleibt auch auf schmalen Bildschirmen gleichmäßig in einer Reihe.
+
 ## v1.15 — Übersichtliche Profilansicht
 
 - Die Profilübersicht ist in aufklappbare Bereiche gegliedert.
