@@ -1,10 +1,1876 @@
-<!doctype html>
+<!DOCTYPE html>
 <html lang="de">
 <head>
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Math Defeater</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.00)</title>
+<style>
+  :root {
+    --primary: #2563eb;
+    --primary-dark: #1d4ed8;
+    --primary-light: #dbeafe;
+    --secondary: #10b981;
+    --secondary-dark: #059669;
+    --secondary-light: #d1fae5;
+    --accent: #f59e0b;
+    --accent-light: #fef3c7;
+    --danger: #ef4444;
+    --danger-light: #fee2e2;
+    --bg: #f1f5f9;
+    --card: #ffffff;
+    --text: #1e293b;
+    --text-muted: #64748b;
+    --border: #e2e8f0;
+    --radius: 16px;
+    --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
+  }
+
+  * {
+    box-sizing: border-box;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  body {
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    background-color: var(--bg);
+    color: var(--text);
+    line-height: 1.5;
+    padding-bottom: 84px;
+  }
+
+  /* Sticky Header */
+  header {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    background: linear-gradient(135deg, var(--primary), var(--primary-dark));
+    color: #fff;
+    padding: 12px 16px;
+    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  .header-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    max-width: 720px;
+    margin: 0 auto;
+  }
+
+  .app-title {
+    font-size: 1.15rem;
+    font-weight: 800;
+    letter-spacing: -0.01em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .version-badge {
+    font-size: 0.7rem;
+    background: rgba(255,255,255,0.22);
+    padding: 2px 7px;
+    border-radius: 99px;
+    font-weight: 600;
+  }
+
+  .score-bar {
+    display: flex;
+    gap: 8px;
+    align-items: center;
+  }
+
+  .stat-pill {
+    background: rgba(255, 255, 255, 0.18);
+    backdrop-filter: blur(4px);
+    padding: 4px 10px;
+    border-radius: 99px;
+    font-size: 0.82rem;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    gap: 4px;
+  }
+
+  .xp-progress-wrap {
+    max-width: 720px;
+    margin: 8px auto 0;
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 0.75rem;
+    font-weight: 600;
+  }
+
+  .xp-track {
+    flex: 1;
+    height: 7px;
+    background: rgba(255,255,255,0.25);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .xp-fill {
+    height: 100%;
+    background: #fde047;
+    width: 0%;
+    transition: width 0.4s cubic-bezier(0.34, 1.56, 0.64, 1);
+  }
+
+  /* Main Container */
+  main {
+    max-width: 720px;
+    margin: 0 auto;
+    padding: 16px;
+  }
+
+  .view-section {
+    display: none;
+    animation: fadeIn 0.22s ease-out;
+  }
+
+  .view-section.active {
+    display: block;
+  }
+
+  @keyframes fadeIn {
+    from { opacity: 0; transform: translateY(6px); }
+    to { opacity: 1; transform: translateY(0); }
+  }
+
+  /* Cards */
+  .card {
+    background: var(--card);
+    border-radius: var(--radius);
+    padding: 18px;
+    margin-bottom: 16px;
+    box-shadow: var(--shadow);
+    border: 1px solid var(--border);
+  }
+
+  .card-title {
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin: 0 0 10px 0;
+    color: var(--text);
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  /* Filter Pills */
+  .filter-group {
+    display: flex;
+    gap: 8px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 14px;
+    scrollbar-width: none;
+  }
+  .filter-group::-webkit-scrollbar { display: none; }
+
+  .pill-btn {
+    border: 2px solid var(--border);
+    background: var(--card);
+    color: var(--text-muted);
+    padding: 8px 14px;
+    border-radius: 99px;
+    font-size: 0.88rem;
+    font-weight: 700;
+    white-space: nowrap;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .pill-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  /* Subtopic Chips */
+  .subtopic-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  @media (min-width: 540px) {
+    .subtopic-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .chip-btn {
+    padding: 10px 10px;
+    border-radius: 12px;
+    border: 1.5px solid var(--border);
+    background: #f8fafc;
+    color: var(--text);
+    font-size: 0.84rem;
+    font-weight: 600;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .chip-btn.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 2px 6px rgba(37, 99, 235, 0.25);
+  }
+
+  /* Exercise Box */
+  .task-badge {
+    display: inline-block;
+    font-size: 0.75rem;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.04em;
+    padding: 4px 10px;
+    border-radius: 8px;
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    margin-bottom: 10px;
+  }
+
+  .task-prompt {
+    font-size: 1.05rem;
+    color: var(--text-muted);
+    margin-bottom: 8px;
+    font-weight: 600;
+  }
+
+  .task-equation {
+    font-size: 1.75rem;
+    font-weight: 800;
+    color: var(--text);
+    background: #f8fafc;
+    border: 2px dashed #cbd5e1;
+    border-radius: 14px;
+    padding: 18px 14px;
+    text-align: center;
+    margin: 12px 0 18px;
+    letter-spacing: 0.02em;
+    word-break: break-word;
+  }
+
+  .task-word-problem {
+    font-size: 1.08rem;
+    font-weight: 600;
+    line-height: 1.55;
+    background: #f8fafc;
+    border-left: 4px solid var(--primary);
+    border-radius: 10px;
+    padding: 14px;
+    margin: 10px 0 16px;
+  }
+
+  /* Input Area */
+  .input-row {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: center;
+    justify-content: center;
+    margin-bottom: 14px;
+  }
+
+  .input-group {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex: 1;
+    min-width: 130px;
+  }
+
+  input[type="text"], input[type="number"] {
+    width: 100%;
+    padding: 14px 14px;
+    font-size: 1.25rem;
+    font-weight: 700;
+    border: 2px solid #cbd5e1;
+    border-radius: 12px;
+    text-align: center;
+    color: var(--text);
+    background: #fff;
+    transition: border-color 0.15s, box-shadow 0.15s;
+  }
+
+  input:focus {
+    outline: none;
+    border-color: var(--primary);
+    box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.18);
+  }
+
+  input.correct {
+    border-color: var(--secondary);
+    background: var(--secondary-light);
+    color: #065f46;
+  }
+
+  input.wrong {
+    border-color: var(--danger);
+    background: var(--danger-light);
+    color: #991b1b;
+  }
+
+  .unit-label {
+    font-size: 1.1rem;
+    font-weight: 800;
+    color: var(--text-muted);
+    min-width: 28px;
+  }
+
+  /* Choice Buttons (for < > = or MC) */
+  .choice-row {
+    display: flex;
+    gap: 12px;
+    justify-content: center;
+    margin: 14px 0;
+  }
+
+  .choice-btn {
+    flex: 1;
+    max-width: 110px;
+    padding: 16px;
+    font-size: 1.5rem;
+    font-weight: 800;
+    border: 2px solid #cbd5e1;
+    border-radius: 14px;
+    background: #fff;
+    color: var(--text);
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .choice-btn.selected {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+    transform: scale(1.03);
+  }
+
+  .choice-btn.correct {
+    border-color: var(--secondary);
+    background: var(--secondary);
+    color: #fff;
+  }
+
+  .choice-btn.wrong {
+    border-color: var(--danger);
+    background: var(--danger);
+    color: #fff;
+  }
+
+  /* Action Buttons */
+  .btn-row {
+    display: flex;
+    gap: 10px;
+    margin-top: 12px;
+  }
+
+  .btn {
+    flex: 1;
+    padding: 14px 16px;
+    border: none;
+    border-radius: 12px;
+    font-size: 1rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 8px;
+    transition: transform 0.1s, background 0.15s;
+  }
+
+  .btn:active {
+    transform: scale(0.98);
+  }
+
+  .btn-primary {
+    background: var(--primary);
+    color: #fff;
+  }
+  .btn-primary:hover { background: var(--primary-dark); }
+
+  .btn-success {
+    background: var(--secondary);
+    color: #fff;
+  }
+  .btn-success:hover { background: var(--secondary-dark); }
+
+  .btn-outline {
+    background: #f1f5f9;
+    color: var(--text);
+    border: 1.5px solid #cbd5e1;
+  }
+
+  .btn-sm {
+    padding: 9px 12px;
+    font-size: 0.88rem;
+  }
+
+  /* Feedback Box */
+  .feedback-box {
+    margin-top: 16px;
+    padding: 14px 16px;
+    border-radius: 12px;
+    font-size: 0.96rem;
+    display: none;
+  }
+
+  .feedback-box.show {
+    display: block;
+    animation: fadeIn 0.2s ease-out;
+  }
+
+  .feedback-box.success {
+    background: var(--secondary-light);
+    border: 1.5px solid #6ee7b7;
+    color: #064e3b;
+  }
+
+  .feedback-box.error {
+    background: var(--danger-light);
+    border: 1.5px solid #fca5a5;
+    color: #7f1d1d;
+  }
+
+  .feedback-title {
+    font-weight: 800;
+    font-size: 1.05rem;
+    margin-bottom: 4px;
+    display: flex;
+    align-items: center;
+    gap: 6px;
+  }
+
+  .hint-box {
+    margin-top: 12px;
+    padding: 12px 14px;
+    background: var(--accent-light);
+    border: 1.5px solid #fcd34d;
+    border-radius: 12px;
+    color: #78350f;
+    font-size: 0.92rem;
+    display: none;
+  }
+
+  .hint-box.show { display: block; }
+
+  /* Learn Section Styles */
+  .learn-tabs {
+    display: flex;
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .learn-tab {
+    flex: 1;
+    padding: 11px;
+    border-radius: 12px;
+    border: 2px solid var(--border);
+    background: #fff;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: var(--text-muted);
+    cursor: pointer;
+    text-align: center;
+  }
+
+  .learn-tab.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+  }
+
+  .place-table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 12px 0;
+    font-size: 0.9rem;
+    text-align: center;
+  }
+
+  .place-table th {
+    background: var(--primary);
+    color: #fff;
+    padding: 8px 4px;
+    font-weight: 700;
+  }
+
+  .place-table td {
+    border: 1px solid #cbd5e1;
+    padding: 8px 4px;
+    font-weight: 700;
+    background: #f8fafc;
+  }
+
+  .formula-card {
+    background: #f8fafc;
+    border-left: 4px solid var(--secondary);
+    padding: 12px 14px;
+    border-radius: 10px;
+    margin: 10px 0;
+    font-size: 0.95rem;
+  }
+
+  .conversion-ladder {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+    margin: 12px 0;
+  }
+
+  .ladder-step {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    background: #eff6ff;
+    border: 1px solid #bfdbfe;
+    padding: 10px 14px;
+    border-radius: 10px;
+    font-weight: 700;
+    color: var(--primary-dark);
+  }
+
+  /* Interactive Converter Tool in Learn Mode */
+  .converter-box {
+    background: #f8fafc;
+    border: 1.5px solid #cbd5e1;
+    border-radius: 12px;
+    padding: 14px;
+    margin-top: 12px;
+  }
+
+  .converter-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 8px;
+    margin-top: 10px;
+    text-align: center;
+  }
+
+  .conv-item {
+    background: #fff;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 8px 4px;
+  }
+
+  .conv-val {
+    font-weight: 800;
+    font-size: 1rem;
+    color: var(--primary-dark);
+  }
+
+  .conv-unit {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  /* Stats & Badges */
+  .stats-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+    margin-bottom: 16px;
+  }
+
+  .stat-card {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 14px;
+    padding: 14px;
+    text-align: center;
+  }
+
+  .stat-num {
+    font-size: 1.6rem;
+    font-weight: 800;
+    color: var(--primary);
+  }
+
+  .stat-desc {
+    font-size: 0.82rem;
+    color: var(--text-muted);
+    font-weight: 600;
+  }
+
+  .badge-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 10px;
+  }
+
+  .badge-item {
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 12px;
+    text-align: center;
+    opacity: 0.45;
+    filter: grayscale(1);
+    transition: all 0.2s;
+  }
+
+  .badge-item.unlocked {
+    opacity: 1;
+    filter: none;
+    border-color: #fbbf24;
+    background: #fffbeb;
+  }
+
+  .badge-icon {
+    font-size: 2rem;
+    margin-bottom: 4px;
+  }
+
+  .badge-name {
+    font-weight: 800;
+    font-size: 0.88rem;
+  }
+
+  .badge-req {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+  }
+
+  /* Bottom Navigation */
+  nav.bottom-nav {
+    position: fixed;
+    bottom: 0;
+    left: 0;
+    right: 0;
+    background: #ffffff;
+    border-top: 1px solid var(--border);
+    display: flex;
+    justify-content: space-around;
+    padding: 6px 8px calc(6px + env(safe-area-inset-bottom));
+    z-index: 100;
+    box-shadow: 0 -2px 10px rgba(15, 23, 42, 0.05);
+  }
+
+  .nav-btn {
+    flex: 1;
+    background: none;
+    border: none;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 3px;
+    padding: 6px 4px;
+    color: var(--text-muted);
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+    border-radius: 10px;
+  }
+
+  .nav-btn.active {
+    color: var(--primary);
+    background: var(--primary-light);
+  }
+
+  .nav-icon {
+    font-size: 1.3rem;
+  }
+
+  /* Confetti Canvas */
+  #confetti-canvas {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+    z-index: 999;
+  }
+</style>
 </head>
 <body>
+
+<canvas id="confetti-canvas"></canvas>
+
+<header>
+  <div class="header-top">
+    <div class="app-title">
+      <span>🧮 Mathe-Profi 4</span>
+      <span class="version-badge">v1.00</span>
+    </div>
+    <div class="score-bar">
+      <div class="stat-pill" title="Punkte">⭐ <span id="hdr-points">0</span></div>
+      <div class="stat-pill" title="Serie">🔥 <span id="hdr-streak">0</span></div>
+    </div>
+  </div>
+  <div class="xp-progress-wrap">
+    <span id="hdr-level">Level 1: Rechen-Starter</span>
+    <div class="xp-track">
+      <div class="xp-fill" id="hdr-xp-bar"></div>
+    </div>
+    <span id="hdr-xp-text">0 / 100</span>
+  </div>
+</header>
+
+<main>
+  <!-- ==================== ÜBEN VIEW ==================== -->
+  <section id="view-practice" class="view-section active">
+    <div class="filter-group" id="main-topic-filters">
+      <button class="pill-btn active" data-topic="all">🎲 Alle Themen</button>
+      <button class="pill-btn" data-topic="numbers">🔢 Zahlen bis 10.000</button>
+      <button class="pill-btn" data-topic="weights">⚖️ Gewichte (t, kg, g)</button>
+    </div>
+
+    <div class="subtopic-grid" id="subtopic-filters"></div>
+
+    <div class="card" id="exercise-card">
+      <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:8px;">
+        <span class="task-badge" id="task-category-badge">Aufgabe</span>
+        <button class="btn-outline btn-sm" style="border-radius:8px; cursor:pointer; font-weight:700;" onclick="toggleHint()">💡 Tipp</button>
+      </div>
+
+      <div class="task-prompt" id="task-prompt">Löse die Aufgabe:</div>
+      <div id="task-display"></div>
+
+      <div class="hint-box" id="hint-box"></div>
+
+      <div id="answer-area"></div>
+
+      <div class="btn-row">
+        <button class="btn btn-primary" id="btn-check" onclick="checkAnswer()">✅ Prüfen</button>
+        <button class="btn btn-success" id="btn-next" onclick="nextTask()" style="display:none;">➡️ Nächste Aufgabe</button>
+      </div>
+
+      <div class="feedback-box" id="feedback-box"></div>
+    </div>
+  </section>
+
+  <!-- ==================== LERNEN VIEW ==================== -->
+  <section id="view-learn" class="view-section">
+    <div class="learn-tabs">
+      <button class="learn-tab active" onclick="switchLearnTab('numbers', this)">🔢 Zahlen bis 10.000</button>
+      <button class="learn-tab" onclick="switchLearnTab('weights', this)">⚖️ Gewichte</button>
+    </div>
+
+    <!-- Lernen: Zahlen bis 10.000 -->
+    <div id="learn-numbers">
+      <div class="card">
+        <h2 class="card-title">📊 Die Stellenwerttafel bis 10.000</h2>
+        <p style="margin-top:0; font-size:0.95rem;">Jede Ziffer hat einen bestimmten Wert – je nachdem, an welcher Stelle sie steht. 10 Tausender ergeben <strong>1 Zehntausender (10.000)</strong>.</p>
+        <table class="place-table">
+          <thead>
+            <tr>
+              <th>ZT<br><small>Zehntausender</small></th>
+              <th>T<br><small>Tausender</small></th>
+              <th>H<br><small>Hunderter</small></th>
+              <th>Z<br><small>Zehner</small></th>
+              <th>E<br><small>Einer</small></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td>0</td>
+              <td>4</td>
+              <td>7</td>
+              <td>2</td>
+              <td>9</td>
+            </tr>
+          </tbody>
+        </table>
+        <div class="formula-card">
+          <strong>Beispiel 4.729:</strong><br>
+          4 Tausender + 7 Hunderter + 2 Zehner + 9 Einer<br>
+          = <strong>4.000 + 700 + 20 + 9</strong> (viertausendsiebenhundertneunundzwanzig)
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;" onclick="startSpecificPractice('numbers', 'place_value')">🎯 Jetzt Stellenwerte üben</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">➕➖ Rechentricks bis 10.000</h2>
+        <div class="formula-card">
+          <strong>1. Stellenweise rechnen:</strong><br>
+          3.400 + 2.500 → Erst Tausender (3.000 + 2.000 = 5.000), dann Hunderter (400 + 500 = 900) → <strong>5.900</strong>
+        </div>
+        <div class="formula-card">
+          <strong>2. Nachbarzahlen finden:</strong><br>
+          • <strong>Nachbar-Einer:</strong> 5.399 ← <strong>5.400</strong> → 5.401 (± 1)<br>
+          • <strong>Nachbar-Zehner:</strong> 5.390 ← <strong>5.400</strong> → 5.410 (± 10)<br>
+          • <strong>Nachbar-Hunderter:</strong> 5.300 ← <strong>5.400</strong> → 5.500 (± 100)<br>
+          • <strong>Nachbar-Tausender:</strong> 5.000 ← <strong>5.400</strong> → 6.000 (± 1.000)
+        </div>
+        <div class="formula-card">
+          <strong>3. Runden auf Hunderter oder Tausender:</strong><br>
+          • Bei <strong>0, 1, 2, 3, 4</strong> wird <strong>abgerundet</strong> (z. B. 6.340 ≈ 6.300).<br>
+          • Bei <strong>5, 6, 7, 8, 9</strong> wird <strong>aufgerundet</strong> (z. B. 6.350 ≈ 6.400).
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;" onclick="startSpecificPractice('numbers', 'all')">🎯 Zahlen bis 10.000 üben</button>
+      </div>
+    </div>
+
+    <!-- Lernen: Gewichte -->
+    <div id="learn-weights" style="display:none;">
+      <div class="card">
+        <h2 class="card-title">⚖️ Gewichtseinheiten im Überblick</h2>
+        <p style="margin-top:0; font-size:0.95rem;">In der 4. Klasse rechnen wir mit <strong>Tonne (t)</strong>, <strong>Kilogramm (kg)</strong> und <strong>Gramm (g)</strong>. Die Umrechnungszahl ist immer <strong>1.000</strong>!</p>
+
+        <div class="conversion-ladder">
+          <div class="ladder-step">
+            <span>1 Tonne (1 t)</span>
+            <span>= 1.000 Kilogramm (1.000 kg)</span>
+          </div>
+          <div class="ladder-step">
+            <span>1 Kilogramm (1 kg)</span>
+            <span>= 1.000 Gramm (1.000 g)</span>
+          </div>
+          <div class="ladder-step">
+            <span>½ Kilogramm (½ kg)</span>
+            <span>= 500 Gramm (500 g)</span>
+          </div>
+          <div class="ladder-step">
+            <span>¼ Kilogramm (¼ kg)</span>
+            <span>= 250 Gramm (250 g)</span>
+          </div>
+          <div class="ladder-step">
+            <span>¾ Kilogramm (¾ kg)</span>
+            <span>= 750 Gramm (750 g)</span>
+          </div>
+        </div>
+
+        <div class="formula-card">
+          <strong>Alltags-Beispiele zum Merken:</strong><br>
+          • <strong>1 g:</strong> Eine Büroklammer oder ein Gummibärchen<br>
+          • <strong>100 g:</strong> Eine Tafel Schokolade<br>
+          • <strong>1 kg:</strong> Eine Packung Mehl oder 1 Liter Milch<br>
+          • <strong>1 t:</strong> Ein kleines Auto oder ein ausgewachsenes Pferd
+        </div>
+
+        <div class="converter-box">
+          <strong>🔄 Interaktiver Gewichts-Umrechner:</strong>
+          <div style="display:flex; gap:8px; margin-top:8px;">
+            <input type="number" id="conv-input" value="2500" oninput="updateConverter()" style="font-size:1rem; padding:10px;">
+            <select id="conv-unit" onchange="updateConverter()" style="padding:10px; border-radius:12px; border:2px solid #cbd5e1; font-weight:700; font-size:1rem;">
+              <option value="g" selected>Gramm (g)</option>
+              <option value="kg">Kilogramm (kg)</option>
+              <option value="t">Tonnen (t)</option>
+            </select>
+          </div>
+          <div class="converter-grid">
+            <div class="conv-item">
+              <div class="conv-val" id="res-t">0,0025</div>
+              <div class="conv-unit">Tonnen (t)</div>
+            </div>
+            <div class="conv-item">
+              <div class="conv-val" id="res-kg">2,5</div>
+              <div class="conv-unit">Kilogramm (kg)</div>
+            </div>
+            <div class="conv-item">
+              <div class="conv-val" id="res-g">2.500</div>
+              <div class="conv-unit">Gramm (g)</div>
+            </div>
+          </div>
+        </div>
+
+        <button class="btn btn-primary btn-sm" style="width:100%; margin-top:12px;" onclick="startSpecificPractice('weights', 'all')">🎯 Jetzt Gewichte üben</button>
+      </div>
+    </div>
+  </section>
+
+  <!-- ==================== ERFOLGE VIEW ==================== -->
+  <section id="view-stats" class="view-section">
+    <div class="card">
+      <h2 class="card-title">🏆 Dein Lernstand</h2>
+      <div class="stats-grid">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-points">0</div>
+          <div class="stat-desc">Gesamtpunkte</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-solved">0</div>
+          <div class="stat-desc">Richtig gelöst</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-best-streak">0</div>
+          <div class="stat-desc">Beste Serie 🔥</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-accuracy">0%</div>
+          <div class="stat-desc">Trefferquote</div>
+        </div>
+      </div>
+
+      <h3 class="card-title" style="margin-top:16px;">🎖️ Abzeichen</h3>
+      <div class="badge-grid" id="badge-list"></div>
+
+      <button class="btn btn-outline btn-sm" style="width:100%; margin-top:18px; color:var(--danger); border-color:#fecaca;" onclick="resetProgress()">🗑️ Spielstand zurücksetzen</button>
+    </div>
+  </section>
+</main>
+
+<nav class="bottom-nav">
+  <button class="nav-btn active" onclick="switchView('practice', this)">
+    <span class="nav-icon">✏️</span>
+    <span>Üben</span>
+  </button>
+  <button class="nav-btn" onclick="switchView('learn', this)">
+    <span class="nav-icon">📘</span>
+    <span>Lernen</span>
+  </button>
+  <button class="nav-btn" onclick="switchView('stats', this)">
+    <span class="nav-icon">🏆</span>
+    <span>Erfolge</span>
+  </button>
+</nav>
+
+<script>
+// ==================== STATE & STORAGE ====================
+const STORAGE_KEY = 'mathe_profi_4_v100';
+
+const defaultState = {
+  points: 0,
+  streak: 0,
+  bestStreak: 0,
+  solved: 0,
+  attempts: 0,
+  numbersSolved: 0,
+  weightsSolved: 0
+};
+
+let state = loadState();
+let currentTopic = 'all';
+let currentSubtopic = 'all';
+let currentTask = null;
+let taskAnswered = false;
+let selectedChoice = null;
+
+function loadState() {
+  try {
+    const raw = localStorage.getItem(STORAGE_KEY);
+    return raw ? { ...defaultState, ...JSON.parse(raw) } : { ...defaultState };
+  } catch (e) {
+    return { ...defaultState };
+  }
+}
+
+function saveState() {
+  try {
+    localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
+  } catch (e) {}
+}
+
+// ==================== SUBTOPICS CONFIG ====================
+const subtopicsMap = {
+  all: [
+    { id: 'all', label: '🎲 Bunter Mix' },
+    { id: 'add_sub', label: '➕➖ Plus & Minus' },
+    { id: 'place_value', label: '🔢 Stellenwerte' },
+    { id: 'neighbors_round', label: '🎯 Nachbarn & Runden' },
+    { id: 'weight_convert', label: '🔄 Gewichte umwandeln' },
+    { id: 'weight_calc', label: '⚖️ Mit Gewichten rechnen' }
+  ],
+  numbers: [
+    { id: 'all', label: '🎲 Alle Zahlen-Aufgaben' },
+    { id: 'add_sub', label: '➕➖ Plus & Minus' },
+    { id: 'place_value', label: '🔢 Stellenwerte' },
+    { id: 'neighbors_round', label: '🎯 Nachbarn & Runden' },
+    { id: 'compare_num', label: '⚖️ Zahlen vergleichen' },
+    { id: 'mul_div_10', label: '✖️➗ Mal & Geteilt (10/100)' }
+  ],
+  weights: [
+    { id: 'all', label: '🎲 Alle Gewichte' },
+    { id: 'weight_convert', label: '🔄 Umwandeln (g/kg/t)' },
+    { id: 'weight_split', label: '📦 Gemischte Schreibweise' },
+    { id: 'weight_calc', label: '➕➖ Gewichte rechnen' },
+    { id: 'weight_complement', label: '🎯 Ergänzen auf 1 kg / 1 t' },
+    { id: 'weight_word', label: '📖 Sachaufgaben' }
+  ]
+};
+
+// ==================== HELPERS ====================
+function randInt(min, max) {
+  return Math.floor(Math.random() * (max - min + 1)) + min;
+}
+
+function pick(arr) {
+  return arr[Math.floor(Math.random() * arr.length)];
+}
+
+function fmtNum(n) {
+  return n.toLocaleString('de-DE');
+}
+
+function parseGermanNum(str) {
+  if (typeof str !== 'string') return NaN;
+  const cleaned = str.trim().replace(/\./g, '').replace(/\s+/g, '').replace(',', '.');
+  if (cleaned === '') return NaN;
+  return Number(cleaned);
+}
+
+// ==================== TASK GENERATORS ====================
+const generators = {
+  // --- ZAHLEN BIS 10.000 ---
+  add_sub() {
+    const isAdd = Math.random() < 0.5;
+    const mode = randInt(1, 3);
+    let a, b, ans, hint;
+
+    if (mode === 1) {
+      // Hunderter/Tausender glatt
+      a = randInt(12, 75) * 100;
+      b = randInt(5, 45) * 100;
+      if (isAdd) {
+        if (a + b > 10000) a = 10000 - b - randInt(1, 5) * 100;
+        ans = a + b;
+        hint = `Rechne erst die Tausender zusammen und dann die Hunderter: ${fmtNum(a)} + ${fmtNum(b)}.`;
+      } else {
+        if (a < b) [a, b] = [b, a];
+        ans = a - b;
+        hint = `Ziehe zuerst die Tausender ab und danach die Hunderter.`;
+      }
+    } else if (mode === 2) {
+      // Mit Zehnern
+      a = randInt(120, 820) * 10;
+      b = randInt(25, 350) * 10;
+      if (isAdd) {
+        if (a + b > 10000) a = 6000;
+        ans = a + b;
+        hint = `Zerlege die zweite Zahl in Tausender, Hunderter und Zehner!`;
+      } else {
+        if (a < b) [a, b] = [b, a];
+        ans = a - b;
+        hint = `Rechne schrittweise: Erst die Hunderter weg, dann die Zehner.`;
+      }
+    } else {
+      // Ergänzen zum nächsten Tausender
+      const base = randInt(1, 8) * 1000;
+      const offset = randInt(15, 89) * 10;
+      a = base + offset;
+      const target = base + 1000;
+      ans = target - a;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Ergänzen',
+        prompt: 'Wie viel fehlt bis zum nächsten Tausender?',
+        displayHtml: `<div class="task-equation">${fmtNum(a)} + <span style="color:var(--primary)">?</span> = ${fmtNum(target)}</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${fmtNum(a)} + ${fmtNum(ans)} = ${fmtNum(target)}`,
+        hint: `Ergänze von ${fmtNum(a)} erst zum nächsten Hunderter (${fmtNum(Math.ceil((a+1)/100)*100)}) und dann bis ${fmtNum(target)}.`
+      };
+    }
+
+    const op = isAdd ? '+' : '−';
+    return {
+      domain: 'numbers',
+      category: 'Zahlen bis 10.000 • Rechnen',
+      prompt: 'Berechne das Ergebnis:',
+      displayHtml: `<div class="task-equation">${fmtNum(a)} ${op} ${fmtNum(b)} = ?</div>`,
+      type: 'single',
+      unit: '',
+      answer: ans,
+      solutionText: `${fmtNum(a)} ${op} ${fmtNum(b)} = ${fmtNum(ans)}`,
+      hint
+    };
+  },
+
+  place_value() {
+    const t = randInt(1, 9);
+    const h = randInt(0, 9);
+    const z = randInt(0, 9);
+    const e = randInt(0, 9);
+    const num = t * 1000 + h * 100 + z * 10 + e;
+
+    if (Math.random() < 0.55) {
+      // Stellenwerte zusammensetzen (auch gemischte Reihenfolge)
+      const parts = [
+        { val: t * 1000, label: `${t} T` },
+        { val: h * 100, label: `${h} H` },
+        { val: z * 10, label: `${z} Z` },
+        { val: e, label: `${e} E` }
+      ].filter(p => p.val > 0);
+      // Zufällig mischen für echte 4.-Klasse-Challenge
+      parts.sort(() => Math.random() - 0.5);
+      const expr = parts.map(p => p.label).join(' + ');
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Stellenwerte',
+        prompt: 'Welche Zahl entsteht aus diesen Stellenwerten? (Achte auf die Reihenfolge!)',
+        displayHtml: `<div class="task-equation">${expr}</div>`,
+        type: 'single',
+        unit: '',
+        answer: num,
+        solutionText: `${t} T + ${h} H + ${z} Z + ${e} E = ${fmtNum(num)}`,
+        hint: `Ordne im Kopf nach der Stellenwerttafel: Tausender (T) → Hunderter (H) → Zehner (Z) → Einer (E). Vergiss keine 0!`
+      };
+    } else {
+      // Stellenwert einer Ziffer erfragen
+      const places = [
+        { name: 'Tausender (T)', digit: t, mult: 1000 },
+        { name: 'Hunderter (H)', digit: h, mult: 100 },
+        { name: 'Zehner (Z)', digit: z, mult: 10 }
+      ];
+      const chosen = pick(places);
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Stellenwerte',
+        prompt: `Wie viele ${chosen.name} hat diese Zahl?`,
+        displayHtml: `<div class="task-equation">${fmtNum(num)}</div>`,
+        type: 'single',
+        unit: chosen.name.split(' ')[0],
+        answer: chosen.digit,
+        solutionText: `In ${fmtNum(num)} steht an der Stelle für ${chosen.name} die Ziffer ${chosen.digit}.`,
+        hint: `Schau dir die Ziffern von rechts nach links an: Einer, Zehner, Hunderter, Tausender.`
+      };
+    }
+  },
+
+  neighbors_round() {
+    const num = randInt(1111, 9889);
+    const mode = randInt(1, 3);
+
+    if (mode === 1) {
+      // Nachbarhunderter oder Nachbartausender
+      const isThousand = Math.random() < 0.5;
+      const step = isThousand ? 1000 : 100;
+      const label = isThousand ? 'Nachbartausender' : 'Nachbarhunderter';
+      const prev = Math.floor((num - 1) / step) * step;
+      const next = Math.ceil((num + 1) / step) * step;
+      const askNext = Math.random() < 0.5;
+      const ans = askNext ? next : prev;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Nachbarzahlen',
+        prompt: `Wie heißt der ${askNext ? 'größere' : 'kleinere'} ${label} von ${fmtNum(num)}?`,
+        displayHtml: `<div class="task-equation">${askNext ? `${fmtNum(num)} → ?` : `? ← ${fmtNum(num)}`}</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `Die ${label} von ${fmtNum(num)} sind ${fmtNum(prev)} und ${fmtNum(next)}.`,
+        hint: `${label} sind glatte ${isThousand ? 'Tausenderzahlen (1.000, 2.000, ...)' : 'Hunderterzahlen (z. B. 3.400, 3.500)'}.`
+      };
+    } else {
+      // Runden auf Hunderter oder Tausender
+      const roundTo = Math.random() < 0.5 ? 100 : 1000;
+      const roundLabel = roundTo === 100 ? 'Hunderter (H)' : 'Tausender (T)';
+      const ans = Math.round(num / roundTo) * roundTo;
+      const checkDigit = roundTo === 100 ? Math.floor((num % 100) / 10) : Math.floor((num % 1000) / 100);
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Runden',
+        prompt: `Runde die Zahl auf volle ${roundLabel}:`,
+        displayHtml: `<div class="task-equation">${fmtNum(num)} ≈ ?</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${fmtNum(num)} gerundet auf ${roundLabel} ergibt ${fmtNum(ans)} (entscheidende Ziffer: ${checkDigit}).`,
+        hint: `Achte auf die Ziffer rechts neben dem ${roundLabel}: Bei 0–4 abrunden, bei 5–9 aufrunden!`
+      };
+    }
+  },
+
+  compare_num() {
+    const base = randInt(2, 8) * 1000;
+    const a = base + randInt(10, 95) * 10;
+    const diff = pick([-300, -90, -10, 0, 10, 90, 300]);
+    const b = a + diff;
+    const ans = a < b ? '<' : (a > b ? '>' : '=');
+    return {
+      domain: 'numbers',
+      category: 'Zahlen bis 10.000 • Vergleichen',
+      prompt: 'Welches Zeichen gehört in die Mitte? (<, > oder =)',
+      displayHtml: `<div class="task-equation">${fmtNum(a)} &nbsp;⬜&nbsp; ${fmtNum(b)}</div>`,
+      type: 'choice',
+      choices: ['<', '=', '>'],
+      answer: ans,
+      solutionText: `${fmtNum(a)} ${ans} ${fmtNum(b)}`,
+      hint: `Vergleiche von links nach rechts: Zuerst die Tausender, dann Hunderter, Zehner und Einer. Das Krokodil frisst immer die größere Zahl!`
+    };
+  },
+
+  mul_div_10() {
+    const isMul = Math.random() < 0.55;
+    if (isMul) {
+      const factor = pick([10, 100]);
+      const a = factor === 10 ? randInt(12, 950) : randInt(12, 98);
+      const ans = a * factor;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Malrechnen',
+        prompt: 'Rechne im Kopf:',
+        displayHtml: `<div class="task-equation">${fmtNum(a)} · ${factor} = ?</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${fmtNum(a)} · ${factor} = ${fmtNum(ans)}`,
+        hint: `Beim Malnehmen mit ${factor} rücken alle Ziffern um ${factor === 10 ? 'eine Stelle' : 'zwei Stellen'} nach links (hänge ${factor === 10 ? 'eine 0' : 'zwei Nullen'} an).`
+      };
+    } else {
+      const divisor = pick([10, 100]);
+      const ans = divisor === 10 ? randInt(25, 980) : randInt(12, 95);
+      const a = ans * divisor;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Geteiltrechnen',
+        prompt: 'Rechne im Kopf:',
+        displayHtml: `<div class="task-equation">${fmtNum(a)} : ${divisor} = ?</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${fmtNum(a)} : ${divisor} = ${fmtNum(ans)}`,
+        hint: `Beim Teilen durch ${divisor} streichst du hinten ${divisor === 10 ? 'eine 0' : 'zwei Nullen'} weg.`
+      };
+    }
+  },
+
+  // --- GEWICHTE (t, kg, g) ---
+  weight_convert() {
+    const mode = randInt(1, 4);
+    if (mode === 1) {
+      // kg -> g
+      const kg = randInt(2, 9);
+      const ans = kg * 1000;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Umwandeln',
+        prompt: 'Wandle in Gramm (g) um:',
+        displayHtml: `<div class="task-equation">${kg} kg = ? g</div>`,
+        type: 'single',
+        unit: 'g',
+        answer: ans,
+        solutionText: `${kg} kg = ${fmtNum(ans)} g`,
+        hint: `Merke: 1 kg = 1.000 g. Rechne also ${kg} · 1.000.`
+      };
+    } else if (mode === 2) {
+      // g -> kg
+      const kg = randInt(2, 9);
+      const g = kg * 1000;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Umwandeln',
+        prompt: 'Wandle in Kilogramm (kg) um:',
+        displayHtml: `<div class="task-equation">${fmtNum(g)} g = ? kg</div>`,
+        type: 'single',
+        unit: 'kg',
+        answer: kg,
+        solutionText: `${fmtNum(g)} g = ${kg} kg`,
+        hint: `1.000 g sind 1 kg. Teile ${fmtNum(g)} durch 1.000.`
+      };
+    } else if (mode === 3) {
+      // t -> kg oder kg -> t
+      const t = randInt(2, 9);
+      if (Math.random() < 0.5) {
+        return {
+          domain: 'weights',
+          category: 'Gewichte • Umwandeln',
+          prompt: 'Wandle Tonnen in Kilogramm um:',
+          displayHtml: `<div class="task-equation">${t} t = ? kg</div>`,
+          type: 'single',
+          unit: 'kg',
+          answer: t * 1000,
+          solutionText: `${t} t = ${fmtNum(t * 1000)} kg`,
+          hint: `1 Tonne (1 t) hat 1.000 Kilogramm (1.000 kg).`
+        };
+      } else {
+        return {
+          domain: 'weights',
+          category: 'Gewichte • Umwandeln',
+          prompt: 'Wandle Kilogramm in Tonnen um:',
+          displayHtml: `<div class="task-equation">${fmtNum(t * 1000)} kg = ? t</div>`,
+          type: 'single',
+          unit: 't',
+          answer: t,
+          solutionText: `${fmtNum(t * 1000)} kg = ${t} t`,
+          hint: `1.000 kg ergeben genau 1 t.`
+        };
+      }
+    } else {
+      // Gemischte kg + g -> g (mit Nullen-Falle!)
+      const kg = randInt(1, 8);
+      const gPart = pick([50, 80, 150, 250, 400, 750, 5]);
+      const totalG = kg * 1000 + gPart;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Umwandeln',
+        prompt: 'Schreibe als reine Grammangabe:',
+        displayHtml: `<div class="task-equation">${kg} kg ${gPart} g = ? g</div>`,
+        type: 'single',
+        unit: 'g',
+        answer: totalG,
+        solutionText: `${kg} kg ${gPart} g = ${fmtNum(kg * 1000)} g + ${gPart} g = ${fmtNum(totalG)} g`,
+        hint: `Wandle zuerst ${kg} kg in ${fmtNum(kg * 1000)} g um und addiere dann ${gPart} g dazu!`
+      };
+    }
+  },
+
+  weight_split() {
+    // g -> kg und g (zwei Eingabefelder!)
+    const isTon = Math.random() < 0.35;
+    if (!isTon) {
+      const kg = randInt(1, 9);
+      const g = pick([50, 120, 250, 300, 450, 500, 750, 890]);
+      const total = kg * 1000 + g;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Gemischte Schreibweise',
+        prompt: 'Zerlege in Kilogramm (kg) und Gramm (g):',
+        displayHtml: `<div class="task-equation">${fmtNum(total)} g = ? kg ? g</div>`,
+        type: 'dual',
+        unit1: 'kg',
+        unit2: 'g',
+        answer1: kg,
+        answer2: g,
+        solutionText: `${fmtNum(total)} g = ${kg} kg ${g} g`,
+        hint: `Die Tausenderstelle zeigt die vollen Kilogramm an, die restlichen drei Stellen sind die Gramm.`
+      };
+    } else {
+      const t = randInt(1, 8);
+      const kg = pick([50, 200, 350, 500, 600, 850]);
+      const total = t * 1000 + kg;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Gemischte Schreibweise',
+        prompt: 'Zerlege in Tonnen (t) und Kilogramm (kg):',
+        displayHtml: `<div class="task-equation">${fmtNum(total)} kg = ? t ? kg</div>`,
+        type: 'dual',
+        unit1: 't',
+        unit2: 'kg',
+        answer1: t,
+        answer2: kg,
+        solutionText: `${fmtNum(total)} kg = ${t} t ${kg} kg`,
+        hint: `Die Tausenderstelle sind die vollen Tonnen (1.000 kg = 1 t), der Rest bleibt in kg.`
+      };
+    }
+  },
+
+  weight_calc() {
+    const mode = randInt(1, 3);
+    if (mode === 1) {
+      // Addition in g mit Übertrag über 1000g
+      const a = randInt(4, 18) * 100;
+      const b = randInt(3, 15) * 100;
+      const ans = a + b;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Rechnen',
+        prompt: 'Addiere die beiden Gewichte:',
+        displayHtml: `<div class="task-equation">${fmtNum(a)} g + ${fmtNum(b)} g = ? g</div>`,
+        type: 'single',
+        unit: 'g',
+        answer: ans,
+        solutionText: `${fmtNum(a)} g + ${fmtNum(b)} g = ${fmtNum(ans)} g (${(ans/1000).toLocaleString('de-DE')} kg)`,
+        hint: `Rechne wie bei normalen Zahlen bis 10.000 und vergiss die Einheit g nicht.`
+      };
+    } else if (mode === 2) {
+      // Gemischte Einheiten addieren -> Ergebnis in g
+      const kg = randInt(1, 4);
+      const g1 = randInt(2, 8) * 100;
+      const g2 = randInt(2, 9) * 100;
+      const ans = kg * 1000 + g1 + g2;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Rechnen',
+        prompt: 'Rechne alles in Gramm (g) zusammen:',
+        displayHtml: `<div class="task-equation">${kg} kg ${g1} g + ${g2} g = ? g</div>`,
+        type: 'single',
+        unit: 'g',
+        answer: ans,
+        solutionText: `${fmtNum(kg * 1000 + g1)} g + ${g2} g = ${fmtNum(ans)} g`,
+        hint: `Wandle zuerst alles in Gramm um: ${kg} kg ${g1} g sind ${fmtNum(kg * 1000 + g1)} g.`
+      };
+    } else {
+      // Subtraktion: z.B. 3 kg - 450 g = ? g
+      const kg = randInt(2, 6);
+      const subG = pick([150, 250, 300, 450, 600, 750, 850]);
+      const ans = kg * 1000 - subG;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Rechnen',
+        prompt: 'Ziehe ab und gib das Ergebnis in Gramm (g) an:',
+        displayHtml: `<div class="task-equation">${kg} kg − ${subG} g = ? g</div>`,
+        type: 'single',
+        unit: 'g',
+        answer: ans,
+        solutionText: `${fmtNum(kg * 1000)} g − ${subG} g = ${fmtNum(ans)} g`,
+        hint: `Wandle ${kg} kg zuerst in ${fmtNum(kg * 1000)} g um, dann kannst du leicht abziehen!`
+      };
+    }
+  },
+
+  weight_complement() {
+    const isTon = Math.random() < 0.4;
+    if (!isTon) {
+      const given = pick([150, 200, 250, 350, 400, 450, 550, 650, 750, 820, 900]);
+      const ans = 1000 - given;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Ergänzen',
+        prompt: 'Wie viel Gramm (g) fehlen bis zu 1 Kilogramm?',
+        displayHtml: `<div class="task-equation">${given} g + <span style="color:var(--primary)">?</span> g = 1 kg</div>`,
+        type: 'single',
+        unit: 'g',
+        answer: ans,
+        solutionText: `${given} g + ${ans} g = 1.000 g = 1 kg`,
+        hint: `Denke daran: 1 kg = 1.000 g. Ergänze von ${given} auf 1.000!`
+      };
+    } else {
+      const given = pick([150, 250, 300, 450, 500, 650, 750, 850]);
+      const ans = 1000 - given;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Ergänzen',
+        prompt: 'Wie viel Kilogramm (kg) fehlen bis zu 1 Tonne?',
+        displayHtml: `<div class="task-equation">${given} kg + <span style="color:var(--primary)">?</span> kg = 1 t</div>`,
+        type: 'single',
+        unit: 'kg',
+        answer: ans,
+        solutionText: `${given} kg + ${ans} kg = 1.000 kg = 1 t`,
+        hint: `Denke daran: 1 t = 1.000 kg. Ergänze von ${given} auf 1.000!`
+      };
+    }
+  },
+
+  weight_word() {
+    const scenarios = [
+      () => {
+        const apples = randInt(1, 3) * 1000 + pick([200, 500]);
+        const bananas = pick([500, 750, 800, 1200]);
+        const ans = apples + bananas;
+        return {
+          text: `Mia kauft auf dem Wochenmarkt ${fmtNum(apples)} g Äpfel und ${fmtNum(bananas)} g Bananen. Wie viel Gramm wiegt ihr Einkauf insgesamt?`,
+          unit: 'g',
+          answer: ans,
+          solution: `${fmtNum(apples)} g + ${fmtNum(bananas)} g = ${fmtNum(ans)} g`,
+          hint: `Rechne beide Gewichte zusammen (Plusaufgabe).`
+        };
+      },
+      () => {
+        const truckMax = randInt(4, 8);
+        const loaded = randInt(15, truckMax * 10 - 12) * 100;
+        const ans = truckMax * 1000 - loaded;
+        return {
+          text: `Ein Lieferwagen darf insgesamt ${truckMax} t laden. Es sind schon ${fmtNum(loaded)} kg aufgeladen. Wie viel Kilogramm dürfen noch dazu geladen werden?`,
+          unit: 'kg',
+          answer: ans,
+          solution: `${truckMax} t = ${fmtNum(truckMax * 1000)} kg. ${fmtNum(truckMax * 1000)} kg − ${fmtNum(loaded)} kg = ${fmtNum(ans)} kg.`,
+          hint: `Wandle zuerst ${truckMax} t in Kilogramm um (${fmtNum(truckMax * 1000)} kg) und ziehe ${fmtNum(loaded)} kg ab.`
+        };
+      },
+      () => {
+        const flour = randInt(2, 5);
+        const used = pick([250, 400, 500, 750]);
+        const ans = flour * 1000 - used;
+        return {
+          text: `In einem Vorratsglas sind ${flour} kg Mehl. Für einen großen Kuchen werden ${used} g verbraucht. Wie viel Gramm Mehl sind noch übrig?`,
+          unit: 'g',
+          answer: ans,
+          solution: `${flour} kg = ${fmtNum(flour * 1000)} g. ${fmtNum(flour * 1000)} g − ${used} g = ${fmtNum(ans)} g.`,
+          hint: `Rechne ${flour} kg zuerst in Gramm um (${fmtNum(flour * 1000)} g).`
+        };
+      },
+      () => {
+        const packs = randInt(4, 8);
+        const weightEach = pick([250, 500]);
+        const ans = (packs * weightEach) / 1000;
+        return {
+          text: `Im Supermarkt liegen ${packs} Packungen Butter. Jede Packung wiegt ${weightEach} g. Wie viel Kilogramm (kg) wiegen alle Packungen zusammen?`,
+          unit: 'kg',
+          answer: ans,
+          solution: `${packs} · ${weightEach} g = ${fmtNum(packs * weightEach)} g = ${ans} kg.`,
+          hint: `Rechne zuerst ${packs} · ${weightEach} g aus und wandle das Ergebnis dann in kg um (1.000 g = 1 kg).`
+        };
+      }
+    ];
+
+    const sc = pick(scenarios)();
+    return {
+      domain: 'weights',
+      category: 'Gewichte • Sachaufgabe',
+      prompt: 'Lies genau und rechne aus:',
+      displayHtml: `<div class="task-word-problem">${sc.text}</div>`,
+      type: 'single',
+      unit: sc.unit,
+      answer: sc.answer,
+      solutionText: sc.solution,
+      hint: sc.hint
+    };
+  }
+};
+
+// ==================== UI & NAVIGATION ====================
+function switchView(viewName, btn) {
+  document.querySelectorAll('.view-section').forEach(s => s.classList.remove('active'));
+  document.getElementById('view-' + viewName).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  if (viewName === 'stats') renderStats();
+}
+
+function switchLearnTab(tabName, btn) {
+  document.querySelectorAll('.learn-tab').forEach(t => t.classList.remove('active'));
+  btn.classList.add('active');
+  document.getElementById('learn-numbers').style.display = tabName === 'numbers' ? 'block' : 'none';
+  document.getElementById('learn-weights').style.display = tabName === 'weights' ? 'block' : 'none';
+}
+
+function startSpecificPractice(topic, subtopic) {
+  currentTopic = topic;
+  currentSubtopic = subtopic;
+
+  document.querySelectorAll('#main-topic-filters .pill-btn').forEach(b => {
+    b.classList.toggle('active', b.dataset.topic === topic);
+  });
+  renderSubtopicFilters();
+
+  const practiceNav = document.querySelectorAll('.nav-btn')[0];
+  switchView('practice', practiceNav);
+  nextTask();
+}
+
+function renderSubtopicFilters() {
+  const container = document.getElementById('subtopic-filters');
+  const list = subtopicsMap[currentTopic] || subtopicsMap.all;
+  if (!list.some(item => item.id === currentSubtopic)) {
+    currentSubtopic = 'all';
+  }
+  container.innerHTML = list.map(item => `
+    <button class="chip-btn ${item.id === currentSubtopic ? 'active' : ''}"
+            onclick="selectSubtopic('${item.id}')">${item.label}</button>
+  `).join('');
+}
+
+function selectSubtopic(subId) {
+  currentSubtopic = subId;
+  renderSubtopicFilters();
+  nextTask();
+}
+
+document.querySelectorAll('#main-topic-filters .pill-btn').forEach(btn => {
+  btn.addEventListener('click', () => {
+    document.querySelectorAll('#main-topic-filters .pill-btn').forEach(b => b.classList.remove('active'));
+    btn.classList.add('active');
+    currentTopic = btn.dataset.topic;
+    currentSubtopic = 'all';
+    renderSubtopicFilters();
+    nextTask();
+  });
+});
+
+// ==================== TASK ENGINE ====================
+function nextTask() {
+  taskAnswered = false;
+  selectedChoice = null;
+
+  const fb = document.getElementById('feedback-box');
+  fb.className = 'feedback-box';
+  fb.innerHTML = '';
+
+  const hintBox = document.getElementById('hint-box');
+  hintBox.className = 'hint-box';
+
+  document.getElementById('btn-check').style.display = 'flex';
+  document.getElementById('btn-next').style.display = 'none';
+
+  let pool = [];
+  if (currentSubtopic !== 'all') {
+    pool = [currentSubtopic];
+  } else if (currentTopic === 'numbers') {
+    pool = ['add_sub', 'place_value', 'neighbors_round', 'compare_num', 'mul_div_10'];
+  } else if (currentTopic === 'weights') {
+    pool = ['weight_convert', 'weight_split', 'weight_calc', 'weight_complement', 'weight_word'];
+  } else {
+    pool = Object.keys(generators);
+  }
+
+  const chosenKey = pick(pool);
+  currentTask = generators[chosenKey]();
+
+  document.getElementById('task-category-badge').textContent = currentTask.category;
+  document.getElementById('task-prompt').textContent = currentTask.prompt;
+  document.getElementById('task-display').innerHTML = currentTask.displayHtml;
+  hintBox.innerHTML = `<strong>💡 Rechen-Tipp:</strong> ${currentTask.hint}`;
+
+  const ansArea = document.getElementById('answer-area');
+  if (currentTask.type === 'single') {
+    ansArea.innerHTML = `
+      <div class="input-row">
+        <div class="input-group" style="max-width:260px;">
+          <input type="text" id="ans-input-1" inputmode="decimal" placeholder="Antwort..." autocomplete="off">
+          ${currentTask.unit ? `<span class="unit-label">${currentTask.unit}</span>` : ''}
+        </div>
+      </div>
+    `;
+    const inp = document.getElementById('ans-input-1');
+    inp.addEventListener('keydown', e => { if (e.key === 'Enter') handleEnterKey(); });
+    setTimeout(() => inp.focus(), 50);
+  } else if (currentTask.type === 'dual') {
+    ansArea.innerHTML = `
+      <div class="input-row">
+        <div class="input-group">
+          <input type="text" id="ans-input-1" inputmode="numeric" placeholder="0" autocomplete="off">
+          <span class="unit-label">${currentTask.unit1}</span>
+        </div>
+        <div class="input-group">
+          <input type="text" id="ans-input-2" inputmode="numeric" placeholder="0" autocomplete="off">
+          <span class="unit-label">${currentTask.unit2}</span>
+        </div>
+      </div>
+    `;
+    const inp1 = document.getElementById('ans-input-1');
+    const inp2 = document.getElementById('ans-input-2');
+    inp1.addEventListener('keydown', e => { if (e.key === 'Enter') inp2.focus(); });
+    inp2.addEventListener('keydown', e => { if (e.key === 'Enter') handleEnterKey(); });
+    setTimeout(() => inp1.focus(), 50);
+  } else if (currentTask.type === 'choice') {
+    ansArea.innerHTML = `
+      <div class="choice-row">
+        ${currentTask.choices.map(c => `
+          <button type="button" class="choice-btn" onclick="selectChoice('${c}', this)">${c}</button>
+        `).join('')}
+      </div>
+    `;
+  }
+}
+
+function handleEnterKey() {
+  if (!taskAnswered) {
+    checkAnswer();
+  } else {
+    nextTask();
+  }
+}
+
+function selectChoice(val, btn) {
+  if (taskAnswered) return;
+  selectedChoice = val;
+  document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
+  btn.classList.add('selected');
+}
+
+function toggleHint() {
+  const hb = document.getElementById('hint-box');
+  hb.classList.toggle('show');
+}
+
+function checkAnswer() {
+  if (taskAnswered) return;
+
+  let isCorrect = false;
+
+  if (currentTask.type === 'single') {
+    const inp = document.getElementById('ans-input-1');
+    const val = parseGermanNum(inp.value);
+    if (isNaN(val)) {
+      inp.focus();
+      return;
+    }
+    isCorrect = Math.abs(val - currentTask.answer) < 0.001;
+    inp.classList.add(isCorrect ? 'correct' : 'wrong');
+    inp.disabled = true;
+  } else if (currentTask.type === 'dual') {
+    const inp1 = document.getElementById('ans-input-1');
+    const inp2 = document.getElementById('ans-input-2');
+    const v1 = parseGermanNum(inp1.value);
+    const v2 = parseGermanNum(inp2.value);
+    if (isNaN(v1) || isNaN(v2)) {
+      (isNaN(v1) ? inp1 : inp2).focus();
+      return;
+    }
+    const ok1 = v1 === currentTask.answer1;
+    const ok2 = v2 === currentTask.answer2;
+    isCorrect = ok1 && ok2;
+    inp1.classList.add(ok1 ? 'correct' : 'wrong');
+    inp2.classList.add(ok2 ? 'correct' : 'wrong');
+    inp1.disabled = true;
+    inp2.disabled = true;
+  } else if (currentTask.type === 'choice') {
+    if (!selectedChoice) return;
+    isCorrect = selectedChoice === currentTask.answer;
+    document.querySelectorAll('.choice-btn').forEach(btn => {
+      if (btn.textContent === currentTask.answer) {
+        btn.classList.add('correct');
+      } else if (btn.textContent === selectedChoice && !isCorrect) {
+        btn.classList.add('wrong');
+      }
+    });
+  }
+
+  taskAnswered = true;
+  state.attempts++;
+
+  const fb = document.getElementById('feedback-box');
+  if (isCorrect) {
+    state.streak++;
+    if (state.streak > state.bestStreak) state.bestStreak = state.streak;
+    state.solved++;
+    if (currentTask.domain === 'numbers') state.numbersSolved++;
+    if (currentTask.domain === 'weights') state.weightsSolved++;
+
+    const bonus = Math.min(state.streak - 1, 5) * 2;
+    const gained = 10 + bonus;
+    state.points += gained;
+
+    const praises = ['Super gemacht!', 'Klasse gerechnet!', 'Volltreffer!', 'Spitze!', 'Genau richtig!'];
+    fb.className = 'feedback-box show success';
+    fb.innerHTML = `
+      <div class="feedback-title">🎉 ${pick(praises)} (+${gained} Punkte)</div>
+      <div>${currentTask.solutionText}${bonus > 0 ? ` • 🔥 Serien-Bonus: +${bonus}` : ''}</div>
+    `;
+
+    if (state.streak % 5 === 0) launchConfetti();
+  } else {
+    state.streak = 0;
+    fb.className = 'feedback-box show error';
+    fb.innerHTML = `
+      <div class="feedback-title">❌ Nicht ganz!</div>
+      <div>Richtige Lösung: <strong>${currentTask.solutionText}</strong></div>
+    `;
+  }
+
+  saveState();
+  updateHeader();
+
+  document.getElementById('btn-check').style.display = 'none';
+  document.getElementById('btn-next').style.display = 'flex';
+}
+
+// ==================== SCORING, LEVELS & BADGES ====================
+const levels = [
+  { min: 0, title: 'Level 1: Rechen-Starter' },
+  { min: 100, title: 'Level 2: Zahlen-Entdecker' },
+  { min: 250, title: 'Level 3: Gewichte-Kenner' },
+  { min: 500, title: 'Level 4: Tausender-Fuchs' },
+  { min: 850, title: 'Level 5: Mathe-Champion' },
+  { min: 1300, title: 'Level 6: Großmeister 4. Klasse' }
+];
+
+const badges = [
+  { id: 'first', icon: '🌟', name: 'Erster Schritt', req: '1 Aufgabe richtig gelöst', check: s => s.solved >= 1 },
+  { id: 'streak5', icon: '🔥', name: 'Feuer und Flamme', req: '5 Aufgaben in Folge richtig', check: s => s.bestStreak >= 5 },
+  { id: 'num10', icon: '🔢', name: 'Tausender-Profi', req: '10 Zahlen-Aufgaben gelöst', check: s => s.numbersSolved >= 10 },
+  { id: 'wgt10', icon: '⚖️', name: 'Waagen-Meister', req: '10 Gewichte-Aufgaben gelöst', check: s => s.weightsSolved >= 10 },
+  { id: 'pts300', icon: '🏅', name: '300-Punkte-Club', req: '300 Punkte gesammelt', check: s => s.points >= 300 },
+  { id: 'solved50', icon: '👑', name: 'Mathe-König/in', req: '50 Aufgaben richtig gelöst', check: s => s.solved >= 50 }
+];
+
+function updateHeader() {
+  document.getElementById('hdr-points').textContent = fmtNum(state.points);
+  document.getElementById('hdr-streak').textContent = state.streak;
+
+  let curLvlIdx = 0;
+  for (let i = 0; i < levels.length; i++) {
+    if (state.points >= levels[i].min) curLvlIdx = i;
+  }
+
+  const curLvl = levels[curLvlIdx];
+  const nextLvl = levels[curLvlIdx + 1];
+  document.getElementById('hdr-level').textContent = curLvl.title;
+
+  if (nextLvl) {
+    const progress = ((state.points - curLvl.min) / (nextLvl.min - curLvl.min)) * 100;
+    document.getElementById('hdr-xp-bar').style.width = Math.min(100, Math.max(0, progress)) + '%';
+    document.getElementById('hdr-xp-text').textContent = `${state.points} / ${nextLvl.min}`;
+  } else {
+    document.getElementById('hdr-xp-bar').style.width = '100%';
+    document.getElementById('hdr-xp-text').textContent = 'MAX';
+  }
+}
+
+function renderStats() {
+  document.getElementById('stat-points').textContent = fmtNum(state.points);
+  document.getElementById('stat-solved').textContent = fmtNum(state.solved);
+  document.getElementById('stat-best-streak').textContent = state.bestStreak;
+  const acc = state.attempts > 0 ? Math.round((state.solved / state.attempts) * 100) : 0;
+  document.getElementById('stat-accuracy').textContent = acc + '%';
+
+  document.getElementById('badge-list').innerHTML = badges.map(b => {
+    const unlocked = b.check(state);
+    return `
+      <div class="badge-item ${unlocked ? 'unlocked' : ''}">
+        <div class="badge-icon">${b.icon}</div>
+        <div class="badge-name">${b.name}</div>
+        <div class="badge-req">${b.req}</div>
+      </div>
+    `;
+  }).join('');
+}
+
+function resetProgress() {
+  if (confirm('Möchtest du wirklich alle Punkte und Abzeichen zurücksetzen?')) {
+    state = { ...defaultState };
+    saveState();
+    updateHeader();
+    renderStats();
+  }
+}
+
+// ==================== LEARN CONVERTER ====================
+function updateConverter() {
+  const val = parseFloat(document.getElementById('conv-input').value) || 0;
+  const unit = document.getElementById('conv-unit').value;
+  let grams = 0;
+  if (unit === 'g') grams = val;
+  if (unit === 'kg') grams = val * 1000;
+  if (unit === 't') grams = val * 1000000;
+
+  document.getElementById('res-g').textContent = grams.toLocaleString('de-DE', { maximumFractionDigits: 4 });
+  document.getElementById('res-kg').textContent = (grams / 1000).toLocaleString('de-DE', { maximumFractionDigits: 4 });
+  document.getElementById('res-t').textContent = (grams / 1000000).toLocaleString('de-DE', { maximumFractionDigits: 6 });
+}
+
+// ==================== CONFETTI EFFECT ====================
+function launchConfetti() {
+  const canvas = document.getElementById('confetti-canvas');
+  const ctx = canvas.getContext('2d');
+  canvas.width = window.innerWidth;
+  canvas.height = window.innerHeight;
+
+  const colors = ['#2563eb', '#10b981', '#f59e0b', '#ef4444', '#8b5cf6'];
+  const pieces = Array.from({ length: 65 }, () => ({
+    x: Math.random() * canvas.width,
+    y: -20 - Math.random() * 100,
+    w: randInt(6, 11),
+    h: randInt(6, 11),
+    color: pick(colors),
+    vy: 3 + Math.random() * 4,
+    vx: -2 + Math.random() * 4,
+    rot: Math.random() * 360
+  }));
+
+  let frame = 0;
+  function animate() {
+    ctx.clearRect(0, 0, canvas.width, canvas.height);
+    pieces.forEach(p => {
+      p.x += p.vx;
+      p.y += p.vy;
+      p.rot += 5;
+      ctx.save();
+      ctx.translate(p.x, p.y);
+      ctx.rotate((p.rot * Math.PI) / 180);
+      ctx.fillStyle = p.color;
+      ctx.fillRect(-p.w / 2, -p.h / 2, p.w, p.h);
+      ctx.restore();
+    });
+    frame++;
+    if (frame < 95) {
+      requestAnimationFrame(animate);
+    } else {
+      ctx.clearRect(0, 0, canvas.width, canvas.height);
+    }
+  }
+  animate();
+}
+
+// ==================== INIT ====================
+renderSubtopicFilters();
+updateHeader();
+updateConverter();
+nextTask();
+</script>
 </body>
 </html>
