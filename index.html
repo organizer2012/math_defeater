@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.19)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.20)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -1134,6 +1134,62 @@
     color: #78350f;
   }
 
+  .steps-6-list {
+    margin: 8px 0 0;
+    padding-left: 20px;
+    font-size: 0.88rem;
+  }
+
+  .steps-6-list li {
+    margin-bottom: 6px;
+  }
+
+  .glossary-grid {
+    display: grid;
+    grid-template-columns: 1fr;
+    gap: 8px;
+    margin-top: 8px;
+  }
+
+  @media (min-width: 540px) {
+    .glossary-grid {
+      grid-template-columns: repeat(2, 1fr);
+    }
+  }
+
+  .glossary-item {
+    background: #f8fafc;
+    border: 1px solid var(--border);
+    border-radius: 10px;
+    padding: 9px 11px;
+    font-size: 0.85rem;
+  }
+
+  .glossary-term {
+    font-weight: 800;
+    color: var(--primary-dark);
+    margin-bottom: 2px;
+  }
+
+  .step6-helper-box {
+    margin-top: 8px;
+    padding: 10px 12px;
+    background: #eff6ff;
+    border: 1.5px solid #93c5fd;
+    border-radius: 12px;
+    color: #1e3a8a;
+    font-size: 0.84rem;
+  }
+
+  .step6-helper-box ol {
+    margin: 4px 0 0;
+    padding-left: 18px;
+  }
+
+  .step6-helper-box li {
+    margin-bottom: 3px;
+  }
+
   .conversion-ladder {
     display: flex;
     flex-direction: column;
@@ -1718,7 +1774,7 @@
       </button>
       <span class="app-brand-text">Mathe-Profi 4</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.19</span>
+      <span class="version-badge">v1.20</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -1877,6 +1933,54 @@
         </div>
         <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;" onclick="startSpecificPractice('numbers', 'all')">🎯 Zahlen bis 10.000 üben</button>
       </div>
+
+      <div class="card">
+        <h2 class="card-title">🧩 Wir lösen Zahlenrätsel (Umkehraufgabe)</h2>
+        <ol class="steps-6-list">
+          <li><strong>Genau lesen:</strong> Lies das Zahlenrätsel aufmerksam durch.</li>
+          <li><strong>Markieren:</strong> Markiere Rechenwörter und Zahlen, mit denen du rechnen musst.</li>
+          <li><strong>Hinweg notieren:</strong> Schreibe die Aufgabe von links nach rechts auf (<code>Zahl → + / − / · / : → Ergebnis</code>).</li>
+          <li><strong>Umkehraufgabe rechnen:</strong> Rechne rückwärts (<code>+ ↔ −</code>, <code>· ↔ :</code>), um die gesuchte Zahl zu finden.</li>
+          <li><strong>Überprüfen:</strong> Setze dein Ergebnis in den Hinweg ein und prüfe.</li>
+          <li><strong>Antwortsatz:</strong> Formuliere eine passende Antwort (z. B. <em>„Meine Zahl ist 79.“</em>).</li>
+        </ol>
+        <div class="formula-card">
+          <strong>Beispiel:</strong> „Wenn du meine Zahl mit 8 addierst, erhältst du 87.“<br>
+          Hinweg: <code>79 + 8 = 87</code> → Umkehraufgabe: <code>87 − 8 = 79</code>.
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:100%; margin-top:8px;" onclick="startSpecificPractice('numbers', 'number_riddle')">🧩 Zahlenrätsel üben</button>
+      </div>
+
+      <div class="card">
+        <h2 class="card-title">🗣️ Unsere Mathematiksprache</h2>
+        <div class="glossary-grid">
+          <div class="glossary-item">
+            <div class="glossary-term">Gerade &amp; ungerade Zahlen</div>
+            <div>Gerade: <code>2, 4, 6, 8, 10…</code> • Ungerade: <code>3, 5, 7, 9…</code></div>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">4 Grundrechenarten</div>
+            <div><code>+</code> addieren (dazurechnen) • <code>−</code> subtrahieren (abziehen) • <code>·</code> multiplizieren (malnehmen) • <code>:</code> dividieren (teilen)</div>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">Zahlenstrahl &amp; Vergleichen</div>
+            <div>Auf dem Zahlenstrahl werden Zahlen <strong>von links nach rechts größer</strong>. <code>&lt;</code> ist kleiner als, <code>&gt;</code> ist größer als.</div>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">Nachbarzahlen &amp; Stellen</div>
+            <div><code>NH</code> = Nachbarhunderter, <code>NZ</code> = Nachbarzehner, <code>NE</code> = Nachbareiner. Zerlegen z. B. <code>352 = 3 H + 5 Z + 2 E</code>.</div>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">Doppelt &amp; Hälfte</div>
+            <div>Das Doppelte von 7 ist <code>14</code> (<code>7 + 7</code> oder <code>7 · 2</code>). Die Hälfte von 30 ist <code>15</code>.</div>
+          </div>
+          <div class="glossary-item">
+            <div class="glossary-term">Schätzen &amp; Zahlenmauer</div>
+            <div><strong>Schätzen:</strong> Sinnvolle Größe überschlagen, wenn genaue Werte nicht möglich sind. In der <strong>Zahlenmauer</strong> addieren sich zwei untere Steine zum Stein darüber.</div>
+          </div>
+        </div>
+        <button class="btn btn-primary btn-sm" style="width:100%; margin-top:10px;" onclick="startSpecificPractice('numbers', 'math_language')">🗣️ Mathematiksprache üben</button>
+      </div>
     </div>
 
     <!-- Lernen: Gewichte -->
@@ -1887,6 +1991,14 @@
 
         <div class="conversion-ladder">
           <div class="ladder-step">
+            <span>1 Milligramm (1 mg)</span>
+            <span>= 0,001 g</span>
+          </div>
+          <div class="ladder-step">
+            <span>1 Gramm (1 g)</span>
+            <span>= 1.000 mg = 0,001 kg</span>
+          </div>
+          <div class="ladder-step">
             <span>1 Tonne (1 t)</span>
             <span>= 1.000 Kilogramm (1.000 kg)</span>
           </div>
@@ -1895,17 +2007,27 @@
             <span>= 1.000 Gramm (1.000 g)</span>
           </div>
           <div class="ladder-step">
-            <span>½ Kilogramm (½ kg)</span>
-            <span>= 500 Gramm (500 g)</span>
+            <span>½ kg / ¼ kg / ¾ kg</span>
+            <span>500 g / 250 g / 750 g</span>
           </div>
-          <div class="ladder-step">
-            <span>¼ Kilogramm (¼ kg)</span>
-            <span>= 250 Gramm (250 g)</span>
-          </div>
-          <div class="ladder-step">
-            <span>¾ Kilogramm (¾ kg)</span>
-            <span>= 750 Gramm (750 g)</span>
-          </div>
+        </div>
+
+        <div class="formula-card">
+          <strong>⚖️ Fachsprache Gewicht &amp; Waage:</strong><br>
+          • <strong>ausgeglichen / Gleichgewicht:</strong> Beide Seiten wiegen gleich viel (z. B. <code>2.300 g = 2,3 kg = 2 kg 300 g</code>).<br>
+          • <strong>unausgeglichen:</strong> Eine Seite ist schwerer oder leichter (<em>schwer, schwerer, am schwersten</em> / <em>leicht, leichter, am leichtesten</em>).
+        </div>
+
+        <div class="card" style="margin:10px 0; background:#f8fafc;">
+          <strong>🧭 Sachsituationen lösen – 6 Schritte:</strong>
+          <ol class="steps-6-list">
+            <li><strong>Genau lesen &amp; verstehen:</strong> Skizze/Tabelle/Illustration betrachten, offene Fragen klären.</li>
+            <li><strong>Wichtige Angaben markieren:</strong> Zahlen und passende Stichwörter hervorheben.</li>
+            <li><strong>Frage klären:</strong> Was will ich herausfinden? (Fehlt eine Frage, passende Frage formulieren.)</li>
+            <li><strong>Lösungsplan wählen:</strong> Legematerial, Skizze, Tabelle oder Rechnung (<code>+</code>, <code>−</code>, <code>·</code>, <code>:</code>) nutzen.</li>
+            <li><strong>Rechnen &amp; prüfen:</strong> Mit Umkehraufgabe oder Überschlag prüfen – ist das Ergebnis sinnvoll?</li>
+            <li><strong>Antwortsatz notieren:</strong> Passt die Antwort genau auf die Frage?</li>
+          </ol>
         </div>
 
         <div class="trick-learn-card">
@@ -2134,7 +2256,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v119';
+const STORAGE_KEY = 'mathe_profi_4_v120';
 
 function getTodayStr() {
   const d = new Date();
@@ -2287,7 +2409,7 @@ function buildExportPayload() {
   store.profiles[store.activeId] = state;
   return {
     app: 'Mathe-Profi-4',
-    version: '1.19',
+    version: '1.20',
     exportedAt: new Date().toISOString(),
     data: store
   };
@@ -2675,16 +2797,19 @@ const subtopicsMap = {
     { id: 'place_value', label: '🔢 Stellenwerte' },
     { id: 'neighbors_round', label: '🎯 Nachbarn & Runden' },
     { id: 'compare_num', label: '⚖️ Zahlen vergleichen' },
-    { id: 'mul_div_10', label: '✖️➗ Mal & Geteilt (10/100)' }
+    { id: 'mul_div_10', label: '✖️➗ Mal & Geteilt (10/100)' },
+    { id: 'number_riddle', label: '🧩 Zahlenrätsel' },
+    { id: 'math_language', label: '🗣️ Mathematiksprache' }
   ],
   weights: [
     { id: 'all', label: '🎲 Alle Gewichte' },
-    { id: 'weight_convert', label: '🔄 Umwandeln (g/kg/t)' },
+    { id: 'weight_convert', label: '🔄 Umwandeln (mg/g/kg/t)' },
     { id: 'weight_compare', label: '⚖️ Gewichte vergleichen' },
     { id: 'weight_split', label: '📦 Gemischte Schreibweise' },
     { id: 'weight_calc', label: '➕➖ Gewichte rechnen' },
     { id: 'weight_complement', label: '🎯 Ergänzen auf 1 kg / 1 t' },
-    { id: 'weight_word', label: '📖 Sachaufgaben' }
+    { id: 'weight_vocab', label: '⚖️ Waage & Fachsprache' },
+    { id: 'weight_word', label: '📖 Sachaufgaben (6 Schritte)' }
   ]
 };
 
@@ -3769,8 +3894,21 @@ const generators = {
     return {
       domain: 'weights',
       category: 'Gewichte • Sachaufgabe',
-      prompt: 'Lies genau und rechne aus:',
-      displayHtml: `<div class="task-word-problem">${sc.text}</div>`,
+      prompt: 'Lies genau und rechne aus (mit 6-Schritte-Plan):',
+      displayHtml: `
+        <div class="task-word-problem">${sc.text}</div>
+        <div class="step6-helper-box">
+          <strong>🧭 6 Schritte zur Lösung:</strong>
+          <ol>
+            <li>Genau lesen &amp; verstehen</li>
+            <li>Wichtige Angaben &amp; Einheiten markieren</li>
+            <li>Frage klären</li>
+            <li>Rechnung / Skizze / Tabelle planen</li>
+            <li>Rechnen &amp; mit Umkehrung/Überschlag prüfen</li>
+            <li>Passenden Antwortsatz bilden</li>
+          </ol>
+        </div>
+      `,
       type: 'single',
       unit: sc.unit,
       answer: sc.answer,
@@ -3778,6 +3916,179 @@ const generators = {
       trickTitle: sc.trickTitle,
       trickSteps: sc.trickSteps
     };
+  },
+
+  number_riddle() {
+    const type = randInt(1, 3);
+    if (type === 1) {
+      const addVal = randInt(15, 250);
+      const ans = randInt(1200, 8500);
+      const total = ans + addVal;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Zahlenrätsel',
+        prompt: 'Löse das Zahlenrätsel mit der Umkehraufgabe:',
+        displayHtml: `<div class="task-word-problem">„Wenn du meine Zahl mit <strong>${fmtNum(addVal)}</strong> addierst, erhältst du <strong>${fmtNum(total)}</strong>.“</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `Umkehraufgabe: ${fmtNum(total)} − ${fmtNum(addVal)} = ${fmtNum(ans)}`,
+        trickTitle: 'Umkehraufgabe (− statt +)',
+        trickSteps: [
+          `Hinweg: <span class="trick-highlight">Zahl + ${fmtNum(addVal)} = ${fmtNum(total)}</span>`,
+          `Rückweg (Umkehraufgabe): Ziehe <span class="trick-highlight">${fmtNum(addVal)}</span> von <span class="trick-highlight">${fmtNum(total)}</span> ab!`
+        ]
+      };
+    } else if (type === 2) {
+      const subVal = randInt(25, 450);
+      const ans = randInt(1500, 9000);
+      const res = ans - subVal;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Zahlenrätsel',
+        prompt: 'Löse das Zahlenrätsel mit der Umkehraufgabe:',
+        displayHtml: `<div class="task-word-problem">„Wenn du von meiner Zahl <strong>${fmtNum(subVal)}</strong> subtrahierst, erhältst du <strong>${fmtNum(res)}</strong>.“</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `Umkehraufgabe: ${fmtNum(res)} + ${fmtNum(subVal)} = ${fmtNum(ans)}`,
+        trickTitle: 'Umkehraufgabe (+ statt −)',
+        trickSteps: [
+          `Hinweg: <span class="trick-highlight">Zahl − ${fmtNum(subVal)} = ${fmtNum(res)}</span>`,
+          `Rückweg (Umkehraufgabe): Rechne <span class="trick-highlight">${fmtNum(res)} + ${fmtNum(subVal)}</span>!`
+        ]
+      };
+    } else {
+      const factor = pick([2, 3, 4, 5, 10, 100]);
+      const ans = factor >= 100 ? randInt(12, 95) : randInt(120, 950);
+      const prod = ans * factor;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Zahlenrätsel',
+        prompt: 'Löse das Zahlenrätsel mit der Umkehraufgabe:',
+        displayHtml: `<div class="task-word-problem">„Wenn du meine Zahl mit <strong>${factor}</strong> multiplizierst, erhältst du <strong>${fmtNum(prod)}</strong>.“</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `Umkehraufgabe: ${fmtNum(prod)} : ${factor} = ${fmtNum(ans)}`,
+        trickTitle: 'Umkehraufgabe (: statt ·)',
+        trickSteps: [
+          `Hinweg: <span class="trick-highlight">Zahl · ${factor} = ${fmtNum(prod)}</span>`,
+          `Rückweg (Umkehraufgabe): Teile <span class="trick-highlight">${fmtNum(prod)}</span> durch <span class="trick-highlight">${factor}</span>!`
+        ]
+      };
+    }
+  },
+
+  math_language() {
+    const mode = randInt(1, 3);
+    if (mode === 1) {
+      const digits = [randInt(1, 9), randInt(1, 9), randInt(1, 9), randInt(1, 9)];
+      const uniqueDigits = Array.from(new Set(digits));
+      while (uniqueDigits.length < 4) {
+        const cand = randInt(1, 9);
+        if (!uniqueDigits.includes(cand)) uniqueDigits.push(cand);
+      }
+      const askBiggest = Math.random() < 0.5;
+      const sorted = [...uniqueDigits].sort((a, b) => askBiggest ? b - a : a - b);
+      const ans = Number(sorted.join(''));
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Mathematiksprache',
+        prompt: `Bilde die ${askBiggest ? 'größte' : 'kleinste'} 4-stellige Zahl aus diesen Ziffern:`,
+        displayHtml: `<div class="task-equation">${uniqueDigits.join(' , ')}</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: `${askBiggest ? 'Größte' : 'Kleinste'} Zahl: ${fmtNum(ans)}`,
+        trickTitle: 'Ziffern sortieren (groß ↔ klein)',
+        trickSteps: [
+          `Für die <strong>größte</strong> Zahl starte vorne mit der höchsten Ziffer (Tausender → Hunderter → Zehner → Einer).`,
+          `Für die <strong>kleinste</strong> Zahl beginne vorne mit der kleinsten Ziffer.`
+        ]
+      };
+    } else if (mode === 2) {
+      const base = randInt(12, 48) * 100;
+      const askDouble = Math.random() < 0.5;
+      const ans = askDouble ? base * 2 : base / 2;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Mathematiksprache',
+        prompt: askDouble ? 'Berechne das Doppelte der Zahl:' : 'Berechne die Hälfte der Zahl:',
+        displayHtml: `<div class="task-equation">${askDouble ? `Doppeltes von ${fmtNum(base)}` : `Hälfte von ${fmtNum(base)}`}</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: askDouble ? `2 · ${fmtNum(base)} = ${fmtNum(ans)}` : `${fmtNum(base)} : 2 = ${fmtNum(ans)}`,
+        trickTitle: askDouble ? 'Doppelt = · 2' : 'Hälfte = : 2',
+        trickSteps: [
+          askDouble
+            ? `Das Doppelte bedeutet <span class="trick-highlight">· 2</span> (oder die Zahl mit sich selbst addieren).`
+            : `Die Hälfte bedeutet <span class="trick-highlight">: 2</span>.`
+        ]
+      };
+    } else {
+      const num = randInt(1002, 9998);
+      const isPred = Math.random() < 0.5;
+      const ans = isPred ? num - 1 : num + 1;
+      return {
+        domain: 'numbers',
+        category: 'Zahlen bis 10.000 • Mathematiksprache',
+        prompt: isPred ? 'Wie heißt der Vorgänger?' : 'Wie heißt der Nachfolger?',
+        displayHtml: `<div class="task-equation">${isPred ? `Vorgänger von ${fmtNum(num)}` : `Nachfolger von ${fmtNum(num)}`}</div>`,
+        type: 'single',
+        unit: '',
+        answer: ans,
+        solutionText: isPred ? `Vorgänger: ${fmtNum(ans)}` : `Nachfolger: ${fmtNum(ans)}`,
+        trickTitle: 'Vorgänger (− 1) & Nachfolger (+ 1)',
+        trickSteps: [
+          `Der <strong>Vorgänger</strong> liegt direkt links auf dem Zahlenstrahl (<span class="trick-highlight">− 1</span>).`,
+          `Der <strong>Nachfolger</strong> liegt direkt rechts auf dem Zahlenstrahl (<span class="trick-highlight">+ 1</span>).`
+        ]
+      };
+    }
+  },
+
+  weight_vocab() {
+    const mode = randInt(1, 2);
+    if (mode === 1) {
+      const g = pick([1000, 2000, 3000, 5000]);
+      const mg = g * 1000;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Fachsprache',
+        prompt: 'Wandle Gramm in Milligramm (mg) um (1 g = 1.000 mg):',
+        displayHtml: `<div class="task-equation">${fmtNum(g)} g = ? mg</div>`,
+        type: 'single',
+        unit: 'mg',
+        answer: mg,
+        solutionText: `${fmtNum(g)} g = ${fmtNum(mg)} mg`,
+        trickTitle: 'Milligramm-Trick (· 1.000)',
+        trickSteps: [
+          `1 g entspricht <span class="trick-highlight">1.000 mg</span>.`,
+          `Hänge drei Nullen an: <span class="trick-highlight">${fmtNum(g)} · 1.000 = ${fmtNum(mg)} mg</span>.`
+        ]
+      };
+    } else {
+      const kg = randInt(1, 6);
+      const decStr = `${kg},75 kg`;
+      const ansG = kg * 1000 + 750;
+      return {
+        domain: 'weights',
+        category: 'Gewichte • Fachsprache',
+        prompt: 'Wandle in Gramm (g) um (¾ kg = 750 g):',
+        displayHtml: `<div class="task-equation">${decStr} = ? g</div>`,
+        type: 'single',
+        unit: 'g',
+        answer: ansG,
+        solutionText: `${decStr} = ${kg} kg + ¾ kg = ${fmtNum(kg * 1000)} g + 750 g = ${fmtNum(ansG)} g`,
+        trickTitle: '¾ kg = 750 g',
+        trickSteps: [
+          `Merke aus deiner Gewichtstabelle: <span class="trick-highlight">¾ kg = 750 g</span>.`,
+          `Rechne <span class="trick-highlight">${fmtNum(kg * 1000)} g + 750 g</span>.`
+        ]
+      };
+    }
   }
 };
 
@@ -4012,9 +4323,9 @@ function nextTask() {
   if (currentSubtopic !== 'all') {
     pool = [currentSubtopic];
   } else if (currentTopic === 'numbers') {
-    pool = ['add_sub', 'sequences', 'place_value', 'neighbors_round', 'compare_num', 'mul_div_10'];
+    pool = ['add_sub', 'sequences', 'place_value', 'neighbors_round', 'compare_num', 'mul_div_10', 'number_riddle', 'math_language'];
   } else if (currentTopic === 'weights') {
-    pool = ['weight_convert', 'weight_compare', 'weight_split', 'weight_calc', 'weight_complement', 'weight_word'];
+    pool = ['weight_convert', 'weight_compare', 'weight_split', 'weight_calc', 'weight_complement', 'weight_vocab', 'weight_word'];
   } else {
     pool = Object.keys(generators);
   }
