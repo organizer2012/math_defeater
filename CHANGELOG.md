@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.20 — Zahlenrätsel und neue Gewichtsthemen
+
+- Neue Übungen helfen beim Lösen von Zahlenrätseln mit der passenden Umkehraufgabe.
+- Neue Mathematiksprache-Übungen behandeln unter anderem größte und kleinste Zahlen, Doppelt und Hälfte sowie Vorgänger und Nachfolger.
+- Die Gewichtsübersicht ergänzt Milligramm, Waagen-Fachsprache und Aufgaben zur Fachsprache von Gewichten.
+- Sachsituationen zu Gewichten lassen sich mit einem sechs Schritte umfassenden Lösungsplan bearbeiten.
+
 ## v1.19 — Übersichtliche Zahlenfolgen und kompakte Eingabe
 
 - Zahlenfolgen werden in Kästchen mit Pfeilen dargestellt.
