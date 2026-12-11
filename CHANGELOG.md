@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.26 — Profilbezogene Spielrunden
+
+- Der gewählte Spielmodus wird je Spieler-Profil gespeichert und beim Profilwechsel oder Neustart wiederhergestellt.
+- Laufende Drei-Herzen-Runden behalten Herzen und Punktstand für das jeweilige Profil.
+- Bestehende Lernstände aus v1.25 werden beim Update übernommen.
+
 ## v1.25 — Zusammenhängende Puzzle-Bilder
 
 - Im Aufbau-Modus ergeben die zehn gelegten Teile jetzt ein zusammenhängendes Puzzle-Bild mit Rakete, Schloss oder Roboter.
