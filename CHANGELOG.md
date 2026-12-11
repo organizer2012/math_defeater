@@ -1,5 +1,9 @@
 # Changelog
 
+## v1.09 — Kompaktes Ziffern-Pad nach der Auswertung
+
+- Nach der Auswertung reduziert sich das Ziffern-Pad zu einer kompakten Schaltfläche „Nächste Aufgabe“.
+
 ## v1.08 — Optimierte Darstellung auf mobilen Geräten
 
 - Die vier Spielmodi werden auf kleinen Bildschirmen kompakt nebeneinander angezeigt.
