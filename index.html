@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.18)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.19)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -266,6 +266,43 @@
 
   #view-practice {
     justify-content: flex-start;
+    overscroll-behavior-y: contain;
+  }
+
+  /* Wenn das Ziffern-Pad offen ist und kein Trick ausgeklappt ist: kein unnötiges Hoch-/Runterschieben */
+  body.pad-active:not(.trick-open) #view-practice {
+    overflow-y: hidden;
+    touch-action: none;
+    padding-bottom: 4px;
+  }
+
+  body.pad-active:not(.trick-open) #exercise-card {
+    margin-bottom: 0;
+    padding: 8px 10px;
+  }
+
+  body.pad-active:not(.trick-open) .task-header-row {
+    margin-bottom: 5px;
+  }
+
+  body.pad-active:not(.trick-open) .task-prompt {
+    font-size: 0.88rem;
+    margin-bottom: 4px;
+  }
+
+  body.pad-active:not(.trick-open) .task-equation {
+    padding: 7px 8px;
+    margin: 4px 0 8px;
+    font-size: 1.28rem;
+  }
+
+  body.pad-active:not(.trick-open) .input-row {
+    margin-bottom: 2px;
+  }
+
+  body.pad-active:not(.trick-open) .input-row input {
+    padding: 7px 8px;
+    font-size: 1.1rem;
   }
 
   @keyframes fadeIn {
@@ -645,6 +682,38 @@
     margin: 4px 0 8px;
     letter-spacing: 0.02em;
     word-break: break-word;
+  }
+
+  .task-equation.seq-equation {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 2px;
+    font-size: clamp(0.86rem, 3.6vw, 1.18rem);
+    padding: 9px 6px;
+    letter-spacing: 0;
+    white-space: nowrap;
+  }
+
+  .seq-num {
+    background: #fff;
+    border: 1px solid #cbd5e1;
+    border-radius: 7px;
+    padding: 3px 5px;
+    font-weight: 800;
+  }
+
+  .seq-num.seq-q {
+    background: var(--primary-light);
+    border-color: var(--primary);
+    color: var(--primary-dark);
+    min-width: 26px;
+  }
+
+  .seq-arrow {
+    color: var(--text-muted);
+    font-size: 0.85em;
+    font-weight: 700;
   }
 
   .task-word-problem {
@@ -1649,7 +1718,7 @@
       </button>
       <span class="app-brand-text">Mathe-Profi 4</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.18</span>
+      <span class="version-badge">v1.19</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -2065,7 +2134,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v118';
+const STORAGE_KEY = 'mathe_profi_4_v119';
 
 function getTodayStr() {
   const d = new Date();
@@ -2218,7 +2287,7 @@ function buildExportPayload() {
   store.profiles[store.activeId] = state;
   return {
     app: 'Mathe-Profi-4',
-    version: '1.18',
+    version: '1.19',
     exportedAt: new Date().toISOString(),
     data: store
   };
@@ -3135,7 +3204,7 @@ const generators = {
       domain: 'numbers',
       category: 'Zahlen bis 10.000 • Zahlenfolgen',
       prompt: 'Setze die Zahlenfolge logisch fort:',
-      displayHtml: `<div class="task-equation" style="font-size:1.3rem;">${fmtNum(seq[0])} &nbsp;→&nbsp; ${fmtNum(seq[1])} &nbsp;→&nbsp; ${fmtNum(seq[2])} &nbsp;→&nbsp; ${fmtNum(seq[3])} &nbsp;→&nbsp; <span style="color:var(--primary)">?</span></div>`,
+      displayHtml: `<div class="task-equation seq-equation">${seq.slice(0, 4).map(n => `<span class="seq-num">${fmtNum(n)}</span>`).join('<span class="seq-arrow">→</span>')}<span class="seq-arrow">→</span><span class="seq-num seq-q">?</span></div>`,
       type: 'single',
       unit: '',
       answer: ans,
@@ -3861,6 +3930,12 @@ function syncNumpadVisibility() {
   const showPad = Boolean(store.useCustomPad) && needsTextInput;
 
   dock.classList.toggle('visible', showPad);
+  document.body.classList.toggle('pad-active', showPad);
+
+  const pracView = document.getElementById('view-practice');
+  if (pracView && showPad && !lampActive) {
+    pracView.scrollTop = 0;
+  }
 
   const checkBtn = document.getElementById('btn-check');
   if (checkBtn && !taskAnswered && !roundEnded) {
@@ -3901,6 +3976,7 @@ function padSwitchField() {
 function updateLampUI() {
   const lampBtn = document.getElementById('lamp-btn');
   const trickBox = document.getElementById('trick-box');
+  document.body.classList.toggle('trick-open', Boolean(lampActive));
   if (lampActive) {
     lampBtn.classList.add('lit');
     lampBtn.setAttribute('aria-pressed', 'true');
