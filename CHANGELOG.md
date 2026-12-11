@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.24 — Echte Bilder im Aufbau-Modus
+
+- Im Aufbau-Modus setzen die zehn gelegten Teile jetzt zusammenhängende Bilder aus Rakete, Schloss oder Roboter zu einem 10-Teile-Puzzle zusammen.
+- Bestehende Lernstände aus v1.23 werden beim Update übernommen.
+
 ## v1.23 — Neuer Aufbau-Modus
 
 - Neuer Spielmodus „Aufbau“: richtige Antworten legen Teile eines zehnteiligen Mosaiks, falsche Antworten entfernen das zuletzt gelegte Teil.
