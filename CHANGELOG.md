@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.02 — Komma-Kilogramm und Gramm
+
+- Neue Übungsaufgaben zum Addieren und Subtrahieren von Gewichten mit Komma-Kilogramm und Gramm.
+- Die Gewichtserklärung enthält einen Komma-Trick zur Umrechnung in Gramm.
+
 ## v1.01 — Rechentricks und Hilfestellungen
 
 - Jede Übungsaufgabe bietet einen passenden Rechentrick über die Lampe; nach einer falschen Antwort wird der Hinweis automatisch eingeblendet.

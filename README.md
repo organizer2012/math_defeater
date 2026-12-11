@@ -11,7 +11,7 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 ## Funktionen
 
 - Zufällige Übungsaufgaben zu Zahlen bis 10.000: Plus und Minus, Stellenwerte, Nachbarzahlen und Runden, Vergleichen sowie Mal- und Geteiltrechnen mit 10 und 100.
-- Zufällige Übungsaufgaben zu Gewichten: Umwandeln von Gramm, Kilogramm und Tonnen, gemischte Schreibweise, Rechnen, Ergänzen und Sachaufgaben.
+- Zufällige Übungsaufgaben zu Gewichten: Umwandeln von Gramm, Kilogramm und Tonnen, gemischte Schreibweise, Rechnen mit Komma-Kilogramm und Gramm sowie Ergänzen und Sachaufgaben.
 - Lernübersichten zur Stellenwerttafel, zu Rechentricks und zu Gewichtseinheiten mit einem interaktiven Gewichts-Umrechner.
 - Aktivierbare Rechentricks zur jeweiligen Aufgabe; bei falschen Antworten wird die Lampe automatisch eingeschaltet. Lernübersichten enthalten zusätzliche Rechenhilfen für Zahlen und Gewichte.
 - Sofortige Auswertung und richtige Lösungen nach falschen Antworten.
