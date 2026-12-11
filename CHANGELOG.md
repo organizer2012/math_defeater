@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.11 — Verbesserte Darstellung auf schmalen Bildschirmen
+
+- Die Themenauswahl wird auf schmalen Bildschirmen mehrzeilig dargestellt statt horizontal gescrollt.
+- Eingabebereich, Karten und Rechentrick passen sich besser an schmale Bildschirme an.
+- Der bisherige lokale Lernstand wird beim Update auf v1.11 übernommen.
+
 ## v1.10 — Optimierte Darstellung und Ziffern-Pad
 
 - Nach der Auswertung verschwindet das Ziffern-Pad vollständig.
