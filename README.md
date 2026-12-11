@@ -18,7 +18,7 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - Aktivierbare Rechentricks zur jeweiligen Aufgabe; bei falschen Antworten wird die Lampe automatisch eingeschaltet. Lernübersichten enthalten zusätzliche Rechenhilfen für Zahlen und Gewichte.
 - Der Rechentrick erscheint unter Eingabe und Auswertung; über „Regel“ gelangt man direkt zur passenden Lernübersicht.
 - Sofortige Auswertung und richtige Lösungen nach falschen Antworten.
-- Vier Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen und zehn Boss-Kämpfe.
+- Vier Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen und zehn Boss-Kämpfe; auf kleinen Bildschirmen werden alle vier Auswahlfelder kompakt nebeneinander angezeigt.
 - Tägliche Mission mit dem Ziel von zehn gelösten Aufgaben sowie persönliche Rekorde für Sprint und Boss-Siege.
 - Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Welt, Avatar & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile und bietet einen direkten Rückweg zum Spielen.
 - Sterne, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.

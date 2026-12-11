@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.08 — Optimierte Darstellung auf mobilen Geräten
+
+- Die vier Spielmodi werden auf kleinen Bildschirmen kompakt nebeneinander angezeigt.
+- Abstände, Eingabe- und Bedienelemente wurden für eine übersichtlichere mobile Ansicht verkleinert.
+- Der bisherige lokale Lernstand wird beim Update auf v1.08 übernommen.
+
 ## v1.07 — Lernhilfe in der Kopfzeile
 
 - Die Lernübersichten lassen sich über die neue 📘-Schaltfläche in der Kopfzeile öffnen und schließen.
