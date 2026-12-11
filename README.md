@@ -19,12 +19,12 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - Aktivierbare Rechentricks zur jeweiligen Aufgabe; bei falschen Antworten wird die Lampe automatisch eingeschaltet. Lernübersichten enthalten zusätzliche Rechenhilfen für Zahlen und Gewichte.
 - Der Rechentrick erscheint unter Eingabe und Auswertung; über „Regel“ gelangt man direkt zur passenden Lernübersicht.
 - Sofortige Auswertung und richtige Lösungen nach falschen Antworten.
-- Vier Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen und zehn Boss-Kämpfe; auf kleinen Bildschirmen werden alle vier Auswahlfelder kompakt nebeneinander angezeigt.
+- Fünf Spielmodi: Entdecken, 60-Sekunden-Sprint, drei Herzen, zehn Boss-Kämpfe und Abriss. Im Abriss-Modus wird eine Mauer oder Eiswand mit zehn Blöcken durch richtige Antworten Block für Block abgebaut; bei falschen Antworten wächst ein Block nach. Auf kleinen Bildschirmen werden alle fünf Auswahlfelder kompakt nebeneinander angezeigt.
 - Tägliche Mission mit dem Ziel von zehn gelösten Aufgaben sowie persönliche Rekorde für Sprint und Boss-Siege.
 - Auswählbare Themenwelten und Begleiter, die durch gesammelte Sterne freigeschaltet werden; die Ansicht „Profile, Welt & Erfolge“ öffnet und schließt die 🏆-Schaltfläche in der Kopfzeile und bietet einen direkten Rückweg zum Spielen.
 - Mehrere benannte Spieler-Profile mit eigener Welt, Fortschritt und Rekorden; Profile können in der Profilübersicht gewechselt, neu angelegt, umbenannt oder einzeln gelöscht werden, der aktive Name erscheint als Schaltfläche in der Kopfzeile.
 - Die Profilübersicht ist in aufklappbare Bereiche für Profile, Welt und Begleiter, Rekorde und Abzeichen, Nutzungs-Historie sowie Gerätesicherung gegliedert. Für jedes Profil werden Level, Nutzungszeit, Sterne und Trefferquote angezeigt; die aktive Nutzungszeit wird sekundengenau angezeigt. Im Entdecker-Modus zeigt eine Statusanzeige „Aktiv“ oder „Pause“; bei 60 Sekunden ohne Eingabe wird die Lernzeit angehalten. Eine tagesgenaue Historie zeigt Nutzungszeit, gelöste Aufgaben, Trefferquote und Punkte pro Datum.
-- Sterne, Rechenserien, acht Level, Trefferquote und Abzeichen für Lernfortschritte; der Fortschritt zeigt freigeschaltete Abzeichen und erweitert Langzeitziele an.
+- Sterne, Rechenserien, acht Level, Trefferquote und Abzeichen für Lernfortschritte; der Fortschritt zeigt freigeschaltete Abzeichen, darunter Mauer-Brecher und Abriss-Profi, und erweitert Langzeitziele an.
 - Lokale Speicherung des Lernstands für alle Profile im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden, Nutzungs-Historie und Abzeichen des ausgewählten Profils.
 - In der Profilübersicht lässt sich der komplette Spielstand als JSON-Datei sichern oder wiederherstellen; nach dem Speichern wird Datum und Uhrzeit des letzten Backups angezeigt. Auf unterstützten Desktop-Browsern kann zusätzlich eine Datei für die automatische Synchronisierung verknüpft werden.
 
