@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.31 — Aktualisierte Helden-Grafiken
+
+- Die sechs Heldenbilder in der Profilübersicht und in der vergrößerten Vorschau wurden aktualisiert und werden vollständig dargestellt.
+- Bestehende Lernstände aus v1.30 werden beim Update übernommen.
+
 ## v1.30 — Helden-Vorschau und Tab-Favicon
 
 - Jedes Helden-Icon verfügt in der Profilübersicht über eine Lupe zur vergrößerten Vorschau.
