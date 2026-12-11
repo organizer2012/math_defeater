@@ -41,3 +41,7 @@ Für die Dokumentationsautomation muss im Repository unter **Settings → Secret
 ## Google-Drive-Import
 
 Ein Apps-Script-Scanner ist nicht Teil dieses Repository-Grundgerüsts. Für Drive-Importe müssen ein eigenes Apps-Script-Projekt, die Drive-Ordner-ID und ein dafür berechtigtes GitHub-Token separat eingerichtet werden.
+
+## Lizenz
+
+Dieses Projekt steht unter der [PolyForm Noncommercial License 1.0.0](LICENSE.MD).
