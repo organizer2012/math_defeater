@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.10 — Optimierte Darstellung und Ziffern-Pad
+
+- Nach der Auswertung verschwindet das Ziffern-Pad vollständig.
+- Darstellung, Abstände und Inhalte wurden für mobile Bildschirme kompakter gestaltet.
+- Der bisherige lokale Lernstand wird beim Update auf v1.10 übernommen.
+
 ## v1.09 — Kompaktes Ziffern-Pad nach der Auswertung
 
 - Nach der Auswertung reduziert sich das Ziffern-Pad zu einer kompakten Schaltfläche „Nächste Aufgabe“.
