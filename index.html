@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.13)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.14)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -1373,8 +1373,8 @@
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
-    gap: 8px;
-    margin-bottom: 14px;
+    gap: 10px;
+    margin-bottom: 16px;
   }
 
   .stat-card {
@@ -1499,7 +1499,7 @@
       </button>
       <span>Mathe-Profi 4</span>
       <button type="button" class="profile-bar-chip" id="hdr-profile-chip" onclick="openWorldTab()" title="Profil wechseln">Spieler 1</button>
-      <span class="version-badge">v1.13</span>
+      <span class="version-badge">v1.14</span>
     </div>
     <div class="score-bar">
       <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
@@ -1746,7 +1746,7 @@
     <div class="profile-switcher-card">
       <div style="display:flex; justify-content:space-between; align-items:center;">
         <strong style="font-size:0.92rem;">👥 Wer spielt gerade? (Leistungsvorschau)</strong>
-        <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);" id="active-profile-time-badge">⏱️ 0 Min</span>
+        <span style="font-size:0.75rem; font-weight:700; color:var(--text-muted);" id="active-profile-time-badge">⏱️ 0 Sek.</span>
       </div>
       <div class="profile-list" id="profile-list"></div>
       <div class="profile-create-row">
@@ -1866,7 +1866,7 @@
 
 <script>
 // ==================== STATE, PROFILES & USAGE HISTORY ====================
-const STORAGE_KEY = 'mathe_profi_4_v113';
+const STORAGE_KEY = 'mathe_profi_4_v114';
 
 function getTodayStr() {
   const d = new Date();
@@ -1894,7 +1894,7 @@ function makePlayerData(name, avatar) {
     totalSeconds: 0,
     dailyDate: getTodayStr(),
     dailySolved: 0,
-    history: {} // { 'YYYY-MM-DD': { seconds: 0, solved: 0, attempts: 0, points: 0 } }
+    history: {}
   };
 }
 
@@ -1907,32 +1907,32 @@ function ensureDayEntry(player, dateStr) {
 }
 
 function buildInitialStore() {
-  const p1 = makePlayerData('Spieler 1', '🦊');
   return {
     activeId: 'p1',
     useCustomPad: null,
+    lastBackupAt: null,
     profiles: {
-      p1: p1
+      p1: makePlayerData('Spieler 1', '🦊')
     }
   };
 }
 
 function migrateLegacyState(rawObj) {
-  const store = buildInitialStore();
-  if (!rawObj) return store;
+  const st = buildInitialStore();
+  if (!rawObj) return st;
   if (rawObj.profiles && rawObj.activeId) {
-    store.activeId = rawObj.activeId;
-    store.useCustomPad = rawObj.useCustomPad ?? null;
+    st.activeId = rawObj.activeId;
+    st.useCustomPad = rawObj.useCustomPad ?? null;
+    st.lastBackupAt = rawObj.lastBackupAt || null;
     for (const [id, p] of Object.entries(rawObj.profiles)) {
-      store.profiles[id] = { ...makePlayerData(p.name, p.avatar), ...p, history: p.history || {} };
+      st.profiles[id] = { ...makePlayerData(p.name, p.avatar), ...p, history: p.history || {} };
     }
-    return store;
+    return st;
   }
-  // Migrate flat v1.00-v1.11 state into p1
   const base = makePlayerData('Spieler 1', rawObj.avatar || '🦊');
   const merged = { ...base, ...rawObj, history: {} };
   const today = getTodayStr();
-  if (merged.solved > 0 || merged.points > 0) {
+  if (merged.solved > 0 || merged.points > 0 || merged.totalSeconds > 0) {
     merged.history[today] = {
       seconds: merged.totalSeconds || 0,
       solved: merged.solved || 0,
@@ -1940,15 +1940,17 @@ function migrateLegacyState(rawObj) {
       points: merged.points || 0
     };
   }
-  store.profiles.p1 = merged;
-  store.useCustomPad = rawObj.useCustomPad ?? null;
-  return store;
+  st.profiles.p1 = merged;
+  st.useCustomPad = rawObj.useCustomPad ?? null;
+  return st;
 }
 
 function loadStore() {
   try {
     const keys = [
       STORAGE_KEY,
+      'mathe_profi_4_v113',
+      'mathe_profi_4_v112',
       'mathe_profi_4_v111',
       'mathe_profi_4_v110',
       'mathe_profi_4_v109',
@@ -2017,7 +2019,7 @@ function buildExportPayload() {
   store.profiles[store.activeId] = state;
   return {
     app: 'Mathe-Profi-4',
-    version: '1.13',
+    version: '1.14',
     exportedAt: new Date().toISOString(),
     data: store
   };
@@ -2086,9 +2088,7 @@ async function linkAutoSyncFile() {
     linkedFileHandle = handle;
     await writeToLinkedFile();
     updateBackupUI();
-  } catch (e) {
-    // User cancelled picker
-  }
+  } catch (e) {}
 }
 
 function exportBackupFile() {
@@ -2228,7 +2228,6 @@ function createProfile() {
   renderStats();
 }
 
-// Active usage time tracker (ticks every second while page is visible)
 setInterval(() => {
   if (document.hidden) return;
   state.totalSeconds = (state.totalSeconds || 0) + 1;
@@ -2242,6 +2241,63 @@ setInterval(() => {
     badge.textContent = `⏱️ ${formatDuration(state.totalSeconds)}`;
   }
 }, 1000);
+
+// ==================== WORLDS & AVATARS ====================
+const worlds = [
+  { id: 'classic', icon: '🧭', name: 'Klassik-Blau', bodyClass: '' },
+  { id: 'space', icon: '🚀', name: 'Weltraum', bodyClass: 'theme-space' },
+  { id: 'nature', icon: '🌿', name: 'Tier-Dschungel', bodyClass: 'theme-nature' },
+  { id: 'magic', icon: '🔮', name: 'Magie-Schule', bodyClass: 'theme-magic' },
+  { id: 'stadium', icon: '⚽', name: 'Stadion-Cup', bodyClass: 'theme-stadium' }
+];
+
+const avatars = [
+  { emoji: '🦊', name: 'Fuchs', minPts: 0 },
+  { emoji: '🦉', name: 'Eule', minPts: 0 },
+  { emoji: '🚀', name: 'Rakete', minPts: 50 },
+  { emoji: '🦄', name: 'Einhorn', minPts: 100 },
+  { emoji: '🐺', name: 'Wolf', minPts: 200 },
+  { emoji: '🧙', name: 'Zauberer', minPts: 350 },
+  { emoji: '🐉', name: 'Drache', minPts: 500 },
+  { emoji: '👑', name: 'Champion', minPts: 850 }
+];
+
+function applyWorldAndAvatar() {
+  document.body.classList.remove('theme-space', 'theme-nature', 'theme-magic', 'theme-stadium');
+  const w = worlds.find(item => item.id === state.theme);
+  if (w && w.bodyClass) {
+    document.body.classList.add(w.bodyClass);
+  }
+  document.getElementById('hdr-avatar').textContent = state.avatar || '🦊';
+}
+
+function selectWorld(worldId) {
+  state.theme = worldId;
+  saveState();
+  applyWorldAndAvatar();
+  renderStats();
+}
+
+function selectAvatar(emoji, minPts) {
+  if (state.points < minPts) return;
+  state.avatar = emoji;
+  saveState();
+  applyWorldAndAvatar();
+  renderStats();
+}
+
+function openWorldTab() {
+  switchView('stats', null);
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+}
+
+function toggleStatsView() {
+  if (currentView === 'stats') {
+    switchView('practice');
+  } else {
+    openWorldTab();
+  }
+}
 
 // ==================== SUBTOPICS CONFIG ====================
 const topicLabels = {
