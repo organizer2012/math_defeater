@@ -25,6 +25,7 @@ Eine deutschsprachige Mathe-Lernapp für Schülerinnen und Schüler der 4. Klass
 - In der Profilübersicht werden für jedes Profil Level, Nutzungszeit, Sterne und Trefferquote angezeigt; eine tagesgenaue Historie zeigt Nutzungszeit, gelöste Aufgaben, Trefferquote und Punkte pro Datum.
 - Sterne, Rechenserien, sechs Level, Trefferquote und Abzeichen für Lernfortschritte.
 - Lokale Speicherung des Lernstands für alle Profile im Browser sowie eine Funktion zum Zurücksetzen von Sternen, Rekorden, Nutzungs-Historie und Abzeichen des ausgewählten Profils.
+- In der Profilübersicht lässt sich der komplette Spielstand als JSON-Datei sichern oder wiederherstellen; auf unterstützten Desktop-Browsern kann zusätzlich eine Datei für die automatische Synchronisierung verknüpft werden.
 
 ## Wiederverwendbare GitHub Actions
 

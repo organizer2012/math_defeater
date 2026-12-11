@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.13 — Datensicherung für Spielstände
+
+- Der komplette Spielstand kann in der Profilübersicht als JSON-Datei gespeichert und wiederhergestellt werden.
+- Auf unterstützten Desktop-Browsern lässt sich eine Datei für die automatische Synchronisierung des Spielstands verknüpfen.
+
 ## v1.12 — Spielerprofile und Lern-Historie
 
 - Mehrere benannte Spieler-Profile mit getrennten Fortschritten, Rekorden und Avatar-Einstellungen sind möglich.
