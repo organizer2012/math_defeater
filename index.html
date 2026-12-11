@@ -3,7 +3,7 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.04)</title>
+<title>Mathe-Profi 4. Klasse – Zahlen bis 10.000 & Gewichte (v1.05)</title>
 <style>
   :root {
     --primary: #2563eb;
@@ -25,6 +25,35 @@
     --shadow: 0 4px 12px rgba(15, 23, 42, 0.06);
   }
 
+  /* Themenwelten */
+  body.theme-space {
+    --primary: #4f46e5;
+    --primary-dark: #3730a3;
+    --primary-light: #e0e7ff;
+    --bg: #eef2ff;
+  }
+
+  body.theme-nature {
+    --primary: #059669;
+    --primary-dark: #047857;
+    --primary-light: #d1fae5;
+    --bg: #ecfdf5;
+  }
+
+  body.theme-magic {
+    --primary: #9333ea;
+    --primary-dark: #7e22ce;
+    --primary-light: #f3e8ff;
+    --bg: #faf5ff;
+  }
+
+  body.theme-stadium {
+    --primary: #0284c7;
+    --primary-dark: #0369a1;
+    --primary-light: #e0f2fe;
+    --bg: #f0f9ff;
+  }
+
   * {
     box-sizing: border-box;
     -webkit-tap-highlight-color: transparent;
@@ -42,6 +71,7 @@
     color: var(--text);
     line-height: 1.45;
     padding-bottom: 84px;
+    transition: background-color 0.25s;
   }
 
   body.keypad-open {
@@ -56,7 +86,8 @@
     background: linear-gradient(135deg, var(--primary), var(--primary-dark));
     color: #fff;
     padding: 10px 14px;
-    box-shadow: 0 2px 10px rgba(37, 99, 235, 0.25);
+    box-shadow: 0 2px 10px rgba(15, 23, 42, 0.18);
+    transition: background 0.25s;
   }
 
   .header-top {
@@ -65,40 +96,55 @@
     align-items: center;
     max-width: 720px;
     margin: 0 auto;
+    gap: 6px;
   }
 
   .app-title {
-    font-size: 1.1rem;
+    font-size: 1.05rem;
     font-weight: 800;
     letter-spacing: -0.01em;
     display: flex;
     align-items: center;
-    gap: 7px;
+    gap: 6px;
+  }
+
+  .avatar-chip {
+    background: rgba(255,255,255,0.22);
+    border: 1.5px solid rgba(255,255,255,0.38);
+    border-radius: 99px;
+    padding: 2px 8px;
+    font-size: 0.9rem;
+    cursor: pointer;
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    color: #fff;
+    font-weight: 700;
   }
 
   .version-badge {
-    font-size: 0.68rem;
-    background: rgba(255,255,255,0.22);
-    padding: 2px 7px;
+    font-size: 0.66rem;
+    background: rgba(255,255,255,0.2);
+    padding: 2px 6px;
     border-radius: 99px;
     font-weight: 600;
   }
 
   .score-bar {
     display: flex;
-    gap: 6px;
+    gap: 5px;
     align-items: center;
   }
 
   .stat-pill {
     background: rgba(255, 255, 255, 0.18);
-    padding: 4px 10px;
+    padding: 4px 9px;
     border-radius: 99px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     display: flex;
     align-items: center;
-    gap: 4px;
+    gap: 3px;
     transition: transform 0.25s cubic-bezier(0.34, 1.56, 0.64, 1), background-color 0.25s;
   }
 
@@ -153,12 +199,104 @@
     to { opacity: 1; transform: translateY(0); }
   }
 
-  /* Collapsible Topic Drawer (Compact Mobile Header Bar) */
+  /* Gaming Mode Bar */
+  .mode-strip {
+    display: flex;
+    gap: 6px;
+    overflow-x: auto;
+    padding-bottom: 4px;
+    margin-bottom: 10px;
+    scrollbar-width: none;
+  }
+  .mode-strip::-webkit-scrollbar { display: none; }
+
+  .mode-pill {
+    flex: 1;
+    min-width: fit-content;
+    border: 1.5px solid var(--border);
+    background: var(--card);
+    color: var(--text);
+    padding: 7px 11px;
+    border-radius: 12px;
+    font-size: 0.8rem;
+    font-weight: 800;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 5px;
+    box-shadow: 0 2px 6px rgba(15,23,42,0.04);
+    transition: all 0.15s;
+  }
+
+  .mode-pill.active {
+    border-color: var(--primary);
+    background: var(--primary);
+    color: #fff;
+    box-shadow: 0 3px 10px rgba(37, 99, 235, 0.25);
+  }
+
+  /* Active Game Status Banner (Timer / Hearts / Boss / Daily Goal) */
+  .game-hud {
+    background: var(--card);
+    border: 1.5px solid var(--border);
+    border-radius: 14px;
+    padding: 9px 13px;
+    margin-bottom: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    box-shadow: var(--shadow);
+    font-size: 0.84rem;
+    font-weight: 800;
+  }
+
+  .hud-left {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .hud-right {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+  }
+
+  .boss-hp-wrap {
+    flex: 1;
+    max-width: 150px;
+    height: 10px;
+    background: #fee2e2;
+    border-radius: 99px;
+    overflow: hidden;
+    border: 1px solid #fca5a5;
+  }
+
+  .boss-hp-fill {
+    height: 100%;
+    background: linear-gradient(90deg, #ef4444, #f97316);
+    width: 100%;
+    transition: width 0.3s ease-out;
+  }
+
+  .timer-urgent {
+    color: var(--danger);
+    animation: blinkPulse 0.8s infinite;
+  }
+
+  @keyframes blinkPulse {
+    0%, 100% { opacity: 1; }
+    50% { opacity: 0.45; }
+  }
+
+  /* Collapsible Topic Drawer */
   .topic-drawer {
     background: var(--card);
     border: 1px solid var(--border);
     border-radius: 14px;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
     box-shadow: var(--shadow);
     overflow: hidden;
   }
@@ -167,7 +305,7 @@
     width: 100%;
     background: none;
     border: none;
-    padding: 10px 14px;
+    padding: 9px 13px;
     display: flex;
     align-items: center;
     justify-content: space-between;
@@ -181,7 +319,7 @@
     display: flex;
     align-items: center;
     gap: 8px;
-    font-size: 0.88rem;
+    font-size: 0.85rem;
     font-weight: 800;
     overflow: hidden;
     white-space: nowrap;
@@ -189,7 +327,7 @@
   }
 
   .topic-drawer-tag {
-    font-size: 0.72rem;
+    font-size: 0.7rem;
     font-weight: 700;
     background: var(--primary-light);
     color: var(--primary-dark);
@@ -199,7 +337,7 @@
   }
 
   .topic-drawer-chevron {
-    font-size: 0.85rem;
+    font-size: 0.82rem;
     color: var(--text-muted);
     transition: transform 0.2s;
     flex-shrink: 0;
@@ -236,7 +374,7 @@
     color: var(--text-muted);
     padding: 6px 12px;
     border-radius: 99px;
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     font-weight: 700;
     white-space: nowrap;
     cursor: pointer;
@@ -267,7 +405,7 @@
     border: 1.5px solid var(--border);
     background: #fff;
     color: var(--text);
-    font-size: 0.8rem;
+    font-size: 0.79rem;
     font-weight: 600;
     text-align: center;
     cursor: pointer;
@@ -414,6 +552,38 @@
     margin: 8px 0 14px;
   }
 
+  /* Game Over / Summary Overlay Box inside Card */
+  .game-result-box {
+    text-align: center;
+    padding: 16px 10px;
+  }
+
+  .game-result-icon {
+    font-size: 3rem;
+    margin-bottom: 6px;
+  }
+
+  .game-result-title {
+    font-size: 1.3rem;
+    font-weight: 800;
+    margin-bottom: 6px;
+  }
+
+  .game-result-stats {
+    display: flex;
+    justify-content: center;
+    gap: 12px;
+    margin: 12px 0 16px;
+  }
+
+  .gr-pill {
+    background: #f8fafc;
+    border: 1.5px solid var(--border);
+    border-radius: 12px;
+    padding: 8px 14px;
+    font-weight: 800;
+  }
+
   /* Input Area */
   .input-row {
     display: flex;
@@ -470,7 +640,7 @@
     min-width: 26px;
   }
 
-  /* Choice Buttons (for < > =) */
+  /* Choice Buttons */
   .choice-row {
     display: flex;
     gap: 12px;
@@ -595,7 +765,7 @@
     gap: 6px;
   }
 
-  /* Rechentrick / Hint Box (Placed neatly below input/feedback so input stays visible!) */
+  /* Rechentrick Box */
   .trick-box {
     display: none;
     margin-top: 12px;
@@ -807,7 +977,7 @@
     color: var(--primary-dark);
   }
 
-  /* Interactive Converter Tool in Learn Mode */
+  /* Interactive Converter Tool */
   .converter-box {
     background: #f8fafc;
     border: 1.5px solid #cbd5e1;
@@ -843,7 +1013,109 @@
     font-weight: 600;
   }
 
-  /* Stats & Badges */
+  /* Stats, Worlds, Avatars & Badges */
+  .daily-mission-card {
+    background: linear-gradient(135deg, #fffbeb, #fef3c7);
+    border: 1.5px solid #fbbf24;
+    border-radius: 14px;
+    padding: 13px 14px;
+    margin-bottom: 14px;
+  }
+
+  .daily-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 800;
+    font-size: 0.92rem;
+    color: #92400e;
+    margin-bottom: 6px;
+  }
+
+  .daily-track {
+    height: 9px;
+    background: rgba(245, 158, 11, 0.25);
+    border-radius: 99px;
+    overflow: hidden;
+  }
+
+  .daily-fill {
+    height: 100%;
+    background: #f59e0b;
+    width: 0%;
+    transition: width 0.3s ease-out;
+  }
+
+  .world-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  @media (min-width: 540px) {
+    .world-grid {
+      grid-template-columns: repeat(3, 1fr);
+    }
+  }
+
+  .world-btn {
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 10px 8px;
+    text-align: center;
+    cursor: pointer;
+    font-weight: 800;
+    font-size: 0.84rem;
+    color: var(--text);
+    transition: all 0.15s;
+  }
+
+  .world-btn.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    color: var(--primary-dark);
+  }
+
+  .avatar-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 8px;
+    margin-bottom: 14px;
+  }
+
+  .avatar-item {
+    border: 2px solid var(--border);
+    background: #f8fafc;
+    border-radius: 12px;
+    padding: 8px 4px;
+    text-align: center;
+    cursor: pointer;
+    transition: all 0.15s;
+  }
+
+  .avatar-item.active {
+    border-color: var(--primary);
+    background: var(--primary-light);
+    transform: scale(1.03);
+  }
+
+  .avatar-item.locked {
+    opacity: 0.55;
+  }
+
+  .avatar-emoji {
+    font-size: 1.75rem;
+    display: block;
+  }
+
+  .avatar-cost {
+    font-size: 0.72rem;
+    font-weight: 800;
+    color: var(--text-muted);
+  }
+
   .stats-grid {
     display: grid;
     grid-template-columns: repeat(2, 1fr);
@@ -855,18 +1127,18 @@
     background: #f8fafc;
     border: 1px solid var(--border);
     border-radius: 14px;
-    padding: 14px;
+    padding: 12px;
     text-align: center;
   }
 
   .stat-num {
-    font-size: 1.6rem;
+    font-size: 1.45rem;
     font-weight: 800;
     color: var(--primary);
   }
 
   .stat-desc {
-    font-size: 0.82rem;
+    font-size: 0.8rem;
     color: var(--text-muted);
     font-weight: 600;
   }
@@ -968,11 +1240,14 @@
 <header>
   <div class="header-top">
     <div class="app-title">
-      <span>🧮 Mathe-Profi 4</span>
-      <span class="version-badge">v1.04</span>
+      <button type="button" class="avatar-chip" onclick="openWorldTab()" title="Avatar & Themenwelt wählen">
+        <span id="hdr-avatar">🦊</span>
+      </button>
+      <span>Mathe-Profi 4</span>
+      <span class="version-badge">v1.05</span>
     </div>
     <div class="score-bar">
-      <div class="stat-pill" id="pill-points" title="Punkte">⭐ <span id="hdr-points">0</span></div>
+      <div class="stat-pill" id="pill-points" title="Sterne / Punkte">⭐ <span id="hdr-points">0</span></div>
       <div class="stat-pill" id="pill-streak" title="Serie">🔥 <span id="hdr-streak">0</span></div>
     </div>
   </div>
@@ -988,6 +1263,17 @@
 <main>
   <!-- ==================== ÜBEN VIEW ==================== -->
   <section id="view-practice" class="view-section active">
+    <!-- Gaming-Modus Auswahl -->
+    <div class="mode-strip" id="game-mode-strip">
+      <button type="button" class="mode-pill active" data-mode="explorer" onclick="selectGameMode('explorer')">🧘 Entdecker</button>
+      <button type="button" class="mode-pill" data-mode="sprint" onclick="selectGameMode('sprint')">⏱️ 60s-Sprint</button>
+      <button type="button" class="mode-pill" data-mode="survival" onclick="selectGameMode('survival')">❤️ 3-Herzen</button>
+      <button type="button" class="mode-pill" data-mode="boss" onclick="selectGameMode('boss')">👾 Boss-Kampf</button>
+    </div>
+
+    <!-- Modus-HUD & Tagesziel -->
+    <div class="game-hud" id="game-hud"></div>
+
     <!-- Kompakter einklappbarer Themen-Wähler -->
     <div class="topic-drawer" id="topic-drawer">
       <button type="button" class="topic-drawer-toggle" onclick="toggleTopicDrawer()" aria-expanded="false">
@@ -1008,33 +1294,37 @@
     </div>
 
     <div class="card" id="exercise-card">
-      <div class="task-header-row">
-        <span class="task-badge" id="task-category-badge">Aufgabe</span>
-        <div class="header-tools">
-          <button type="button" class="icon-toggle-btn" id="pad-toggle-btn" onclick="toggleNumpad()" title="Ziffernblock ein-/ausblenden">
-            <span>⌨️</span>
-          </button>
-          <button type="button" class="lamp-btn" id="lamp-btn" onclick="toggleLamp()" aria-pressed="false" title="Rechentrick & Hinweis ein-/ausschalten">
-            <span class="bulb-icon">💡</span>
-            <span id="lamp-btn-label">Trick</span>
-          </button>
+      <div id="active-task-container">
+        <div class="task-header-row">
+          <span class="task-badge" id="task-category-badge">Aufgabe</span>
+          <div class="header-tools">
+            <button type="button" class="icon-toggle-btn" id="pad-toggle-btn" onclick="toggleNumpad()" title="Ziffernblock ein-/ausblenden">
+              <span>⌨️</span>
+            </button>
+            <button type="button" class="lamp-btn" id="lamp-btn" onclick="toggleLamp()" aria-pressed="false" title="Rechentrick & Hinweis ein-/ausschalten">
+              <span class="bulb-icon">💡</span>
+              <span id="lamp-btn-label">Trick</span>
+            </button>
+          </div>
         </div>
+
+        <div class="task-prompt" id="task-prompt">Löse die Aufgabe:</div>
+        <div id="task-display"></div>
+
+        <div id="answer-area"></div>
+
+        <div class="btn-row">
+          <button class="btn btn-primary" id="btn-check" onclick="checkAnswer()">✅ Prüfen</button>
+          <button class="btn btn-success" id="btn-next" onclick="nextTask()" style="display:none;">➡️ Nächste Aufgabe</button>
+        </div>
+
+        <div class="feedback-box" id="feedback-box"></div>
+
+        <div class="trick-box" id="trick-box"></div>
       </div>
 
-      <div class="task-prompt" id="task-prompt">Löse die Aufgabe:</div>
-      <div id="task-display"></div>
-
-      <div id="answer-area"></div>
-
-      <div class="btn-row">
-        <button class="btn btn-primary" id="btn-check" onclick="checkAnswer()">✅ Prüfen</button>
-        <button class="btn btn-success" id="btn-next" onclick="nextTask()" style="display:none;">➡️ Nächste Aufgabe</button>
-      </div>
-
-      <div class="feedback-box" id="feedback-box"></div>
-
-      <!-- Rechentrick-Kasten unterhalb von Eingabe & Feedback -->
-      <div class="trick-box" id="trick-box"></div>
+      <!-- Runden-Ergebnis für Sprint / 3-Herzen / Boss-Kampf -->
+      <div id="game-over-container" style="display:none;"></div>
     </div>
   </section>
 
@@ -1184,18 +1474,48 @@
     </div>
   </section>
 
-  <!-- ==================== ERFOLGE VIEW ==================== -->
+  <!-- ==================== WELT & ERFOLGE VIEW ==================== -->
   <section id="view-stats" class="view-section">
+    <!-- Tagesziel -->
+    <div class="daily-mission-card">
+      <div class="daily-top">
+        <span>🎯 Tages-Mission (10 Aufgaben)</span>
+        <span id="daily-count-text">0 / 10</span>
+      </div>
+      <div class="daily-track">
+        <div class="daily-fill" id="daily-bar"></div>
+      </div>
+    </div>
+
+    <!-- Themenwelt & Avatar -->
     <div class="card">
-      <h2 class="card-title">🏆 Dein Lernstand</h2>
+      <h2 class="card-title">🎨 Themenwelt wählen</h2>
+      <div class="world-grid" id="world-list"></div>
+
+      <h2 class="card-title" style="margin-top:14px;">🐾 Dein Begleiter (Avatar)</h2>
+      <p style="margin:0 0 8px; font-size:0.82rem; color:var(--text-muted);">Neue Begleiter schaltest du automatisch mit deinen gesammelten Sternen (⭐) frei!</p>
+      <div class="avatar-grid" id="avatar-list"></div>
+    </div>
+
+    <!-- Statistiken & Highscores -->
+    <div class="card">
+      <h2 class="card-title">🏆 Rekorde & Lernstand</h2>
       <div class="stats-grid">
         <div class="stat-card">
           <div class="stat-num" id="stat-points">0</div>
-          <div class="stat-desc">Gesamtpunkte</div>
+          <div class="stat-desc">Gesamt-Sterne ⭐</div>
         </div>
         <div class="stat-card">
           <div class="stat-num" id="stat-solved">0</div>
           <div class="stat-desc">Richtig gelöst</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-sprint-best">0</div>
+          <div class="stat-desc">60s-Sprint Rekord ⏱️</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-boss-wins">0</div>
+          <div class="stat-desc">Bosse besiegt 👾</div>
         </div>
         <div class="stat-card">
           <div class="stat-num" id="stat-best-streak">0</div>
@@ -1215,7 +1535,7 @@
   </section>
 </main>
 
-<!-- Integriertes Ziffern-Pad für ruckelfreie Mobile-Eingabe -->
+<!-- Integriertes Ziffern-Pad -->
 <div class="numpad-dock" id="numpad-dock">
   <div class="numpad-grid">
     <button type="button" class="pad-key" onclick="padPress('7')">7</button>
@@ -1241,8 +1561,8 @@
 
 <nav class="bottom-nav">
   <button class="nav-btn active" onclick="switchView('practice', this)">
-    <span class="nav-icon">✏️</span>
-    <span>Üben</span>
+    <span class="nav-icon">🎮</span>
+    <span>Spielen</span>
   </button>
   <button class="nav-btn" onclick="switchView('learn', this)">
     <span class="nav-icon">📘</span>
@@ -1250,13 +1570,18 @@
   </button>
   <button class="nav-btn" onclick="switchView('stats', this)">
     <span class="nav-icon">🏆</span>
-    <span>Erfolge</span>
+    <span>Welt & Erfolge</span>
   </button>
 </nav>
 
 <script>
 // ==================== STATE & STORAGE ====================
-const STORAGE_KEY = 'mathe_profi_4_v104';
+const STORAGE_KEY = 'mathe_profi_4_v105';
+
+function getTodayStr() {
+  const d = new Date();
+  return `${d.getFullYear()}-${d.getMonth() + 1}-${d.getDate()}`;
+}
 
 const defaultState = {
   points: 0,
@@ -1266,10 +1591,22 @@ const defaultState = {
   attempts: 0,
   numbersSolved: 0,
   weightsSolved: 0,
+  sprintBest: 0,
+  survivalBest: 0,
+  bossWins: 0,
+  theme: 'classic',
+  avatar: '🦊',
+  dailyDate: getTodayStr(),
+  dailySolved: 0,
   useCustomPad: null
 };
 
 let state = loadState();
+if (state.dailyDate !== getTodayStr()) {
+  state.dailyDate = getTodayStr();
+  state.dailySolved = 0;
+}
+
 let currentTopic = 'all';
 let currentSubtopic = 'all';
 let currentTask = null;
@@ -1279,7 +1616,19 @@ let lampActive = false;
 let activeInputId = 'ans-input-1';
 let currentView = 'practice';
 
-// Auf Touch-Geräten standardmäßig eigenes Ziffern-Pad aktivieren, sofern nicht manuell umgestellt
+// Gaming Mode Runtime State
+let gameMode = 'explorer'; // 'explorer' | 'sprint' | 'survival' | 'boss'
+let sprintTimerId = null;
+let sprintSecondsLeft = 60;
+let sprintScore = 0;
+let sprintRunning = false;
+let survivalHearts = 3;
+let survivalScore = 0;
+let bossStep = 1; // 1..10
+let bossMaxSteps = 10;
+let bossName = 'Zahlen-Drache 🐉';
+let roundEnded = false;
+
 if (state.useCustomPad === null) {
   state.useCustomPad = ('ontouchstart' in window) || (navigator.maxTouchPoints > 0);
 }
@@ -1287,6 +1636,7 @@ if (state.useCustomPad === null) {
 function loadState() {
   try {
     const raw = localStorage.getItem(STORAGE_KEY)
+      || localStorage.getItem('mathe_profi_4_v104')
       || localStorage.getItem('mathe_profi_4_v103')
       || localStorage.getItem('mathe_profi_4_v102')
       || localStorage.getItem('mathe_profi_4_v101')
@@ -1301,6 +1651,55 @@ function saveState() {
   try {
     localStorage.setItem(STORAGE_KEY, JSON.stringify(state));
   } catch (e) {}
+}
+
+// ==================== WORLDS & AVATARS ====================
+const worlds = [
+  { id: 'classic', icon: '🧭', name: 'Klassik-Blau', bodyClass: '' },
+  { id: 'space', icon: '🚀', name: 'Weltraum', bodyClass: 'theme-space' },
+  { id: 'nature', icon: '🌿', name: 'Tier-Dschungel', bodyClass: 'theme-nature' },
+  { id: 'magic', icon: '🔮', name: 'Magie-Schule', bodyClass: 'theme-magic' },
+  { id: 'stadium', icon: '⚽', name: 'Stadion-Cup', bodyClass: 'theme-stadium' }
+];
+
+const avatars = [
+  { emoji: '🦊', name: 'Fuchs', minPts: 0 },
+  { emoji: '🦉', name: 'Eule', minPts: 0 },
+  { emoji: '🚀', name: 'Rakete', minPts: 50 },
+  { emoji: '🦄', name: 'Einhorn', minPts: 100 },
+  { emoji: '🐺', name: 'Wolf', minPts: 200 },
+  { emoji: '🧙', name: 'Zauberer', minPts: 350 },
+  { emoji: '🐉', name: 'Drache', minPts: 500 },
+  { emoji: '👑', name: 'Champion', minPts: 850 }
+];
+
+function applyWorldAndAvatar() {
+  document.body.classList.remove('theme-space', 'theme-nature', 'theme-magic', 'theme-stadium');
+  const w = worlds.find(item => item.id === state.theme);
+  if (w && w.bodyClass) {
+    document.body.classList.add(w.bodyClass);
+  }
+  document.getElementById('hdr-avatar').textContent = state.avatar || '🦊';
+}
+
+function selectWorld(worldId) {
+  state.theme = worldId;
+  saveState();
+  applyWorldAndAvatar();
+  renderStats();
+}
+
+function selectAvatar(emoji, minPts) {
+  if (state.points < minPts) return;
+  state.avatar = emoji;
+  saveState();
+  applyWorldAndAvatar();
+  renderStats();
+}
+
+function openWorldTab() {
+  const statsNav = document.querySelectorAll('.nav-btn')[2];
+  switchView('stats', statsNav);
 }
 
 // ==================== SUBTOPICS CONFIG ====================
@@ -1357,6 +1756,186 @@ function parseGermanNum(str) {
   const cleaned = str.trim().replace(/\./g, '').replace(/\s+/g, '').replace(',', '.');
   if (cleaned === '') return NaN;
   return Number(cleaned);
+}
+
+// ==================== GAMING MODES ENGINE ====================
+const bossNames = [
+  'Zahlen-Drache 🐉',
+  'Gewichts-Golem 🗿',
+  'Tausender-Troll 👹',
+  'Komma-Krake 🐙',
+  'Waagen-Wächter 🤖'
+];
+
+function stopSprintTimer() {
+  if (sprintTimerId) {
+    clearInterval(sprintTimerId);
+    sprintTimerId = null;
+  }
+  sprintRunning = false;
+}
+
+function selectGameMode(mode) {
+  stopSprintTimer();
+  gameMode = mode;
+  roundEnded = false;
+
+  document.querySelectorAll('#game-mode-strip .mode-pill').forEach(btn => {
+    btn.classList.toggle('active', btn.dataset.mode === mode);
+  });
+
+  if (mode === 'sprint') {
+    sprintSecondsLeft = 60;
+    sprintScore = 0;
+    sprintRunning = true;
+    sprintTimerId = setInterval(() => {
+      if (currentView !== 'practice' || gameMode !== 'sprint' || roundEnded) return;
+      sprintSecondsLeft--;
+      updateGameHUD();
+      if (sprintSecondsLeft <= 0) {
+        finishGameRound('sprint');
+      }
+    }, 1000);
+  } else if (mode === 'survival') {
+    survivalHearts = 3;
+    survivalScore = 0;
+  } else if (mode === 'boss') {
+    bossStep = 1;
+    bossName = pick(bossNames);
+  }
+
+  document.getElementById('active-task-container').style.display = 'block';
+  document.getElementById('game-over-container').style.display = 'none';
+  updateGameHUD();
+  nextTask();
+}
+
+function updateGameHUD() {
+  const hud = document.getElementById('game-hud');
+  const dailyDone = Math.min(state.dailySolved, 10);
+
+  if (gameMode === 'explorer') {
+    hud.innerHTML = `
+      <div class="hud-left">
+        <span>🧘 Entdecker-Modus</span>
+      </div>
+      <div class="hud-right">
+        <span style="color:var(--text-muted);">Tagesziel:</span>
+        <span>${dailyDone >= 10 ? '✅ 10/10' : `${dailyDone}/10 🎯`}</span>
+      </div>
+    `;
+  } else if (gameMode === 'sprint') {
+    const urgentClass = sprintSecondsLeft <= 10 ? 'timer-urgent' : '';
+    hud.innerHTML = `
+      <div class="hud-left">
+        <span class="${urgentClass}">⏱️ ${sprintSecondsLeft}s</span>
+        <span>•</span>
+        <span>✅ ${sprintScore} gelöst</span>
+      </div>
+      <div class="hud-right">
+        <span style="color:var(--text-muted);">Rekord: ${state.sprintBest}</span>
+      </div>
+    `;
+  } else if (gameMode === 'survival') {
+    const heartsDisplay = '❤️'.repeat(survivalHearts) + '🤍'.repeat(Math.max(0, 3 - survivalHearts));
+    hud.innerHTML = `
+      <div class="hud-left">
+        <span>${heartsDisplay}</span>
+      </div>
+      <div class="hud-right">
+        <span>Runde: ${survivalScore}</span>
+        <span style="color:var(--text-muted);">(Rekord: ${state.survivalBest})</span>
+      </div>
+    `;
+  } else if (gameMode === 'boss') {
+    const remaining = bossMaxSteps - bossStep + 1;
+    const pct = Math.max(0, Math.round((remaining / bossMaxSteps) * 100));
+    hud.innerHTML = `
+      <div class="hud-left">
+        <span>${bossName}</span>
+      </div>
+      <div class="hud-right" style="flex:1; justify-content:flex-end;">
+        <div class="boss-hp-wrap"><div class="boss-hp-fill" style="width:${pct}%"></div></div>
+        <span>${bossStep}/${bossMaxSteps}</span>
+      </div>
+    `;
+  }
+}
+
+function finishGameRound(reason) {
+  stopSprintTimer();
+  roundEnded = true;
+  syncNumpadVisibility();
+
+  document.getElementById('active-task-container').style.display = 'none';
+  const overBox = document.getElementById('game-over-container');
+  overBox.style.display = 'block';
+
+  let icon = '🏆';
+  let title = 'Runde beendet!';
+  let subtitle = '';
+  let statsHtml = '';
+
+  if (reason === 'sprint') {
+    const isNewRecord = sprintScore > state.sprintBest;
+    if (isNewRecord) {
+      state.sprintBest = sprintScore;
+      saveState();
+    }
+    const bonusPts = sprintScore * 3;
+    state.points += bonusPts;
+    saveState();
+    updateHeader();
+    if (sprintScore >= 5) launchConfetti();
+
+    icon = isNewRecord ? '🎉' : '⏱️';
+    title = isNewRecord ? 'Neuer Sprint-Rekord!' : 'Zeit abgelaufen!';
+    subtitle = `Du hast ${sprintScore} Aufgaben in 60 Sekunden geschafft und +${bonusPts} Tempo-Sterne erhalten!`;
+    statsHtml = `
+      <div class="gr-pill">✅ ${sprintScore} Aufgaben</div>
+      <div class="gr-pill">🏅 Rekord: ${state.sprintBest}</div>
+    `;
+  } else if (reason === 'survival') {
+    const isNewRecord = survivalScore > state.survivalBest;
+    if (isNewRecord) {
+      state.survivalBest = survivalScore;
+      saveState();
+    }
+    icon = '💔';
+    title = isNewRecord ? 'Neuer 3-Herzen-Rekord!' : 'Alle Herzen verbraucht!';
+    subtitle = `Du hast ${survivalScore} Aufgaben durchgehalten!`;
+    statsHtml = `
+      <div class="gr-pill">✅ ${survivalScore} geschafft</div>
+      <div class="gr-pill">🏅 Rekord: ${state.survivalBest}</div>
+    `;
+  } else if (reason === 'boss_win') {
+    state.bossWins++;
+    state.points += 50;
+    saveState();
+    updateHeader();
+    launchConfetti();
+
+    icon = '👑';
+    title = `${bossName} besiegt!`;
+    subtitle = 'Alle 10 Wellen gemeistert! Du erhältst +50 Sieges-Sterne!';
+    statsHtml = `
+      <div class="gr-pill">⭐ +50 Sterne</div>
+      <div class="gr-pill">👾 Siege: ${state.bossWins}</div>
+    `;
+  }
+
+  overBox.innerHTML = `
+    <div class="game-result-box">
+      <div class="game-result-icon">${icon}</div>
+      <div class="game-result-title">${title}</div>
+      <p style="margin:0; color:var(--text-muted); font-size:0.94rem;">${subtitle}</p>
+      <div class="game-result-stats">${statsHtml}</div>
+      <div class="btn-row">
+        <button type="button" class="btn btn-primary" onclick="selectGameMode('${gameMode}')">🔄 Nochmal spielen</button>
+        <button type="button" class="btn btn-outline" onclick="selectGameMode('explorer')">🧘 Entdecker-Modus</button>
+      </div>
+    </div>
+  `;
 }
 
 // ==================== TASK GENERATORS WITH RECHENTRICKS ====================
@@ -2306,7 +2885,11 @@ function startSpecificPractice(topic, subtopic) {
 
   const practiceNav = document.querySelectorAll('.nav-btn')[0];
   switchView('practice', practiceNav);
-  nextTask();
+  if (roundEnded) {
+    selectGameMode(gameMode);
+  } else {
+    nextTask();
+  }
 }
 
 function renderSubtopicFilters() {
@@ -2326,7 +2909,11 @@ function selectSubtopic(subId) {
   currentSubtopic = subId;
   renderSubtopicFilters();
   toggleTopicDrawer(false);
-  nextTask();
+  if (roundEnded) {
+    selectGameMode(gameMode);
+  } else {
+    nextTask();
+  }
 }
 
 document.querySelectorAll('#main-topic-filters .pill-btn').forEach(btn => {
@@ -2336,7 +2923,11 @@ document.querySelectorAll('#main-topic-filters .pill-btn').forEach(btn => {
     currentTopic = btn.dataset.topic;
     currentSubtopic = 'all';
     renderSubtopicFilters();
-    nextTask();
+    if (roundEnded) {
+      selectGameMode(gameMode);
+    } else {
+      nextTask();
+    }
   });
 });
 
@@ -2373,7 +2964,7 @@ function syncNumpadVisibility() {
 
   padBtn.classList.toggle('active-pad', Boolean(state.useCustomPad));
 
-  const needsTextInput = currentView === 'practice' && currentTask && (currentTask.type === 'single' || currentTask.type === 'dual');
+  const needsTextInput = currentView === 'practice' && !roundEnded && currentTask && (currentTask.type === 'single' || currentTask.type === 'dual');
   const showPad = Boolean(state.useCustomPad) && needsTextInput;
 
   dock.classList.toggle('visible', showPad);
@@ -2391,7 +2982,7 @@ function syncNumpadVisibility() {
 }
 
 function padPress(char) {
-  if (taskAnswered) return;
+  if (taskAnswered || roundEnded) return;
   const inp = document.getElementById(activeInputId);
   if (!inp || inp.disabled) return;
   if (char === ',' && inp.value.includes(',')) return;
@@ -2400,21 +2991,21 @@ function padPress(char) {
 }
 
 function padBackspace() {
-  if (taskAnswered) return;
+  if (taskAnswered || roundEnded) return;
   const inp = document.getElementById(activeInputId);
   if (!inp || inp.disabled) return;
   inp.value = inp.value.slice(0, -1);
 }
 
 function padClear() {
-  if (taskAnswered) return;
+  if (taskAnswered || roundEnded) return;
   const inp = document.getElementById(activeInputId);
   if (!inp || inp.disabled) return;
   inp.value = '';
 }
 
 function padSwitchField() {
-  if (taskAnswered || !currentTask || currentTask.type !== 'dual') return;
+  if (taskAnswered || roundEnded || !currentTask || currentTask.type !== 'dual') return;
   const nextId = activeInputId === 'ans-input-1' ? 'ans-input-2' : 'ans-input-1';
   setActiveInput(nextId);
 }
@@ -2441,6 +3032,8 @@ function toggleLamp() {
 
 // ==================== TASK ENGINE ====================
 function nextTask() {
+  if (roundEnded) return;
+
   taskAnswered = false;
   selectedChoice = null;
   activeInputId = 'ans-input-1';
@@ -2463,10 +3056,16 @@ function nextTask() {
     pool = Object.keys(generators);
   }
 
+  // Bei Boss-Welle 10 gezielt eine Sachaufgabe oder Zahlenfolge wählen
+  if (gameMode === 'boss' && bossStep === bossMaxSteps && currentSubtopic === 'all') {
+    pool = currentTopic === 'numbers' ? ['sequences', 'place_value'] : ['weight_word', 'weight_compare'];
+  }
+
   const chosenKey = pick(pool);
   currentTask = generators[chosenKey]();
 
-  document.getElementById('task-category-badge').textContent = currentTask.category;
+  const badgePrefix = gameMode === 'boss' ? `Welle ${bossStep}/${bossMaxSteps} • ` : '';
+  document.getElementById('task-category-badge').textContent = badgePrefix + currentTask.category;
   document.getElementById('task-prompt').textContent = currentTask.prompt;
   document.getElementById('task-display').innerHTML = currentTask.displayHtml;
 
@@ -2540,6 +3139,7 @@ function nextTask() {
 }
 
 function handleEnterKey() {
+  if (roundEnded) return;
   if (!taskAnswered) {
     checkAnswer();
   } else {
@@ -2548,7 +3148,7 @@ function handleEnterKey() {
 }
 
 function selectChoice(val, btn) {
-  if (taskAnswered) return;
+  if (taskAnswered || roundEnded) return;
   selectedChoice = val;
   document.querySelectorAll('.choice-btn').forEach(b => b.classList.remove('selected'));
   btn.classList.add('selected');
@@ -2564,7 +3164,7 @@ function pulseHeaderPill(id) {
 }
 
 function checkAnswer() {
-  if (taskAnswered) return;
+  if (taskAnswered || roundEnded) return;
 
   let isCorrect = false;
 
@@ -2615,11 +3215,17 @@ function checkAnswer() {
   taskAnswered = true;
   state.attempts++;
 
+  if (state.dailyDate !== getTodayStr()) {
+    state.dailyDate = getTodayStr();
+    state.dailySolved = 0;
+  }
+
   const fb = document.getElementById('feedback-box');
   if (isCorrect) {
     state.streak++;
     if (state.streak > state.bestStreak) state.bestStreak = state.streak;
     state.solved++;
+    state.dailySolved++;
     if (currentTask.domain === 'numbers') state.numbersSolved++;
     if (currentTask.domain === 'weights') state.weightsSolved++;
 
@@ -2630,13 +3236,40 @@ function checkAnswer() {
     const praises = ['Super gemacht!', 'Klasse gerechnet!', 'Volltreffer!', 'Spitze!', 'Genau richtig!'];
     fb.className = 'feedback-box show success';
     fb.innerHTML = `
-      <div class="feedback-title">🎉 ${pick(praises)} (+${gained} Punkte)</div>
+      <div class="feedback-title">🎉 ${pick(praises)} (+${gained} ⭐)</div>
       <div>${currentTask.solutionText}${bonus > 0 ? ` • 🔥 Serien-Bonus: +${bonus}` : ''}</div>
     `;
 
     pulseHeaderPill('pill-points');
     pulseHeaderPill('pill-streak');
     if (state.streak % 5 === 0) launchConfetti();
+
+    // Modus-spezifischer Fortschritt bei richtiger Antwort
+    if (gameMode === 'sprint') {
+      sprintScore++;
+      updateGameHUD();
+      saveState();
+      updateHeader();
+      // Im 60s-Sprint nach kurzer Bestätigung direkt zur nächsten Aufgabe
+      setTimeout(() => {
+        if (gameMode === 'sprint' && !roundEnded && taskAnswered) {
+          nextTask();
+        }
+      }, 650);
+      return;
+    } else if (gameMode === 'survival') {
+      survivalScore++;
+    } else if (gameMode === 'boss') {
+      if (bossStep >= bossMaxSteps) {
+        saveState();
+        updateHeader();
+        updateGameHUD();
+        setTimeout(() => finishGameRound('boss_win'), 750);
+        return;
+      } else {
+        bossStep++;
+      }
+    }
   } else {
     state.streak = 0;
     fb.className = 'feedback-box show error';
@@ -2648,10 +3281,25 @@ function checkAnswer() {
       lampActive = true;
       updateLampUI();
     }
+
+    if (gameMode === 'survival') {
+      survivalHearts--;
+      if (survivalHearts <= 0) {
+        saveState();
+        updateHeader();
+        updateGameHUD();
+        setTimeout(() => finishGameRound('survival'), 1100);
+        return;
+      }
+    } else if (gameMode === 'boss') {
+      // Boss heilt sich um 1 Schritt bei Fehler
+      bossStep = Math.max(1, bossStep - 1);
+    }
   }
 
   saveState();
   updateHeader();
+  updateGameHUD();
 
   document.getElementById('btn-check').style.display = 'none';
   document.getElementById('btn-next').style.display = 'flex';
@@ -2673,7 +3321,9 @@ const badges = [
   { id: 'streak5', icon: '🔥', name: 'Feuer und Flamme', req: '5 Aufgaben in Folge richtig', check: s => s.bestStreak >= 5 },
   { id: 'num10', icon: '🔢', name: 'Tausender-Profi', req: '10 Zahlen-Aufgaben gelöst', check: s => s.numbersSolved >= 10 },
   { id: 'wgt10', icon: '⚖️', name: 'Waagen-Meister', req: '10 Gewichte-Aufgaben gelöst', check: s => s.weightsSolved >= 10 },
-  { id: 'pts300', icon: '🏅', name: '300-Punkte-Club', req: '300 Punkte gesammelt', check: s => s.points >= 300 },
+  { id: 'boss1', icon: '👾', name: 'Boss-Bezwinger', req: '1 Boss-Kampf gewonnen', check: s => s.bossWins >= 1 },
+  { id: 'sprint8', icon: '⏱️', name: 'Blitz-Rechner', req: '8 Aufgaben im 60s-Sprint', check: s => s.sprintBest >= 8 },
+  { id: 'pts300', icon: '🏅', name: '300-Sterne-Club', req: '300 Sterne gesammelt', check: s => s.points >= 300 },
   { id: 'solved50', icon: '👑', name: 'Mathe-König/in', req: '50 Aufgaben richtig gelöst', check: s => s.solved >= 50 }
 ];
 
@@ -2701,8 +3351,33 @@ function updateHeader() {
 }
 
 function renderStats() {
+  const dailyDone = Math.min(state.dailySolved, 10);
+  document.getElementById('daily-count-text').textContent = dailyDone >= 10 ? '✅ Geschafft (10/10)' : `${dailyDone} / 10`;
+  document.getElementById('daily-bar').style.width = (dailyDone * 10) + '%';
+
+  document.getElementById('world-list').innerHTML = worlds.map(w => `
+    <button type="button" class="world-btn ${state.theme === w.id ? 'active' : ''}" onclick="selectWorld('${w.id}')">
+      ${w.icon} ${w.name}
+    </button>
+  `).join('');
+
+  document.getElementById('avatar-list').innerHTML = avatars.map(a => {
+    const unlocked = state.points >= a.minPts;
+    const isActive = state.avatar === a.emoji;
+    return `
+      <button type="button" class="avatar-item ${isActive ? 'active' : ''} ${!unlocked ? 'locked' : ''}"
+              onclick="selectAvatar('${a.emoji}', ${a.minPts})"
+              title="${unlocked ? a.name : `Ab ${a.minPts} Sternen`}">
+        <span class="avatar-emoji">${a.emoji}</span>
+        <span class="avatar-cost">${unlocked ? a.name : `🔒 ${a.minPts}⭐`}</span>
+      </button>
+    `;
+  }).join('');
+
   document.getElementById('stat-points').textContent = fmtNum(state.points);
   document.getElementById('stat-solved').textContent = fmtNum(state.solved);
+  document.getElementById('stat-sprint-best').textContent = state.sprintBest;
+  document.getElementById('stat-boss-wins').textContent = state.bossWins;
   document.getElementById('stat-best-streak').textContent = state.bestStreak;
   const acc = state.attempts > 0 ? Math.round((state.solved / state.attempts) * 100) : 0;
   document.getElementById('stat-accuracy').textContent = acc + '%';
@@ -2720,11 +3395,13 @@ function renderStats() {
 }
 
 function resetProgress() {
-  if (confirm('Möchtest du wirklich alle Punkte und Abzeichen zurücksetzen?')) {
+  if (confirm('Möchtest du wirklich alle Sterne, Rekorde und Abzeichen zurücksetzen?')) {
     const padPref = state.useCustomPad;
-    state = { ...defaultState, useCustomPad: padPref };
+    state = { ...defaultState, useCustomPad: padPref, dailyDate: getTodayStr() };
     saveState();
+    applyWorldAndAvatar();
     updateHeader();
+    updateGameHUD();
     renderStats();
   }
 }
@@ -2787,8 +3464,10 @@ function launchConfetti() {
 }
 
 // ==================== INIT ====================
+applyWorldAndAvatar();
 renderSubtopicFilters();
 updateHeader();
+updateGameHUD();
 updateConverter();
 nextTask();
 </script>
