@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.38 — Übersichtlichere Lernübersichten
+
+- In den Lernübersichten für Zahlen und Gewichte bleibt beim Öffnen einer Themenkarte jeweils nur eine Themenkarte geöffnet.
+- Bestehende Lernstände aus v1.37 werden beim Update übernommen.
+
 ## v1.37 — Einklappbare Lernübersichten
 
 - Die Karten der Lernübersichten für Zahlen, Einmaleins und Gewichte lassen sich einzeln öffnen und einklappen.
