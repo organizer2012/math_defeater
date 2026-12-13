@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.39.1 — Übersichtliche Themen-Auswahl
+
+- Der Themen-Wähler öffnet sich jetzt als hervorgehobenes, scrollbares Overlay unter der Auswahlleiste und lässt sich durch Auswahl, Ansichtswechsel oder Tippen außerhalb schließen.
+- Bestehende Lernstände aus v1.39 werden beim Update übernommen.
+
 ## v1.39 — Kompaktere Lernkarten
 
 - Verschachtelte Lernkarten in den Lernübersichten werden mit kompakteren Abständen und kleinerer Überschrift dargestellt.
