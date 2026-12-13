@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.39 — Kompaktere Lernkarten
+
+- Verschachtelte Lernkarten in den Lernübersichten werden mit kompakteren Abständen und kleinerer Überschrift dargestellt.
+- Bestehende Lernstände aus v1.38 werden beim Update übernommen.
+
 ## v1.38 — Übersichtlichere Lernübersichten
 
 - In den Lernübersichten für Zahlen und Gewichte bleibt beim Öffnen einer Themenkarte jeweils nur eine Themenkarte geöffnet.
