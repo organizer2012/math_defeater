@@ -1,5 +1,10 @@
 # Changelog
 
+## v1.39.1-fix1 — Stabile Ansichtswechsel
+
+- Beim Wechsel zwischen Übungs-, Lern- und Profilansicht beginnt die Ansicht wieder oben.
+- Die Themenauswahl und die Spielmodus-Auswahl schließen sich beim Ansichtswechsel zuverlässig.
+
 ## v1.39.1 — Übersichtliche Themen-Auswahl
 
 - Der Themen-Wähler öffnet sich jetzt als hervorgehobenes, scrollbares Overlay unter der Auswahlleiste und lässt sich durch Auswahl, Ansichtswechsel oder Tippen außerhalb schließen.
