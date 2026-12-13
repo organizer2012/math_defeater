@@ -1,5 +1,12 @@
 # Changelog
 
+## v1.40 — Übersichtlichere Auswahl-Menüs
+
+- Beim Öffnen der Themenauswahl oder der Spielmodus-Auswahl schließt sich die jeweils andere Auswahl.
+- Die Auswahlflächen lassen sich auf kleinen Bildschirmen besser innerhalb des verfügbaren Bereichs scrollen.
+- Der Ziffernblock wird ausgeblendet, solange die Themenauswahl oder Spielmodus-Auswahl geöffnet ist.
+- Bestehende Lernstände aus v1.39.1-fix1 werden beim Update übernommen.
+
 ## v1.39.1-fix1 — Stabile Ansichtswechsel
 
 - Beim Wechsel zwischen Übungs-, Lern- und Profilansicht beginnt die Ansicht wieder oben.
