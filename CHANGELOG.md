@@ -1,5 +1,11 @@
 # Changelog
 
+## v1.41 — Klassenstufe für Spielerprofile
+
+- Jedes Spielerprofil kann in der Profilübersicht für 4. Klasse oder „Alle verfügbaren Klassen (4+)“ eingestellt werden.
+- Die Klassenstufe wird in der Kopfzeile, in der Profilübersicht und bei Aufgabenkennzeichnungen angezeigt; Begleiter werden ebenfalls in der Profilübersicht sichtbar gehalten.
+- Bestehende Lernstände aus v1.40 werden beim Update übernommen.
+
 ## v1.40 — Übersichtlichere Auswahl-Menüs
 
 - Beim Öffnen der Themenauswahl oder der Spielmodus-Auswahl schließt sich die jeweils andere Auswahl.
